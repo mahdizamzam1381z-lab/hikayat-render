@@ -101,3 +101,15 @@ jobs:
           path: _out
           if-no-files-found: ignore
           retention-days: 14
+
+      - name: Record this run in docs/RUNS.md (work log for any AI)
+        if: always()
+        run: |
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p docs; [ -f docs/RUNS.md ] || echo "# Actions runs (auto-written by render-short)" > docs/RUNS.md
+            echo "- $(date -u +%F' '%H:%MZ) · run ${{ github.run_id }} · film ${{ inputs.film }} · mode ${{ inputs.mode }} · retime ${{ inputs.retime }} · result ${{ job.status }} · outputs: branch out/${{ inputs.film }} + artifact ${{ inputs.film }}-${{ inputs.mode }}-${{ github.run_id }}" >> docs/RUNS.md
+            git add docs/RUNS.md && git commit -qm "log run ${{ github.run_id }} [skip ci]" && git push -q origin HEAD:main && break
+            sleep 5
+          done

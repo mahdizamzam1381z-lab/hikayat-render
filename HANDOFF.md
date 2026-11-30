@@ -25,4 +25,5 @@ This repo makes the channel's animated videos end to end: script → voice → c
 - falcon-short: stills QA passed in CI (run 46369709424).
 - pearl-long «لو كنت غيص لؤلؤ في الخليج… 4 شهور تحت البحر!»: DONE 2026-11-30, 1920x1080, 6:53, run 46381139825. Chapters in `films/pearl-long/CHAPTERS.json`. Known weak spots: sparse interiors, cross-legged sitting reads as standing. Not yet: 6 vertical chapter Shorts, Manus review.
 - Open decisions for owner: unlist the two jinn long videos on this channel (`i_4k2z_svvI`, `gaT7w_TSyKE`) and move them to the jinn channel; repo private (2,000 Actions min/month) vs public.
-- Work log: `docs/LOG.md`.
+- Next: caravan-long «لو كنت في قافلة حج قبل مية سنة» — not started; Hark starts it 2026-11-30 18:50 PST (after its daily reset), same format as pearl-long.
+- Logs: decisions `docs/LOG.md`, every Actions run `docs/RUNS.md` (auto), channel context `docs/CHANNELS.md`.

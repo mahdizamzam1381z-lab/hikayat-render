@@ -52,7 +52,9 @@ render(){
   log encode; sh encode.sh; end
   log report
   for f in ./*-final.mp4 ./*-sub.mp4; do ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,sample_rate -show_entries format=duration -of compact "$f"; done | tee "$OUT/ffprobe.txt"
-  cp ./*-final.mp4 ./*.srt "$OUT/" 2>/dev/null || true; end
+  cp ./*-final.mp4 ./*.srt "$OUT/" 2>/dev/null || true; [ -f CHAPTERS.json ] && cp CHAPTERS.json "$OUT/" || true
+  # GitHub refuses files > 100 MB on a branch: publish big MP4s as 90 MB parts (the artifact keeps the whole file too)
+  for f in "$OUT"/*.mp4; do [ -f "$f" ] || continue; if [ "$(stat -c%s "$f")" -gt 95000000 ]; then b=$(basename "$f"); (cd "$OUT" && split -b 90M -d -a 2 "$b" "$b.part"); grep -qx '*.mp4' "$OUT/.gitignore" 2>/dev/null || echo '*.mp4' >> "$OUT/.gitignore"; echo "cat $b.part* > $b" >> "$OUT/JOIN.txt"; fi; done; end
 }
 
 case $MODE in

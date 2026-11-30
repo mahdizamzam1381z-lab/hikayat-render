@@ -1,5 +1,5 @@
 #!/bin/sh
-# pearl-long is 16:9 1920x1080: subscribe button centred (x 680, top y 300), last 2.2 s
+# pearl-long is 16:9 1920x1080: subscribe button on the right third (x 1200, top y 380: over the dhow hull, clear of the host's face and the subtitles), last 2.2 s
 # pearl-long final encode (≈45 s per pass on 2 CPUs once frames are in page cache; a cold first read can exceed 120 s -> just re-run)
 # 1) /tmp/gseq-pearl/%05d.jpg symlinks in time order  2) subs.ass via subs.py (text only)  3) -sub.mp4 and -final.mp4 (button = scripts/add_subscribe.py look, done in the same pass)
 H=$(cd "$(dirname "$0")" && pwd); cd "$H"; ROOT=$(cd "$H/../.." && pwd); PY=${PY:-$ROOT/.venv/bin/python}; NAME=pearl-long
@@ -30,6 +30,6 @@ P
 NF=$(ls /tmp/gseq-pearl | wc -l); t0=$(python3 -c "print(round($NF/30-2.2,3))")
 S="if(lt(t-$t0,0.2),0.6+2.4*(t-$t0),if(lt(t-$t0,0.35),1.08-0.53*(t-$t0-0.2),if(between(t-$t0,1.0,1.15),0.92,1)))"
 ffmpeg -y -v error -framerate 30 -i /tmp/gseq-pearl/%05d.jpg -i /tmp/_btn-pearl.png -i out/mix.wav -filter_complex \
- "[0:v]ass=subs.ass:fontsdir=$H/fonts[m];[1:v]format=rgba,loop=-1:1:0,setpts=N/30/TB,scale=w='iw*($S)':h='ih*($S)':eval=frame[bt];[m][bt]overlay=x='680+(560-w)/2':y='300+(170-h)/2':enable='gte(t,$t0)':eof_action=pass:shortest=1[v]" \
+ "[0:v]ass=subs.ass:fontsdir=$H/fonts[m];[1:v]format=rgba,loop=-1:1:0,setpts=N/30/TB,scale=w='iw*($S)':h='ih*($S)':eval=frame[bt];[m][bt]overlay=x='1200+(560-w)/2':y='380+(170-h)/2':enable='gte(t,$t0)':eof_action=pass:shortest=1[v]" \
  -map '[v]' -map 2:a -c:v libx264 -preset veryfast -crf 17 -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -ar 48000 -movflags +faststart /tmp/$NAME-final.mp4 && cp /tmp/$NAME-final.mp4 ./$NAME-final.mp4 && echo final-ok
 fi

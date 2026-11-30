@@ -6,7 +6,7 @@
 #   all    : voice + stills + render
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd); FILM=$1; MODE=${2:-all}; RETIME=${3:-0}
-F=$ROOT/films/$FILM; PY=$ROOT/.venv/bin/python; NP=$(nproc); OUT=$ROOT/_out; mkdir -p "$OUT"
+F=$ROOT/films/$FILM; PY=$ROOT/.venv/bin/python; SIZE=$(cat "$F/size.txt" 2>/dev/null || echo 1080x1920); export SIZE; NP=$(nproc); OUT=$ROOT/_out; mkdir -p "$OUT"
 [ -d "$F" ] || { echo "no film folder films/$FILM"; exit 1; }
 log(){ echo "::group::$1"; }; end(){ echo "::endgroup::"; }
 
@@ -26,13 +26,14 @@ stills(){
   $PY assemble.py times.json index.html
   $PY "$ROOT/scripts/mids.py"
   rm -rf stills; mkdir -p stills
-  (cd "$ROOT/engine" && node core/render/still.mjs "$F" --size 1080x1920 --out "$F/stills" --pages "$NP" $(cat "$F/mids.txt"))
+  (cd "$ROOT/engine" && node core/render/still.mjs "$F" --size $(cat "$F/size.txt" 2>/dev/null || echo 1080x1920) --out "$F/stills" --pages "$NP" $(cat "$F/mids.txt"))
   cd stills && python3 - <<'P'
-import glob,re,subprocess
+import glob,re,subprocess,os
+w,h=map(int,os.environ.get('SIZE','1080x1920').split('x')); tw,th=w//4,h//4; nc=6 if h>w else 4   # tiles: 270x480 (vertical, 6 across) or 480x270 (16:9, 4 across)
 fs=sorted(glob.glob('t_*.jpg'),key=lambda f:float(re.findall(r't_([\d.]+)\.',f)[0]))
 for i in range(0,len(fs),12):
     ch=fs[i:i+12]
-    subprocess.run(['ffmpeg','-y','-v','error']+sum([['-i',f] for f in ch],[])+['-filter_complex',''.join(f'[{j}]scale=270:480,drawtext=text=\'{re.findall(r"t_([\d.]+)",f)[0]}\':fontsize=24:fontcolor=red:x=4:y=4[v{j}];' for j,f in enumerate(ch))+''.join(f'[v{j}]' for j in range(len(ch)))+f'xstack=inputs={len(ch)}:layout='+'|'.join(f'{(j%6)*270}_{(j//6)*480}' for j in range(len(ch)))+':fill=black','../sheet%d.jpg'%(i//12)],check=True)
+    subprocess.run(['ffmpeg','-y','-v','error']+sum([['-i',f] for f in ch],[])+['-filter_complex',''.join(f'[{j}]scale={tw}:{th},drawtext=text=\'{re.findall(r"t_([\d.]+)",f)[0]}\':fontsize=24:fontcolor=red:x=4:y=4[v{j}];' for j,f in enumerate(ch))+''.join(f'[v{j}]' for j in range(len(ch)))+f'xstack=inputs={len(ch)}:layout='+'|'.join(f'{(j%nc)*tw}_{(j//nc)*th}' for j in range(len(ch)))+':fill=black','../sheet%d.jpg'%(i//12)],check=True)
 P
   cd "$F"; [ -f sheet2.py ] && $PY sheet2.py stills || true
   cp sheet*.jpg "$OUT/" 2>/dev/null || true; cp qa2_*.jpg "$OUT/" 2>/dev/null || true; end
@@ -45,7 +46,7 @@ render(){
   rm -rf out/frames; mkdir -p out/frames
   NF=$(python3 -c "import json;print(int(round(json.load(open('times.json'))['dur']*30)))")
   python3 -c "print(' '.join('%.4f'%(i/30) for i in range($NF)))" > /tmp/ts.txt
-  (cd "$ROOT/engine" && node core/render/still.mjs "$F" --size 1080x1920 --out "$F/out/frames" --prefix f_ --pages "$NP" $(cat /tmp/ts.txt))
+  (cd "$ROOT/engine" && node core/render/still.mjs "$F" --size $(cat "$F/size.txt" 2>/dev/null || echo 1080x1920) --out "$F/out/frames" --prefix f_ --pages "$NP" $(cat /tmp/ts.txt))
   echo "frames: $(ls out/frames | wc -l) / $NF"; end
   log mix; HERE=$F $PY mix.py; end
   log encode; sh encode.sh; end

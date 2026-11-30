@@ -1,0 +1,27 @@
+Object.assign(CAMS, {
+  ch3open: [CM(0, SURF + 4, 150), CM(2, 8, 46), undefined, 'cut'],
+  tug2: [FH(900, 230, 400, 0, .1), FH(900, 255, 400, 0, .1), .35, 'cut'],
+  sibFeels: [FH(820, 200, 380, -1.0, DK), FH(820, 215, 380, -1.0, DK), .25, 'cut'],
+  haul: [CM(-1.2, 5.0, 125), CM(-.8, 5.0, 132), undefined, 'match'],
+  fading: [FH(900, 210, 420, 0, -2.5), FH(900, 235, 420, 0, -2.5), undefined, 'cut'],
+  surface: [FH(700, 104, 580, 1.6, WY), FH(700, 112, 580, 1.6, WY), .3, 'cut'],
+  sunBlind: [FH(700, 300, 460, 0, WY), FH(700, 320, 460, 0, WY), undefined, 'cut'],
+  handBasket: [FH(640, 100, 560, 1.6, WY), FH(640, 106, 560, 1.6, WY), undefined, 'cut'],
+  count: [CM(.6, 4.6, 140), CM(.6, 4.4, 150), 1.7, 'cut'],
+  rest: [FH(860, 100, 590, 3.4, WY), FH(860, 105, 590, 3.4, WY), undefined, 'cut'],
+  again: [FH(700, 100, 580, 1.6, WY), FH(700, 106, 580, 1.6, WY), 1.0, 'match'],
+  tabba: [CM(1.5, 7.5, 52), CM(2.5, 7.5, 54), undefined, 'wipe'],
+  calm: [CM(0, 3.5, 44), CM(2, 3.5, 46), undefined, 'cut'],
+  fifty: [FH(640, 100, 560, 1.6, WY), FH(640, 104, 560, 1.6, WY), undefined, 'match'],
+  boysRun: [CM(-2, 4.6, 110), CM(1, 4.6, 112), undefined, 'whip'],
+  boysAge: [CM(-1, 4.4, 125), CM(-.6, 4.4, 132), undefined, 'cut'],
+  trainee: [FH(560, 100, 560, 0, WY), FH(560, 104, 560, 0, WY), 1.1, 'cut'],
+  paper: [FH(860, 190, 380, 0, DK), FH(860, 205, 380, 0, DK), .8, 'cut'],
+  nosebleed: [FH(560, 82, 640, 1.6, WY), FH(560, 86, 640, 1.6, WY), undefined, 'cut'],
+  noBleed: [CM(.4, 4.6, 125), CM(.6, 4.6, 132), 1.0, 'cut'],
+  pile: [CM(.4, 4.4, 115), CM(.6, 4.4, 120), undefined, 'wipe'],
+  pileEmpty: [FH(1100, 230, 420, .8, DK), FH(1100, 248, 420, .8, DK), .9, 'cut'],
+});
+Object.assign(CAMK, {
+  ch3open: [[0, CM(-.4, SURF + 4.6, 170)], [1.2, CM(-.2, SURF + 4.4, 160)], [2.6, CM(2, 8, 46)], [3.8, CM(2, 8, 47)]],
+});

@@ -15,5 +15,5 @@ const IMG = {};
 for (const n of []) { try { const r = await fetch(`/@film/img/${n}_a.png`); if (!r.ok) continue; const im = new Image(); im.src = URL.createObjectURL(await r.blob()); await im.decode(); IMG[n] = im; } catch (e) {} }
 // mottled paper texture (screen space), made once
 const TEX = document.createElement('canvas'); TEX.width = W; TEX.height = H; { const x = TEX.getContext('2d'); const r = mulberry(5);
-  for (let i = 0; i < 2600; i++) { const px = r() * W, py = r() * H, rr = (6 + r() * 60) * W / 1080; x.fillStyle = r() < .5 ? `rgba(255,255,255,${.03 + r() * .05})` : `rgba(0,0,0,${.03 + r() * .06})`; x.beginPath(); x.arc(px, py, rr, 0, 6.3); x.fill(); }
+  for (let i = 0; i < 2600; i++) { const px = r() * W, py = r() * H, rr = (6 + r() * 60) * Math.min(W, H) / 1080; x.fillStyle = r() < .5 ? `rgba(255,255,255,${.03 + r() * .05})` : `rgba(0,0,0,${.03 + r() * .06})`; x.beginPath(); x.arc(px, py, rr, 0, 6.3); x.fill(); }
   for (let i = 0; i < 26000; i++) { x.fillStyle = r() < .5 ? 'rgba(255,255,255,.07)' : 'rgba(0,0,0,.08)'; x.fillRect(r() * W, r() * H, 2, 2); } }

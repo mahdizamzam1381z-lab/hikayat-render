@@ -1,7 +1,7 @@
 const V = (x) => x + VO;
 // ---------------- camera ----------------
 let cam = { x: 0, y: 0, s: 100 };
-const K = W / 1080;
+const K = Math.min(W, H) / 1080;   // pearl-long (16:9): scale from the short side so 1080x1920 and 1920x1080 keep the same character/line sizes
 const X = (x) => W / 2 + (x - cam.x) * cam.s;
 const Y = (y) => H * 0.5 - (y - cam.y) * cam.s;
 const P = (x, y) => [X(x), Y(y)];

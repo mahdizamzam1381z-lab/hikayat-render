@@ -1,0 +1,57 @@
+{
+ "video": "pearl-long-final.mp4",
+ "size": "1920x1080",
+ "fps": 30,
+ "duration": 413.07,
+ "vo_offset": 0.2,
+ "chapters": [
+  {
+   "chapter": 1,
+   "title": "السلف… قبل البحر",
+   "first_shot": "hook",
+   "start": 0.0,
+   "end": 61.14,
+   "length": 61.14
+  },
+  {
+   "chapter": 2,
+   "title": "عدّة الغيص",
+   "first_shot": "ch2open",
+   "start": 61.14,
+   "end": 133.74,
+   "length": 72.6
+  },
+  {
+   "chapter": 3,
+   "title": "حياتك بيد السيب",
+   "first_shot": "ch3open",
+   "start": 133.74,
+   "end": 196.33,
+   "length": 62.59
+  },
+  {
+   "chapter": 4,
+   "title": "أكلة وحدة… وصوت النهام",
+   "first_shot": "ch4open",
+   "start": 196.33,
+   "end": 267.94,
+   "length": 71.61
+  },
+  {
+   "chapter": 5,
+   "title": "الدول والجرجور",
+   "first_shot": "ch5open",
+   "start": 267.94,
+   "end": 331.09,
+   "length": 63.15
+  },
+  {
+   "chapter": 6,
+   "title": "القفال… والحساب",
+   "first_shot": "ch6open",
+   "start": 331.09,
+   "end": 413.07,
+   "length": 81.98
+  }
+ ]
+}

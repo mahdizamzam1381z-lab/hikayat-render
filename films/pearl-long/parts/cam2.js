@@ -12,7 +12,7 @@ Object.assign(CAMS, {
   stone: [FH(640, 100, 560, 1.6, WY), FH(640, 104, 560, 1.6, WY), 1.45, 'cut'],
   stoneKg: [FH(760, 100, 560, 1.6, WY), FH(760, 104, 560, 1.6, WY), undefined, 'match'],
   kg: [FH(1000, 200, 360, 0, DK), FH(1000, 212, 360, 0, DK), .8, 'cut'],
-  zabeelRope: [CM(1.8, -2.2, 210), CM(1.8, -2.4, 230), 2.6, 'cut'],
+  zabeelRope: [CM(1.8, -1.6, 150), CM(1.8, -1.7, 160), 2.6, 'cut'],
   yidaTie: [FH(640, 100, 560, 1.6, WY), FH(640, 100, 560, 1.6, WY), undefined, 'cut'],
   breath: [FH(640, 105, 560, 1.6, WY), FH(640, 112, 560, 1.6, WY), 1.75, 'cut'],
   descend: [FH(820, 165, 380, 1.6, WY), FH(820, 180, 380, 1.6, WY), undefined, 'match'],

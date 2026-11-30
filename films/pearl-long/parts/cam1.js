@@ -11,7 +11,7 @@ Object.assign(CAMS, {
   debt: [CM(1.0, 2.6, 210), CM(1.0, 2.3, 240), 1.5, 'cut'],
   seabedDebt: [CM(0, 9, 70), CM(0, 4, 70), undefined, 'match'],
   nakhTawash: [CM(-.8, 3.6, 105), CM(.4, 3.6, 112), 2.1, 'whip'],
-  strings: [CM(.6, 5.6, 64), CM(.6, 5.6, 68), undefined, 'cut'],
+  strings: [CM(.6, 4.6, 82), CM(.6, 4.6, 86), undefined, 'cut'],
   oysterShut: [CM(0, 7.8, 118), CM(0, 8.1, 132), 1.1, 'match'],
   rakba: [CM(0, 4.6, 42), CM(3, 4.6, 46), undefined, 'wipe'],
   farewell: [CM(3.4, 3.2, 88), CM(4.4, 3.2, 94), undefined, 'cut'],

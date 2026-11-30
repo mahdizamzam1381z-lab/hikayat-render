@@ -80,7 +80,7 @@ jobs:
         run: |
           cd films/${{ inputs.film }}
           git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
-          git add -f voice.wav voice_cut.wav words_cut.json times.json mids.txt 2>/dev/null || true
+          for f in voice.wav voice_cut.wav words_cut.json times.json mids.txt; do [ -f "$f" ] && git add -f "$f"; done
           git commit -m "voice + timing for ${{ inputs.film }} [skip ci]" || echo "nothing to commit"
           git push || echo "push skipped"
 

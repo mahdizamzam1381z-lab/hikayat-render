@@ -12,13 +12,13 @@ log(){ echo "::group::$1"; }; end(){ echo "::endgroup::"; }
 
 voice(){
   log voice; cd "$F"
-  [ -n "${GEMINI_API_KEY:-}" ] || { echo "::error::GEMINI_API_KEY secret is not set in the repo"; exit 1; }
-  $PY tts.py N.txt voice.wav
+  if [ -f voice.wav ] && [ "${FORCE_TTS:-0}" != 1 ]; then echo "voice.wav already in repo (made in Hark): skipping TTS"
+  else [ -n "${GEMINI_API_KEY:-}" ] || { echo "::error::GEMINI_API_KEY secret is not set in the repo"; exit 1; }; $PY tts.py N.txt voice.wav; fi
   $PY cut.py voice.wav voice_cut.wav 0.35
   $PY whisp.py ar N.txt
-  $PY align.py
+  if [ -f shots.js ]; then $PY align.py; else echo "no shots.js yet: words only"; fi
   if [ "$RETIME" = 1 ] && [ -f retime.py ]; then $PY retime.py; fi
-  cp words_cut.json times.json "$OUT/"; end
+  cp words_cut.json "$OUT/"; [ -f times.json ] && cp times.json "$OUT/" || true; end
 }
 
 stills(){

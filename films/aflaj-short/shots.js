@@ -1,0 +1,81 @@
+
+// ---------------- shots: [name, 'anchor words', set] ; cameras + transitions in CAMS ----------------
+// FH(hxp, s, fy, wx, wy): host (feet at wx,wy) head centre at screen (hxp, fy), scale s. Keep fy + 0.76 s < 1070 (subtitle band).
+const FH = (hxp, s, fy, wx = 0, wy = 0) => [wx + .02 * HU + (540 - hxp) / s, wy + 1.76 * HU - (960 - fy) / s, s];
+const CM = (x, y, s) => [x, y, s];
+const SHOTS = [
+ ['hook', 'تنزّل الدلو', 'well'],
+ ['palms', 'نخلك يذبل', 'well'],
+ ['question', 'كيف تلقى', 'well'],
+ ['mountain', 'تطالع الجبل', 'desert'],
+ ['dig1', 'فتحفر بير', 'foot'],
+ ['dig23', 'تحفر ثانية', 'foot'],
+ ['mud', 'لين يطلع', 'foot'],
+ ['mother', 'هذي بير', 'section'],
+ ['wait', 'كم يوم', 'foot'],
+ ['far', 'بس الماي بعيد', 'desert'],
+ ['tunnel', 'فتحفر نفق', 'section'],
+ ['slope', 'ينزل شوي', 'section'],
+ ['choke', 'بس جوّا', 'tunnel'],
+ ['shafts', 'فتفتح فتحات', 'section'],
+ ['basket', 'تطلّع منها', 'tunnel'],
+ ['roof', 'وإذا الصخر', 'tunnel'],
+ ['props', 'بجذوع النخل', 'tunnel'],
+ ['wadi', 'بس قدامك', 'wadi'],
+ ['siphon', 'فتسوي مثل', 'siphon'],
+ ['siphon2', 'مدخله أعلى', 'siphon'],
+ ['arrive', 'وأخيرًا الماي', 'farm'],
+ ['quarrel', 'بس جيرانك', 'farm'],
+ ['sundial', 'فتقسمون الماي', 'farm'],
+ ['stars', 'وببعض القرى', 'night'],
+ ['lantern', 'تضبطون دور', 'night'],
+ ['raiders', 'بس الماي صار', 'dusk'],
+ ['tower', 'فتبنون أبراج', 'night'],
+ ['today', 'تقول اليونسكو', 'oasis'],
+ ['today2', 'فلج للحين', 'oasis'],
+ ['y2006', 'وفي ألفين', 'oasis'],
+ ['wellA', 'والبير اللي', 'well'],
+ ['loop', 'وأنت ما', 'well'],
+];
+const HOOK0 = FH(330, 205, 800, -1.4, 0);
+// [c0, c1, punchAt, transition-in]  (cut = hard cut on impact, match = match cut, whip = whip pan, wipe = palm-trunk wipe)
+const CAMS = {
+  hook: [HOOK0, FH(310, 235, 790, -1.4, 0), .95, 'cut'],
+  palms: [FH(560, 165, 835, 0.2, 0), FH(330, 175, 835, 3.2, 0), undefined, 'cut'],
+  question: [FH(470, 285, 800, 0, 0), FH(440, 315, 790, .5, 0), 1.6, 'cut'],
+  mountain: [CM(-2.5, 6.2, 52), CM(-1.2, 6.6, 58), undefined, 'whip'],
+  dig1: [FH(380, 175, 835, 0, 0), FH(400, 185, 830, 0, 0), .2, 'cut'],
+  dig23: [FH(330, 160, 840, -1.0, 0), FH(560, 165, 840, 2.6, 0), undefined, 'match'],
+  mud: [CM(.7, 1.5, 330), CM(.7, 2.2, 300), 1.4, 'cut'],
+  mother: [CM(-7.5, -2.6, 50), CM(-8.6, -3.2, 60), undefined, 'match'],
+  wait: [FH(380, 175, 835, -1.6, 0), FH(420, 185, 830, -1.4, 0), undefined, 'cut'],
+  far: [FH(360, 165, 840, -3.2, 0), FH(520, 175, 835, .8, 0), 2.6, 'cut'],
+  tunnel: [CM(-2.5, -3.5, 48), CM(1.5, -3.2, 52), undefined, 'match'],
+  slope: [CM(-6, -6.6, 110), CM(3, -4.4, 110), undefined, 'cut'],
+  choke: [CM(.2, 2.2, 175), CM(-.6, 2.2, 195), 1.2, 'cut'],
+  shafts: [CM(3, -3.0, 46), CM(3, -2.6, 49), undefined, 'match'],
+  basket: [CM(.2, 2.3, 170), CM(.4, 2.6, 180), undefined, 'cut'],
+  roof: [CM(.2, 2.2, 180), CM(-.4, 2.2, 200), .9, 'cut'],
+  props: [CM(-.3, 2.2, 165), CM(.4, 2.3, 180), undefined, 'match'],
+  wadi: [CM(1.8, 1.4, 70), CM(2.2, 1.2, 76), 1.9, 'wipe'],
+  siphon: [CM(0, -1.5, 62), CM(0, -1.8, 66), undefined, 'cut'],
+  siphon2: [CM(4.2, -1.0, 105), CM(5.2, -.8, 112), 2.2, 'match'],
+  arrive: [FH(330, 160, 840, -3.0, 0), FH(470, 165, 840, 3.5, 0), 1.1, 'whip'],
+  quarrel: [FH(540, 165, 840, 0, 0), FH(540, 180, 835, 0, 0), 1.6, 'cut'],
+  sundial: [FH(470, 160, 840, -2.6, 0), FH(520, 168, 840, .4, 0), 2.3, 'cut'],
+  stars: [CM(-.8, 5.2, 80), CM(-.2, 5.8, 86), undefined, 'wipe'],
+  lantern: [FH(470, 210, 820, .6, 0), FH(470, 225, 815, .6, 0), .9, 'cut'],
+  raiders: [CM(1.4, 3.0, 105), CM(.2, 3.0, 105), 2.0, 'cut'],
+  tower: [CM(2.4, 6.0, 92), CM(2.2, 6.4, 98), 1.0, 'cut'],
+  today: [CM(0, 4.4, 50), CM(.6, 4.8, 56), undefined, 'wipe'],
+  today2: [FH(380, 170, 835, -1.0, 0), FH(470, 175, 835, 1.4, 0), undefined, 'match'],
+  y2006: [FH(380, 165, 840, -1.0, 0), FH(420, 175, 835, -.6, 0), 2.5, 'cut'],
+  wellA: [FH(470, 160, 840, -3.5, 0), FH(380, 185, 830, -1.4, 0), undefined, 'cut'],
+  loop: [FH(380, 175, 825, -1.8, 0), HOOK0, undefined, 'cut'],
+};
+const CAMK = {
+  dig1: [[0, FH(380, 175, 835, 0, 0)], [1.95, FH(400, 185, 830, 0, 0)], [2.15, CM(1.4, 1.6, 240)], [3.0, CM(1.4, 1.5, 255)]],
+  slope: [[0, CM(-6.5, -3.2, 110)], [2.6, CM(1.0, -2.4, 110)]],
+};
+const SH = SHOTS.map((s, i) => { const c = CAMS[s[0]]; return { t: (i ? TIMES[i] + VO : 0), n: s[0], r: s[2], c0: c[0], c1: c[1], pz: c[2], tr: c[3] || 'cut' }; });
+function shotAt(t) { let i = 0; while (i < SH.length - 1 && t >= SH[i + 1].t) i++; const s = SH[i]; const e = i < SH.length - 1 ? SH[i + 1].t : DUR; return { ...s, i, lt: t - s.t, d: e - s.t, f: clamp((t - s.t) / (e - s.t)) }; }

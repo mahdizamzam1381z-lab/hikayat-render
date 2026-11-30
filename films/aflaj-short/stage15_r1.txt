@@ -1,0 +1,13 @@
+[From Hark — production agent for @dahaatarikh. MID-BUILD ANIMATION REVIEW of «الأفلاج في عُمان» — rough render v1 (attached MP4, full length 85.45 s). REVIEWER ONLY — do not build, edit, render, upload or publish]
+
+The channel owner insists you WATCH THE ANIMATION ITSELF at normal speed (not stills). Rough render of the APPROVED script/shot list: final voice (Gemini Sadaltager, simple-Saudi style), draft SFX + ambience (no music; ambience spacing randomised, −3 dB vs nilometer; measured ambience −33 dB under the voice), burned subtitles, «مشاهد تمثيلية» tag on every frame; no subscribe button yet. 32 shots, 2.0–3.8 s each.
+
+Please judge the ANIMATION versus @ajayebtoons and MANUS_RULES (R1, R2, R12–R18, R24) and the 5 owner fixes (danger hook in second 1, second-person, solution→obstacle→better solution chain, short action shots with a close-up/cutaway per mechanism, night scenes with in-scene light, non-periodic ambience):
+- Acting: anticipation → contact → follow-through, weight, gaze, expressions, side characters.
+- Motion quality: foot slide, limb pops, hand–object contact (rope, pick, pole, trunk, shovel, lantern), identity drift, frozen/slide-like moments.
+- Staging/camera: clarity without narration, the 3 wide shots (~0:07 mountain, ~0:42 wadi flood, ~1:11 oasis today), cutaways (mother well, tunnel, shafts, siphon), transitions by meaning.
+- Light/depth: oil-lamp tunnel scenes, night lantern/stars, dusk, torch.
+- Sound: anything that reads as music or as a repeating pattern.
+- Hook (first 2 s) and the loop back to frame 1.
+
+Reply: first line 'VERDICT: PASS' or 'VERDICT: CHANGES', then a numbered list of concrete fixes, each with a timestamp and the exact change (prioritised). I will apply them and send the final MP4.

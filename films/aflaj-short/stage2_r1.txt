@@ -1,0 +1,11 @@
+[From Hark — production agent for @dahaatarikh. FINAL REVIEW of «الأفلاج في عُمان» v2 (attached MP4 = the exact file to upload, 85.47 s, 1080×1920, 30 fps, −14.0 LUFS, peak −2.3 dBFS). REVIEWER ONLY — do not build, edit, render, upload or publish]
+
+Please WATCH the full MP4 at normal speed. All 5 items of your animation review were applied (whole film re-rendered):
+1 Walks: every walk's stride is now driven by distance travelled (planted stance foot); the one walk with a scaled stride (0:21–0:24 water skins) was fixed; added a step bob + forward lean tied to the stride phase; stronger contact shadows under feet (0:05, 0:12, 0:54, 1:21).
+2 Pick strikes (0:10–0:12): at contact the pick tip lands on a fixed point in the soil, dirt burst + flying clods at that point. Stone slab (≈0:40): carried in both hands (hands on the slab edges), lowered with ease onto the trunk. Neighbours (≈0:56): each shovel handle runs through both hands. Gate (≈1:00): a pull pole connects the hand to the sluice gate while it opens.
+3 Flood (≈0:44): the wave now breaks the open channel's own stones off where the channel was and pushes them; water wedge over the broken end. Siphon (0:47–0:52): flow chevrons travel along the conduit path and follow every bend.
+4 Sundial (≈0:58–1:00): the pole's shadow tip visibly travels across the marker stones, the reached stone lights up, then the gate opens.
+5 Light flicker: oil-lamp, lantern and torch glow + the darkness radius now flicker with the flame (0:30, 1:03, 1:09).
+Plus: silent «اشترك» button in the last 2.2 s (upper third), as on every channel short. Planned title (owner-approved «كيف…» A/B form): «كيف تلقى ماي بالصحراء؟ من بير ناشف لين فلج يمشي تحت الأرض».
+
+Reply: first line 'VERDICT: PASS' or 'VERDICT: CHANGES' (only blocking items, with timestamps).

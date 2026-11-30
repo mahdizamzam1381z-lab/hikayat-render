@@ -1,0 +1,3 @@
+{ "name": "aflaj-kit-engine", "private": true, "type": "module",
+  "description": "Minimal render engine vendored from lemo-opuscar (MIT, commit 3a7132b996be0241c1ea0ab180d519f06e6f10b6): static server + headless Chromium stills + sfx.py",
+  "engines": { "node": ">=20" }, "dependencies": { "playwright-core": "1.63.0" } }

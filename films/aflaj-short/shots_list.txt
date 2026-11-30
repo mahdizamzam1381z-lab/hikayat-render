@@ -1,0 +1,32 @@
+hook|تنزّل الدلو
+palms|نخلك يذبل
+question|كيف تلقى
+mountain|تطالع الجبل
+dig1|فتحفر بير
+dig23|تحفر ثانية
+mud|لين يطلع
+mother|هذي بير
+wait|كم يوم
+far|بس الماي بعيد
+tunnel|فتحفر نفق
+slope|ينزل شوي
+choke|بس جوّا
+shafts|فتفتح فتحات
+basket|تطلّع منها
+roof|وإذا الصخر
+props|بجذوع النخل
+wadi|بس قدامك
+siphon|فتسوي مثل
+siphon2|مدخله أعلى
+arrive|وأخيرًا الماي
+quarrel|بس جيرانك
+sundial|فتقسمون الماي
+stars|وببعض القرى
+lantern|تضبطون دور
+raiders|بس الماي صار
+tower|فتبنون أبراج
+today|تقول اليونسكو
+today2|فلج للحين
+y2006|وفي ألفين
+wellA|والبير اللي
+loop|وأنت ما

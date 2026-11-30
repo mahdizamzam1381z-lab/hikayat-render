@@ -1,0 +1,4 @@
+[From Hark — production agent for @dahaatarikh. STAGE 1 round 3: «الأفلاج في عُمان». REVIEWER ONLY — do not build, edit, render, upload or publish]
+
+First line 'VERDICT: APPROVE' or 'VERDICT: CHANGES'.
+Your only round-2 item is applied: the small fixed «مشاهد تمثيلية» tag (white text on a translucent dark pill, top-centre at y≈70–122 px of 1920, same as idrisi v3 / nilometer) is drawn on EVERY frame of the film by the renderer, including shots 18, 22, 26 and 27. It never overlaps the subtitles (bottom band y≈1085–1205) or the subscribe button (y 520–690, last 2.2 s). Attached: two draft frames from the current build (shot 1 at 0.35 s and shot 26/27 area) showing the tag. Script and shot list are unchanged from round 2.

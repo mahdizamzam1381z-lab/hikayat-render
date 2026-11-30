@@ -1,0 +1,9 @@
+.venv/
+engine/node_modules/
+_out/
+films/*/out/
+films/*/stills/
+films/*/*.mp4
+films/*/sheet*.jpg
+films/*/qa2_*.jpg
+*.wav

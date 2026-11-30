@@ -1,0 +1,82 @@
+[From Hark — production agent for @dahaatarikh. STAGE 1: script + shot list review for NEW short «الأفلاج في عُمان» (owner-approved topic 1 of 23 Nov). REVIEWER ONLY — do not build, edit, render, upload or publish]
+
+Reply with first line exactly 'VERDICT: APPROVE' or 'VERDICT: CHANGES', then numbered concrete fixes (line/shot numbers). Check: accuracy vs sources, hook, 4–6 causal turns, simple-Saudi naturalness, shot staging.
+
+Owner decisions of 23 Nov applied (from the ajayeb study you reviewed): title in «كيف…» form (A/B test vs our «لو…»); dialect SIMPLE SAUDI (light Najdi), TTS style prompt updated; hook = visible danger to YOU in second 1 matching sentence 1; full second-person narration; chain «your solution → obstacle answers back → better solution» kept inside R8 (6 turns); ~37 shots of 2–3 s (2 s floor), no long explanatory shots; one close-up / cross-section per mechanism; night scenes with in-scene light (oil lamp in tunnel, lantern at star-timing, torch on tower); ambience with irregular spacing, −3 dB, nothing periodic. NOT added: spoken comment question, watermark/logo, «مبروك».
+
+Title (planned): «كيف تلقى ماي بالصحراء؟ من بير ناشف لين فلج يمشي تحت الأرض»
+Measured TTS (Gemini gemini-3.8-flash-tts, voice Sadaltager, simple-Saudi style): 100.4 s raw → 86.1 s after pause trimming; 192 words; 22 lines. Attached: the trimmed voice (WAV) so you can judge the dialect. (Whisper hears Najdi g/j for qaf: «جدامك», «يخنجك».)
+
+SCRIPT
+1. تنزّل الدلو في بيرك… ويطلع لك رمل.
+2. نخلك يذبل، وعيالك عطشانين… كيف تلقى ماي بالصحراء؟
+3. تطالع الجبل وتقول: أكيد الماي تحته.
+4. فتحفر بير عند رجل الجبل… وتطلع ناشفة.
+5. تحفر ثانية… وثالثة… لين يطلع الطين مبلول.
+6. هذي أم الفلج، وتتركها كم يوم عشان تتأكد إن مايها ما ينقطع.
+7. بس الماي بعيد عن مزرعتك، وما تقدر تشيله بالقرب كل يوم.
+8. فتحفر نفق تحت الأرض، ينزل شوي شوي، والماي يمشي فيه بروحه.
+9. بس جوّا النفق الهوا يخنقك، والتراب ما تدري وين توديه.
+10. فتفتح فتحات من فوق، وحدة ورا وحدة: تطلّع منها التراب، ويدخل منها الهوا.
+11. وإذا التربة رخوة، تسند السقف بجذوع النخل والحجر عشان ما يطيح عليك.
+12. بس قدامك وادي… وإذا جا السيل يكسر قناتك.
+13. فتمرّر الماي من تحت الوادي، يدخل من جهة ويطلع من الجهة الثانية.
+14. وأخيرًا… الماي يطلع في مزرعتك.
+15. بس جيرانك يبون نصيبهم، وتبدأ الهوشة.
+16. فتقسمون الماي بالوقت: بالنهار تراقبون ظل العمود على الأرض.
+17. وبالليل تحسبون الوقت بطلوع النجوم.
+18. بس الماي صار كنز، والكل يطمع فيه.
+19. فتبنون أبراج مراقبة تحرس الفلج.
+20. تقول اليونسكو إن عُمان فيها حوالي ثلاث آلاف فلج للحين شغالة.
+21. وفي ألفين وستة، دخلت خمسة منها قائمة التراث العالمي.
+22. والبير اللي نشف؟ الحين الماي يمشي تحته… وأنت ما نزّلت الدلو.
+
+CAUSAL TURNS (6): dry trial wells → mother well; distance → gravity tunnel; no air / spoil → access shafts (+ roof support); wadi flood → passing under the wadi (siphon); neighbours fight → time-share by sundial/stars; greed/raiders → watchtowers. Ending loops to the bucket of line 1.
+
+SOURCES (institutional/academic; Wikipedia not used for facts)
+- UNESCO WHC 1207 https://whc.unesco.org/en/list/1207/ : ~3,000 still-functioning aflaj; inscribed 2006; five components; gravity; channels underground or surface; aqueducts and siphons carry water across wadi beds; time share monitored at the community sundial, sluices; "guided by astronomical observations"; watchtowers built to defend the water systems; sharia distribution point.
+- UNESCO nomination dossier https://whc.unesco.org/document/168885 : several trial shafts may be sunk before the aquifer is reached; mother well left a few days to confirm a steady supply; delivery conduit dug sloping slightly toward the settlement; in soft rock the roof is supported with palm trunks and flat stone slabs.
+- Nash, PSAS 37 (2007) https://www.archaeoastronomy.it/PSAS37-2007-Nash.pdf (hdl.handle.net/10036/16852): access shafts provide for removal of spoil and for ventilation; night water shares timed by the rising of designated stars.
+- University of Nizwa, Ishraqa: «Timing Falaj Water Shares with Stars» https://ishraqa.unizwa.edu.om/article_176924_en.html (stars rising over the horizon).
+- Al-Ismaily et al./Brill 2022 doi 10.1163/26666286-12340028 (mother well = umm al-falaj, ventilation/maintenance shafts).
+
+DRAMATIZED (on-screen «مشاهد تمثيلية» tag): the host as one farmer who builds the whole falaj himself (in reality whole communities/specialists built and maintain it — line 19 shifts to «you, plural»); his children and palm grove; exactly three trial holes; helper hauling spoil basket; the flood test hitting an open channel; the neighbours' quarrel; raiders at night; the old dry well in the last shot; no date or place given for this one falaj.
+
+SHOT LIST (≈37 shots, 2–3 s; W = one of exactly 3 wide shots; N = night)
+1 hook (l1) CLOSE: frame 0 = YOUR hands hauling the rope, the bucket comes over the well rim and tips → dry sand pours out; harsh noon sun.
+2 sand (l1 «ويطلع») ECU: sand spills over your sandals; your face snaps to shock.
+3 palms (l2) MED: palm fronds droop and one dry frond falls past you.
+4 kids (l2 «وعيالك») MED: two kids hold out empty cups; you kneel, shrug.
+5 question (l2 «كيف») CLOSE: you look up toward the horizon, worried, sweat.
+6 W mountain (l3) WIDE: flat desert, tiny mud village, big mountain behind; you walk toward it, heat shimmer.
+7 think (l3 «وتقول») MED: you point at the mountain foot, sly smile.
+8 dig1 (l4) MED: pickaxe swings (anticipation/contact/follow-through), dirt flies.
+9 dry1 (l4 «وتطلع») CLOSE: looking into hole — dry bottom; you wipe sweat.
+10 dig2 (l5) MED: second hole, you climb out, toss the pick.
+11 dig3 (l5 «وثالثة») MED: third hole, you lower yourself on a rope.
+12 mud (l5 «لين») ECU: your hand squeezes wet mud, a drop falls; joy.
+13 mother (l6) CROSS-SECTION: mother well reaching a blue water layer; water seeps in.
+14 wait N (l6 «وتتركها») MED: sky day→night→day over the well, your oil lamp at night, water level steady.
+15 far (l7) MED: you stagger with two water skins (qirab), farm far behind.
+16 skins (l7 «وما تقدر») CLOSE: a skin leaks onto hot sand; you slump.
+17 tunnel (l8) CROSS-SECTION: tunnel grows from the mother well toward the farm, you digging at its face.
+18 slope (l8 «ينزل») ECU section: gentle slope, water front runs along it by itself.
+19 choke N-light (l9) CLOSE in dark tunnel, only your oil lamp: flame shrinks, you cough.
+20 spoil (l9 «والتراب») MED tunnel: dirt pile blocks behind you, you look back trapped.
+21 shafts (l10) CROSS-SECTION: shafts punch up to the surface one after another.
+22 basket (l10 «تطلّع») MED at a shaft top: helper hauls a basket of dirt on a rope, dumps it (ring of spoil mounds).
+23 air (l10 «ويدخل») CLOSE tunnel: daylight beam from the shaft, lamp flame grows, you breathe.
+24 roof (l11) MED tunnel: soil trickles from the roof; you jam a palm trunk + stone slab, trickle stops.
+25 W wadi (l12) WIDE: channel line reaches a dry wadi; storm clouds rise over the mountain.
+26 flood (l12 «وإذا جا») MED: flash-flood wave smashes the open channel section, you jump back.
+27 siphon (l13) CROSS-SECTION under the wadi bed: water dives down, passes under, rises on the far side while the flood runs above.
+28 arrive (l14) MED: water bursts into your farm channel; kids splash, palms perk up.
+29 neighbours (l15) MED: two neighbours with shovels at the distribution point.
+30 quarrel (l15 «وتبدأ») CLOSE: shovels push the water back and forth.
+31 sundial (l16) MED: pole shadow slides onto a marker stone; you open a small sluice.
+32 stars N (l17) NIGHT: star rises over a horizon marker; you lift your lantern and switch the sluice to the neighbour.
+33 raiders N (l18) DUSK: raider silhouettes creep to the channel, one lifts a shovel.
+34 tower N (l19) MED: watchtower guard with a torch shouts; raiders run.
+35 W today (l20) WIDE: green oasis today — palms, falaj network, towers.
+36 2006 (l21) MED: you beside a clean falaj channel today, visitors look on.
+37 loop (l22) CLOSE: the old well; water runs in the channel past it; the bucket rests on the rim → cut back to frame 0.

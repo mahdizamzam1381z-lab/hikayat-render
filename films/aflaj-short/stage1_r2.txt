@@ -1,0 +1,68 @@
+[From Hark — production agent for @dahaatarikh. STAGE 1 round 2: «الأفلاج في عُمان» script + timed shot list. REVIEWER ONLY — do not build, edit, render, upload or publish]
+
+First line 'VERDICT: APPROVE' or 'VERDICT: CHANGES' (only blocking items). All 6 round-1 items applied:
+1 line 6 → «هذي بير الأم، وتخليها كم يوم تتأكد إن مايها ثابت وما ينقطع.»  2 line 7 → «…وما تقدر تنقله بالقِرَب كل يوم.»  3 line 11 → «وإذا الصخر لين، تسند السقف بجذوع النخل وصفايح حجر عشان ما ينهار.» (shot 'roof/props' = soft rock, palm trunks + stone slabs)
+4 line 17 → «وببعض القرى، بالليل تضبطون دور الماي بطلوع نجوم تعرفونها.»  5 line 13 → «فتسوي مثل بعض الأفلاج: مجرى مسكّر تحت الوادي، مدخله أعلى من مخرجه، فيطلع الماي من الجهة الثانية.» Shots siphon/siphon2 = covered inverted conduit; inlet visibly higher than outlet (dashed level line), gravity flow arrows.
+6 New shot list below: 32 shots, every shot 2.0–3.8 s (ASL 2.67 s), real voice timings; host changes position in 27 of 32 shots; each shot has ≥3 timed events (local seconds). Loop: last shot ends on the exact frame-0 camera, rope and bucket pose.
+New TTS (same voice/model/simple-Saudi style): 99.4 s raw → 85.3 s trimmed (85.45 s film); 198 words.
+
+SCRIPT
+1 تنزّل الدلو في بيرك… ويطلع لك رمل.
+2 نخلك يذبل، وعيالك عطشانين… كيف تلقى ماي بالصحراء؟
+3 تطالع الجبل وتقول: أكيد الماي تحته.
+4 فتحفر بير عند رجل الجبل… وتطلع ناشفة.
+5 تحفر ثانية… وثالثة… لين يطلع الطين مبلول.
+6 هذي بير الأم، وتخليها كم يوم تتأكد إن مايها ثابت وما ينقطع.
+7 بس الماي بعيد عن مزرعتك، وما تقدر تنقله بالقِرَب كل يوم.
+8 فتحفر نفق تحت الأرض، ينزل شوي شوي، والماي يمشي فيه بروحه.
+9 بس جوّا النفق الهوا يخنقك، والتراب ما تدري وين توديه.
+10 فتفتح فتحات من فوق: تطلّع منها التراب، ويدخل منها الهوا.
+11 وإذا الصخر لين، تسند السقف بجذوع النخل وصفايح حجر عشان ما ينهار.
+12 بس قدامك وادي… وإذا جا السيل يكسر قناتك.
+13 فتسوي مثل بعض الأفلاج: مجرى مسكّر تحت الوادي، مدخله أعلى من مخرجه، فيطلع الماي من الجهة الثانية.
+14 وأخيرًا… الماي يطلع في مزرعتك.
+15 بس جيرانك يبون نصيبهم، وتبدأ الهوشة.
+16 فتقسمون الماي بالوقت: بالنهار تراقبون ظل العمود على الأرض.
+17 وببعض القرى، بالليل تضبطون دور الماي بطلوع نجوم تعرفونها.
+18 بس الماي صار كنز، والكل يطمع فيه.
+19 فتبنون أبراج مراقبة تحرس الفلج.
+20 تقول اليونسكو إن عُمان فيها حوالي ثلاث آلاف فلج للحين شغالة.
+21 وفي ألفين وستة، دخلت خمسة منها قائمة التراث العالمي.
+22 والبير اللي نشف؟ الحين الماي يمشي تحته… وأنت ما نزّلت الدلو.
+
+SHOT LIST (start–end s · framing · M = host changes position · events at local s)
+1 hook 0.0–2.5 CLOSE noon, well mouth · M: you lean back hauling the rope hand over hand (0.0 bucket already rising over rim) · 0.3 bucket clears rim, 0.9 it tips, sand pours on your sandals, 1.5 you stagger back a step, face wide→worried, push-in.
+2 palms 2.5–4.66 MED · M: you turn and walk 2 steps · 0.2 dry frond snaps and falls past you, 0.9 camera pans to two kids holding out empty cups, 1.5 you kneel to them, worried, a kid tips the cup: nothing.
+3 question 4.66–6.76 CLOSE · M: you rise and step forward, shading eyes · 0.3 sweat drop, 1.0 gaze darts left/right, 1.6 look lands on the horizon, brows up.
+4 mountain 6.76–9.38 WIDE #1 · M: you walk from left toward the mountain foot, heat shimmer · 0.4 tiny village behind you, 1.2 you stop and point at the foot, 1.9 sly smile, hawk passes.
+5 dig1 9.38–12.3 MED · M: you step in and swing the pick (anticipation up / contact / dirt burst / follow-through) · 0.2, 0.8, 1.4 three strikes with dirt bursts, 2.1 cut-in to the hole: dry bottom, you wipe sweat.
+6 dig23 12.3–14.5 MED · M: you climb out of hole 2, walk to a 3rd spot · 0.2 toss the pick, 0.9 two dry holes with spoil heaps behind, 1.5 you jump in, rope swings.
+7 mud 14.5–16.6 ECU · M: you rise from a crouch · 0.3 your fist squeezes dark wet mud, 0.9 a drop falls and splashes, 1.4 face breaks into joy, hop.
+8 mother 16.6–18.7 CROSS-SECTION · 0.0 cut to the cutaway: your well reaches the blue water layer, 0.6 water seeps in and rises in the shaft, 1.3 trial holes left dry and short (✗ pill).
+9 wait 18.7–21.12 MED NIGHT→DAY at the well · M: you sit, then stand · 0.2 night, your oil lamp lit beside the well, 1.0 sky brightens to day, 1.6 you lower a bucket: it comes up full (✓).
+10 far 21.12–24.82 MED · M: you stagger left with two water skins on a pole, farm far behind · 0.6 a skin springs a leak on the hot sand, 1.7 you slump, 2.6 you drop the pole and look at the ground — idea face.
+11 tunnel 24.82–27.0 CROSS-SECTION · M: tiny you digs forward at the tunnel face · 0.2 tunnel grows from the mother well toward the farm, 1.0 dirt chunks fly, 1.6 tunnel slope visible (gentle).
+12 slope 27.0–29.5 ECU cutaway · M: you walk beside the water front · 0.3 water released at the well foot, 1.0 the front runs down the gentle slope by itself, 1.8 you point, happy.
+13 choke 29.5–32.7 CLOSE IN TUNNEL, only your oil lamp lights it · M: you crawl back · 0.4 the lamp flame shrinks, 1.2 you cough, hand on chest, 2.1 you turn: a dirt pile blocks the way behind you.
+14 shafts 32.7–34.8 CROSS-SECTION · 0.2, 0.8, 1.4 shafts punch up to the surface one after another, each with a spoil ring on top.
+15 basket 34.8–37.38 MED inside the tunnel under a shaft · M: you step under the shaft · 0.3 a helper's rope lowers, you fill the basket, 1.1 basket rises up the shaft (spoil out), 1.7 a daylight beam floods in, the lamp flame grows, you breathe deep.
+16 roof 37.38–39.5 MED tunnel · M: you step back fast · 0.3 grit trickles from the soft-rock roof, 0.9 a chunk falls, 1.4 you shield your head.
+17 props 39.5–42.14 MED tunnel · M: you carry in a palm trunk · 0.4 jam it upright, 1.2 slide a stone slab on top, 1.9 the trickle stops, you nod.
+18 wadi 42.14–45.44 WIDE #2 storm light · M: you run back up the bank · 0.3 your channel line reaches a dry wadi, storm clouds over the mountain, 1.2 the flood wave rushes in, 1.9 it smashes the open channel section (✗).
+19 siphon 45.44–49.21 CROSS-SECTION under the wadi bed · M: you walk on the surface over it · 0.3 covered conduit dips under the bed, 1.2 water enters at the high inlet, 2.2 flood runs above while the conduit carries water below.
+20 siphon2 49.21–52.3 CLOSE cutaway · M: you run to the far side · 0.4 dashed line shows inlet higher than outlet, 1.3 water rises at the outlet, 2.2 you cheer.
+21 arrive 52.3–55.08 MED farm · M: you run beside the water front · 0.3 water bursts into your farm channel, 1.1 kids splash, 1.9 palms perk up green.
+22 quarrel 55.08–57.6 MED · M: you step between them · 0.2 two neighbours with shovels at the distribution point, 0.9 they push the water each way, 1.6 shovels clash, you raise both hands.
+23 sundial 57.6–61.38 MED · M: you walk to the gate · 0.4 pole shadow slides across marker stones, 1.6 shadow reaches a stone, 2.3 you open the small sluice, water turns to a neighbour's plot.
+24 stars 61.38–63.5 NIGHT · M: you walk out holding a lantern · 0.3 dark village, 0.9 a bright star rises over a horizon marker, 1.5 you point up.
+25 lantern 63.5–65.76 NIGHT CLOSE · M: you crouch at the gate · 0.3 lantern set down, 0.9 you switch the sluice, 1.5 water turns to the neighbour, he nods.
+26 raiders 65.76–68.78 DUSK MED · 0.3 masked raiders creep to the channel, 1.2 one lifts a shovel to cut it, 2.0 you notice from the plot (M: you spin round).
+27 tower 68.78–71.44 MED night · M: you climb onto the tower platform with a torch · 0.3 torch flares, 1.0 you shout, 1.6 raiders run off.
+28 today 71.44–74.2 WIDE #3 today · M: you walk through the green oasis · 0.3 palms sway, 1.0 falaj network glints, 1.8 towers in the distance.
+29 today2 74.2–76.4 MED · M: you walk along a clean channel · 0.3 water flows, 0.9 kids today splash, 1.5 you smile.
+30 y2006 76.4–80.2 MED · M: you guide visitors along the channel · 0.4 visitors arrive, 1.4 one photographs the channel, 2.5 you nod proudly.
+31 wellA 80.2–83.27 MED · M: you walk to the old dry well · 0.4 channel water runs past it, 1.2 you pick up the bucket, 2.2 you look in, smile.
+32 loop 83.27–85.45 CLOSE · M: you lean back hauling the rope · 0.5 camera settles to the frame-0 framing, 1.4 rope and bucket reach the exact frame-0 pose → cut to shot 1.
+
+Light: noon (1–12, 14, 18–23, 28–31), night/oil lamp (9 start, 13, 15–17 tunnel lamp + daylight beam), night lantern (24–25), dusk (26), torch (27). Exactly 3 wide shots (4, 18, 28).
+Sound: voice + sparse SFX (rope creak, sand pour, pick strikes, water, flood roar, shovel clash); ambience wind/insects with irregular spacing at −3 dB vs nilometer; nothing periodic; no music.

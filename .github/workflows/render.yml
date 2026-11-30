@@ -1,0 +1,82 @@
+name: render-short
+
+on:
+  workflow_dispatch:
+    inputs:
+      film:
+        description: "Film folder under films/ (e.g. falcon-short)"
+        required: true
+        default: falcon-short
+      mode:
+        description: "voice = TTS+timing, stills = QA sheets, render = frames+mix+MP4, all = everything"
+        required: true
+        default: all
+        type: choice
+        options: [all, voice, stills, render]
+      retime:
+        description: "Run the film's retime.py after align (only when its overrides match this voice take)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: render-${{ inputs.film }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cache Python venv, Whisper model, Chromium
+        uses: actions/cache@v4
+        with:
+          path: |
+            .venv
+            ~/.cache/huggingface
+            ~/.cache/ms-playwright
+            engine/node_modules
+          key: render-env-${{ runner.os }}-v1-${{ hashFiles('setup.sh', 'engine/package-lock.json') }}
+
+      - name: Setup (apt, Chromium, Python, Whisper, font)
+        run: sh setup.sh
+
+      - name: Pipeline
+        run: bash scripts/ci_pipeline.sh "${{ inputs.film }}" "${{ inputs.mode }}" "${{ inputs.retime && '1' || '0' }}"
+
+      - name: Save voice timing back to the repo
+        if: inputs.mode == 'voice' || inputs.mode == 'all'
+        run: |
+          cd films/${{ inputs.film }}
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          git add -f voice.wav voice_cut.wav words_cut.json times.json mids.txt 2>/dev/null || true
+          git commit -m "voice + timing for ${{ inputs.film }} [skip ci]" || echo "nothing to commit"
+          git push || echo "push skipped"
+
+      - name: Publish outputs to branch out/${{ inputs.film }}
+        if: always()
+        run: |
+          [ -d _out ] && [ "$(ls -A _out)" ] || exit 0
+          cd _out
+          git init -q -b out; git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          echo "run ${{ github.run_id }} · mode ${{ inputs.mode }} · $(date -u +%FT%TZ)" > RUN.txt
+          git add -A; git commit -qm "outputs ${{ inputs.film }} run ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out:refs/heads/out/${{ inputs.film }}
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ inputs.film }}-${{ inputs.mode }}-${{ github.run_id }}
+          path: _out
+          if-no-files-found: ignore
+          retention-days: 14

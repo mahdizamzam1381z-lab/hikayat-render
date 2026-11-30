@@ -17,6 +17,10 @@ on:
         description: "Run the film's retime.py after align (only when its overrides match this voice take)"
         type: boolean
         default: false
+      tools:
+        description: "Also load the حكايات الظل skills/tools (tools/, .venv-tools, tools/webkit)"
+        type: boolean
+        default: false
 
 concurrency:
   group: render-${{ inputs.film }}
@@ -50,6 +54,19 @@ jobs:
 
       - name: Setup (apt, Chromium, Python, Whisper, font)
         run: sh setup.sh
+
+      - name: Cache tools
+        if: inputs.tools
+        uses: actions/cache@v4
+        with:
+          path: |
+            tools
+            .venv-tools
+          key: tools-${{ runner.os }}-v1-${{ hashFiles('scripts/tools.txt', 'scripts/install_tools.sh') }}
+
+      - name: Load skills/tools
+        if: inputs.tools
+        run: bash scripts/install_tools.sh
 
       - name: Pipeline
         run: bash scripts/ci_pipeline.sh "${{ inputs.film }}" "${{ inputs.mode }}" "${{ inputs.retime && '1' || '0' }}"

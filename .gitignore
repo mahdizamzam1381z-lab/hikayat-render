@@ -7,3 +7,5 @@ films/*/*.mp4
 films/*/sheet*.jpg
 films/*/qa2_*.jpg
 *.wav
+tools/
+.venv-tools/

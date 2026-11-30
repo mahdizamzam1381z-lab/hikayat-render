@@ -1,0 +1,42 @@
+name: install-tools
+
+# Installs the «حكايات الظل» skills/tools (27 repos + Python + Node packages), checks them, and caches them
+# so render-short can use them with tools=true without downloading again.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/tools.txt, scripts/install_tools.sh]
+
+jobs:
+  tools:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache tools
+        uses: actions/cache@v4
+        with:
+          path: |
+            tools
+            .venv-tools
+          key: tools-${{ runner.os }}-v1-${{ hashFiles('scripts/tools.txt', 'scripts/install_tools.sh') }}
+      - name: Install tools
+        run: bash scripts/install_tools.sh
+      - name: Inventory
+        if: always()
+        run: |
+          mkdir -p _out
+          { echo "# tools inventory $(date -u +%FT%TZ)"; for d in tools/* tools/directing/*; do [ -d "$d/.git" ] && echo "$d $(git -C $d log -1 --format=%h\ %cs)"; done;
+            .venv-tools/bin/pip list 2>/dev/null | grep -i -E "earshot|librosa|whisperx|torch|numpy|scipy|pillow";
+            (cd tools/webkit && npm ls --depth=0 2>/dev/null); } | tee _out/TOOLS.txt
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          cd _out && git init -q -b out && git add -A && git commit -qm "tools inventory ${{ github.run_id }}" && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out:refs/heads/out/tools
+    permissions:
+      contents: write

@@ -10,7 +10,7 @@ grep -v '^#' "$ROOT/scripts/tools.txt" | while read -r dir repo; do
 done
 # Python packages (CPU torch first so whisperx does not pull CUDA wheels)
 [ -x "$ROOT/.venv-tools/bin/python" ] || python3 -m venv "$ROOT/.venv-tools"
-P=$ROOT/.venv-tools/bin/pip; $P install -q -U pip
+P="$ROOT/.venv-tools/bin/pip --no-cache-dir"; $P install -q -U pip
 $P install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu || { echo "::warning::cpu torch failed"; FAIL=1; }
 $P install -q "$T/earshot" || { echo "::warning::earshot pip install failed"; FAIL=1; }
 $P install -q librosa whisperx numpy scipy pillow || { echo "::warning::librosa/whisperx install failed"; FAIL=1; }

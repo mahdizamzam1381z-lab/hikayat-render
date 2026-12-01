@@ -15,3 +15,4 @@
 - 2026-12-01 05:31Z · run 46583330394 · film hadama-long · mode stills · retime false · result success · outputs: branch out/hadama-long + artifact hadama-long-stills-46583330394
 - 2026-12-01 05:32Z · run 46583666896 · film hadama-long · mode render · retime false · result cancelled · outputs: branch out/hadama-long + artifact hadama-long-render-46583666896
 - 2026-12-01 05:47Z · run 46583730233 · film hadama-long · mode render · retime false · result success · outputs: branch out/hadama-long + artifact hadama-long-render-46583730233
+- 2026-12-01 06:04Z · run 46586815050 · install-tools · result success · inventory: branch out/tools

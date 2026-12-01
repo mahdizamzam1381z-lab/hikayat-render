@@ -6,6 +6,18 @@ Studied 2026-11-30 from transcripts of NabeehTV's only two long videos plus its 
 - Short «انفجار نووي الساعة 3 الفجر… ليش لا تقرب من الشباك؟» (`AjWOq64JKTc`, ~8K views) = the first 60 s of the long video, cut as-is.
 Channel id `UCBYs0m4f6zahZX2BxfVH1OQ`. All other uploads are Shorts cut from these two.
 
+## 0. Chapters and Shorts — what NabeehTV actually does (checked 2026-11-30 from the RSS descriptions)
+- **Yes, both long videos have YouTube timestamp chapters** in the description, under «⏱️ الفصول:», starting at 00:00.
+- **9 chapters each = 8 story chapters + «السؤال الأخير»** (the closing decision/CTA, ~30–35 s).
+  - Nuclear (11:00): 00:00 الساعة 3 الفجر · 00:51 أول دقيقة · 01:43 أول 10 دقائق · 03:23 بعد ساعة · 04:51 بعد 10 ساعات · 06:10 بعد يوم · 07:34 بعد أسبوع · 09:05 بعد شهر · 10:26 السؤال الأخير.
+  - Power cut (11:50): 00:00 الساعة 2:00 ظهرًا · 00:26 أول دقيقة · 02:03 أول ساعة · 03:32 الليلة الأولى · 04:55 اليوم الثاني · 06:45 اليوم الثالث · 08:32 اليوم الخامس · 09:52 اليوم السابع · 11:29 السؤال الأخير.
+  - Chapter titles are **only clock/elapsed-time labels** (no topic names). The first chapter is the short hook (26–51 s); the rest run ~80–110 s; the time gaps grow (minute → hour → day → week → month).
+- **How chapters are signalled in the narration:** by a spoken time line at the chapter start («مرت ساعة كاملة»، «الساعة وحدة الظهر»، «الساعة ثلاث الفجر من اليوم الثاني»، «مر أسبوع»، «اليوم الثالث»، «مر شهر»), usually right after a one-line cliffhanger. No "الفصل الأول"/"الجزء" is ever said. On-screen time cards could not be verified (transcripts only, no frames) — treat as unknown.
+- **Shorts:** the nuclear video was cut into **6 Shorts** (posted 4–6 days after the long video, 2–3 a day, in story order), each a contiguous slice that merges 1–2 chapters: (1) AjWOq64JKTc first seconds + window, (2) vrlBClrzBss fallout + basement, (3) tEc8TNuc2Yo basement supplies + rule 7/10, (4) -3JXpvcCLb4 after a day + brother's message, (5) hG-hESXf-hM after a week, shelter, (6) h09wpKYFwZA after a month.
+  - **Not numbered in the title** (no "جزء 1"). Each Short gets its own question/hook title («بعد انفجار نووي بيوم… تطلع تدوّر على أخوك؟»). Order is only signalled in the description: «وهذا أول جزء من قصة نبيه…» / «في آخر جزء من قصة نبيه…», plus «🎬 القصة كاملة في فيديو «…» على قناة نبيه» in every Short.
+  - Descriptions of long videos: 2-line premise, ✔️ list of the questions answered, chapters, comment question, subscribe line, ⚠️ disclaimer «سيناريو افتراضي… الشخصيات خيالية», sources line (nuclear video), hashtags.
+- **Our rule from this:** ~8 time-labelled chapters in the description (00:00 = hook, 30–50 s), no «السؤال الأخير» chapter (we have no CTA/question); cut **6 Shorts** from contiguous chapter groups, question-style titles, not numbered in the title, «أول جزء/آخر جزء» + full-video link in the description. Spoken chapter starts = a time line, never "الفصل".
+
 ## 1. What they actually do (findings)
 1. **Hook = a clock + a sense + «وفجأة».** First words are a time stamp and a place in the present tense: «الساعة ثلاث الفجر… الشوارع فاضية… وفجأة…». Two or three physical sensations (white light, a crack, heat 45°, elevator stops «طق»), then a phone/radio message that names the disaster. By 0:25 the viewer has a temptation (go to the window / force the elevator door).
 2. **The "last mistake" tease, then the promise.** ~0:30: «لكن المشكلة إنك لو سويت كذا… ممكن تكون آخر غلطة في حياتك». Then the contract of the video: «خلنا نعيش مع نبيه أول شهر/أسبوع… ونشوف هل بينجو، ولا قراراته بتكون سبب نهايته». Then a rewind: «نرجع للساعة ثلاث الفجر».
@@ -22,7 +34,7 @@ Channel id `UCBYs0m4f6zahZX2BxfVH1OQ`. All other uploads are Shorts cut from the
 13. **Rhythm:** short clauses chained with «و»، present tense, ~8–14 words per sentence, lots of «وفجأة / لكن / وهنا / ليش؟ لأن…». Rhetorical «ليش؟» followed immediately by the answer is used 5–8 times per video.
 14. **Dialect markers:** وش، الحين، لين، يطالع، يلقى، يبي، مو، بس، عشان، شوي شوي، تكفون، يتهاوش، يعصب، ما راح، خلك، جايينك، الصح إنك…
 
-## 2. Structure template (for our 6–8 min, ~950–1,050 words, 6 chapters)
+## 2. Structure template (for our 6–8 min, ~950–1,050 words, ~8 time-labelled chapters → 6 Shorts)
 | # | time | beat |
 |---|------|------|
 | 1 | 0:00–0:30 | Clock + place + 2 sensations + «وفجأة» + temptation |
@@ -55,7 +67,7 @@ Do: open on a clock; one number per sentence; one «لكن انتبه» per beat
 Don't: name sources in the narration (put them in SOURCES.md and the description); stack 3 numbers in one sentence; lecture for more than 2 sentences without an action; use gore or graphic death; joke about victims; spoken CTA/«اشترك»/comment question/outro (our rules); copy NabeehTV lines verbatim.
 
 ## 5. How this differs from our caravan-long script
-- caravan-long chapters are **topics** (الماي، الخاوة، الكوليرا); Nabeeh chapters are **clock times** in one continuous night→month plot. → New films: chapter titles are times.
+- caravan-long has 6 **topic** chapters (الماي، الخاوة، الكوليرا); Nabeeh has 8+1 **clock-time** chapters in one continuous plot with growing time gaps. → New films: ~8 chapters titled by time, 6 Shorts.
 - caravan-long names sources in the voice-over («مجلة أرامكو تقول…») 6+ times; Nabeeh never does. → Move attributions to SOURCES.md/description; keep only light hedges.
 - caravan-long stacks numbers (5–8 آلاف حاج، 25–30 ألف جمل، 70 قرش، 20 قرش) in consecutive lines; Nabeeh gives one number per beat and translates it.
 - caravan-long has no recurring side characters or dialogue; Nabeeh lives on neighbours, a child's question and a brother's fate.

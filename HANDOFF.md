@@ -4,7 +4,7 @@ Owner: YouTube channel **دهاء التاريخ** (@dahaatarikh, channel id `UC
 This repo makes the channel's animated videos end to end: script → voice → code-drawn 2D animation → mix → subtitles → MP4, with the heavy work on GitHub Actions.
 
 ## Channel rules (never break)
-- Shorts: formula «لو… صار عندك…» / «كيف …؟», 85–90 s vertical 1080x1920. Long videos: NabeehTV-style «لو كنت/لو عشت…» second-person survival story, **16:9 1920x1080**, ~6–8 min, split into ~6 chapters that each work as a standalone Short.
+- Shorts: formula «لو… صار عندك…» / «كيف …؟», 85–90 s vertical 1080x1920. Long videos: NabeehTV-style «لو كنت/لو عشت…» second-person survival story, **16:9 1920x1080**, ~6–8 min, ~8 time-labelled chapters (NabeehTV style, see docs/NABEEH_STYLE.md §0) cut into 6 un-numbered Shorts.
 - Second person «أنت»; the brand host character (helpers.js `person({head:'arab'})`, world.js `host()/HOST()`) plays "you". Narrator voice only (Gemini TTS, voice **Sadaltager**); no character voices.
 - Animation drawn in code only. **No AI imagery. No music** (ambient SFX only). On-screen tag «مشاهد تمثيلية».
 - Real facts only, from institutional sources, logged in `films/<film>/SOURCES.md`; hedge single-source claims.

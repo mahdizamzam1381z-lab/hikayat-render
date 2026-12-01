@@ -6,7 +6,7 @@
 - Direction (2026-11-29): add NabeehTV-style long «لو كنت/لو عشت…» stories (16:9, ~7 min, 6 chapters) and cut each chapter into a numbered Short.
 
 ## Competitors reviewed
-- NabeehTV (@NabeehTV): Saudi-dialect animated "what if" survival stories; e.g. «الساعة 3 الفجر… وانفجرت قنبلة نووية!» (~22K views) cut into 6 numbered Shorts. Thumbnails: one big expressive character + dramatic background + 2 short lines (white, then yellow) with thick black outline.
+- NabeehTV (@NabeehTV): Saudi-dialect animated "what if" survival stories; e.g. «الساعة 3 الفجر… وانفجرت قنبلة نووية!» (~22K views) cut into 6 Shorts (not numbered in titles; order only in descriptions «أول جزء/آخر جزء»). Long videos have 8 time-labelled chapters + «السؤال الأخير» in the description (see docs/NABEEH_STYLE.md §0). Thumbnails: one big expressive character + dramatic background + 2 short lines (white, then yellow) with thick black outline.
 - عجايب (@ajayebtoons): reference for the simple Saudi narration tone.
 - Dread Point (@dreadpoint-q5d): English animated "7 rules" horror (reviewed for the jinn channel).
 

@@ -43,3 +43,9 @@ Shorts plan (NabeehTV style: 6 un-numbered Shorts, question titles, «أول ج�
 5. 4:01–5:31 «الكويت بلا نفط… من دفع لإعادة البناء؟»
 6. 5:31–6:21 «الهدامة رجعت بعد 20 سنة… وش تغيّر؟» (آخر جزء)
 Download (gofile, 2026-11-30): https://gofile.io/d/BAsWF0cz
+
+## Covers v2 (2026-11-30, code-drawn with scripts/cover_scene.py — use these instead of thumbnail*.jpg)
+- Main title «الساعة 3 الفجر… والمطر بدأ يهدّ البيوت! (سنة الهدامة 1934)» → publish/cover_v2_a.jpg: «اطلع» (white) / «بسرعة!» (yellow); host big, terrified, hands up, collapsing mud house + roof poles + water streams, night rain + lightning.
+- B «لو كنت في الكويت سنة الهدامة… بتطلع منها سالم؟» → publish/cover_v2_b.jpg: «3 أيام» / «مطر!» (3 days of rain: SOURCES.md line 8); host chest-deep in a flooded alley, floating wooden chest, broken wall.
+- C «أول ليلة رمضان 1934… المطر هدم 500 بيت في الكويت!» → publish/cover_v2_c.jpg: «وين» / «ننام؟»; host crying with a lantern, Ramadan crescent, row of houses with collapsed gaps (red circle).
+Legibility test copies: publish/cover_tests/*_320.jpg, *_160.jpg.

@@ -14,3 +14,4 @@
 - 2026-12-01 05:28Z · run 46582587927 · film hadama-long · mode voice · retime true · result success · outputs: branch out/hadama-long + artifact hadama-long-voice-46582587927
 - 2026-12-01 05:31Z · run 46583330394 · film hadama-long · mode stills · retime false · result success · outputs: branch out/hadama-long + artifact hadama-long-stills-46583330394
 - 2026-12-01 05:32Z · run 46583666896 · film hadama-long · mode render · retime false · result cancelled · outputs: branch out/hadama-long + artifact hadama-long-render-46583666896
+- 2026-12-01 05:47Z · run 46583730233 · film hadama-long · mode render · retime false · result success · outputs: branch out/hadama-long + artifact hadama-long-render-46583730233

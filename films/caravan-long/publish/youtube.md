@@ -2,6 +2,12 @@ Title: لو كنت في قافلة حج قبل مية سنة… 40 يوم في �
 
 Thumbnail lines: «قافلة حج قبل 100 سنة» (white) / «40 يوم عطش وخطر!» (yellow) — scripts/thumbnail.py
 
+Alternative titles + covers (for A/B testing; keep the main title/cover above as A):
+- B — title: لو رحت الحج قبل مية سنة… تتوقع بترجع حي؟
+  cover: thumbnail_b.jpg — «عدو ما تشوفه!» (white) / «قتل ثلث الحجاج» (yellow); frame ch5 الكوليرا @254.5 s (host at night among tents with germs), cropped above subs.
+- C — title: لو كنت حاج قبل مية سنة… كم تدفع عشان توصل سالم؟
+  cover: thumbnail_c.jpg — «خيّالة على التل!» (white) / «وش يبون؟» (yellow); frame ch4 الخاوة @186.2 s (host facing three riders on the hill at dusk), cropped above subs, «مشاهد تمثيلية» tag blended out.
+
 Description:
 قبل أكثر من مية سنة، الحج من الشام كان رحلة أربعين يوم على ظهر جمل: عطش، وحر، وغارات، وأوبئة… والناس يقولون: الذاهب للحج مفقود، والعائد منه مولود.
 في هالفيديو تعيش الرحلة كأنك واحد من الحجاج، خطوة بخطوة، لين يجي القطار… والسيارة… والطيارة.

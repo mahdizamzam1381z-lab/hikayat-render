@@ -40,3 +40,4 @@ Shorts plan (NabeehTV style: 6 un-numbered Shorts, question titles, «أول ج�
 4. 2:56–4:01 «اليوم الثاني من الهدامة… تدخل بيتك المهدوم؟»
 5. 4:01–5:31 «الكويت بلا نفط… من دفع لإعادة البناء؟»
 6. 5:31–6:21 «الهدامة رجعت بعد 20 سنة… وش تغيّر؟» (آخر جزء)
+Download (gofile, 2026-11-30): https://gofile.io/d/BAsWF0cz

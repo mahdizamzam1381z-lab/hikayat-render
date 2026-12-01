@@ -9,3 +9,4 @@ films/*/qa2_*.jpg
 *.wav
 tools/
 .venv-tools/
+films/*/publish/final/

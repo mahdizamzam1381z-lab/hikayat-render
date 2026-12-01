@@ -9,7 +9,7 @@
   forts(lt) { desert(lt, { mode: 'day' }); const q = kin(lt, .2, 2.2); g.save(); g.beginPath(); g.rect(0, Y(5.8 * q), W, H); g.clip(); fort(0, 0, 1, { lt }); g.restore();
     for (let i = 0; i < 3; i++) npc(-7 + i * 1.6, 0, lt + i, { h: 2.7, f: 1, robe: ROBES[i + 2], armC: ROBES[i + 2], arms: hammerArms(lt + i * .4), expr: 'calm', seed: i }); },
   // 20 «تقول مجلة أرامكو إن بين دمشق والعقبة كان فيه خمسطعش قلعة، شغلتها الأولى: تحرس الماي.» map: 15 dots pop along the road
-  fifteen(lt) { mapCard(lt, { k: 120, lat0: 31.5, lon0: 36, cx: .5, cy: .5, rq: 1, route: ['دمشق', 'المزيريب', 'عمّان', 'معان', 'العقبة'], names: ['دمشق', 'العقبة'], extra: (P3) => {
+  fifteen(lt) { mapCard(lt, { k: 120, lat0: 31.5, lon0: 36, cx: .5, cy: .5, rq: 1, route: ['دمشق', 'المزيريب', 'عمان', 'معان', 'العقبة'], names: ['دمشق', 'العقبة'], extra: (P3) => {
       const a = GEO['دمشق'], b = GEO['العقبة']; for (let i = 0; i < 15; i++) { const q = (i + .5) / 15; const p = P3([lerp(a[0], b[0], q) + Math.sin(i * 1.7) * .08, lerp(a[1], b[1], q) - .35 + Math.sin(i * 2.3) * .15]); mapDot(p, kin(lt, .3 + i * .14, .25), '#6A4A2A', 14); } } });
     tPill('15 قلعة', .8, .2, kin(lt, 2.4)); },
   // 21 «وكل قلعة جنبها بركة كبيرة، على بُعد طلقة بندق.» fort + pool; a dotted musket-shot arc from the wall to the pool

@@ -106,11 +106,20 @@ function loco(x, y, lt, o = {}) { const s = o.s || 1, f = o.f || -1; const P2 = 
 function wagon(x, y, lt, o = {}) { const s = o.s || 1; rect(x - 2.4 * s, y + .6 * s, 4.8 * s, 2.2 * s, o.col || '#5A6E4A', .05); rect(x - 2.6 * s, y + 2.8 * s, 5.2 * s, .3 * s, '#3A3A3A', .04); for (let i = 0; i < 4; i++) rect(x + (-2 + i * 1.1) * s, y + 1.7 * s, .7 * s, .7 * s, o.lit ? '#F7C35A' : '#E8DDC0', .03);
   for (const wx of [-1.6, 1.6]) circ(x + wx * s, y + .4 * s, .4 * s, '#2A2A30', .04); if (o.people) for (let i = 0; i < 4; i++) circ(x + (-1.65 + i * 1.1) * s, y + 1.95 * s + Math.sin(lt * 3 + i) * .03, .18 * s, i % 2 ? '#F1EAD8' : '#E8D8B8', .02); }
 function train(x, y, lt, o = {}) { const f = o.f || -1, s = o.s || 1; const hk = loco(x, y, lt, o); for (let i = 0; i < (o.n ?? 3); i++) wagon(hk[0] - f * (2.6 + i * 5.1) * s, y, lt, { s, people: true, col: i === 1 ? '#6A4A3A' : '#5A6E4A' }); }
-function oldCar(x, y, lt, o = {}) { const s = o.s || 1, f = o.f || 1; const P2 = (dx, dy) => [x + f * dx * s, y + dy * s]; const b = o.drive ? Math.abs(Math.sin(lt * 9)) * .05 * s : 0;
-  shadow(x, y, 2.2 * s, .3); shape([P2(-2, .7 + b), P2(2.1, .7 + b), P2(2.2, 1.4 + b), P2(1.0, 1.5 + b), P2(.7, 2.6 + b), P2(-1.6, 2.6 + b), P2(-2, 1.5 + b)], o.col || '#2E3A4A', .05);
-  shape([P2(.4, 1.55 + b), P2(.6, 2.45 + b), P2(-.3, 2.45 + b), P2(-.3, 1.55 + b)], '#BFD8E2', .03); shape([P2(-.5, 1.55 + b), P2(-.5, 2.45 + b), P2(-1.45, 2.45 + b), P2(-1.45, 1.55 + b)], '#BFD8E2', .03); rect(...P2(1.9, 1.2 + b), .2 * s, .2 * s, '#F2E6A0', .02);
-  for (const wx of [-1.3, 1.4]) { circ(...P2(wx, .5), .5 * s, '#1A1A1E', .05); circ(...P2(wx, .5), .22 * s, '#9A9AA2', .02); const a = lt * (o.drive ? 14 : 0); line(P2(wx + Math.cos(a) * .2, .5 + Math.sin(a) * .2), P2(wx - Math.cos(a) * .2, .5 - Math.sin(a) * .2), '#5A5A62', .04); }
-  if (o.drive) puff(...P2(-2.4, .3), fr(lt * 2), .8 * s, '200,170,120'); return P2(-.1, 1.6 + b); }
+function oldCar(x, y, lt, o = {}) { const s = o.s || 1, f = o.f || 1; const P2 = (dx, dy) => [x + f * dx * s, y + dy * s]; const b = o.drive ? Math.abs(Math.sin(lt * 9)) * .05 * s : 0, col = o.col || '#2E3A4A', cd = mixc(col, '#000000', .3);
+  shadow(x, y, 2.2 * s, .3);
+  for (const wx of [-1.4, 1.5]) shape([P2(wx - .75, .55), P2(wx - .55, 1.0), P2(wx + .55, 1.0), P2(wx + .75, .55)], cd, .04);   // mudguards
+  shape([P2(-1.9, .75 + b), P2(.4, .75 + b), P2(.4, 1.45 + b), P2(-1.9, 1.45 + b)], col, .05);                                     // open body
+  shape([P2(.4, .8 + b), P2(2.1, .8 + b), P2(2.1, 1.25 + b), P2(.4, 1.35 + b)], col, .05); rect(...P2(2.05, .8 + b), .18 * s, .55 * s, '#C9A440', .03);   // bonnet + radiator
+  for (let i = 0; i < 4; i++) line(P2(.7 + i * .3, .9 + b), P2(.7 + i * .3, 1.25 + b), cd, .03);
+  line(P2(-1.6, 1.45 + b), P2(-1.6, 2.5 + b), '#3A3A3A', .06 * s); line(P2(.35, 1.45 + b), P2(.35, 2.5 + b), '#3A3A3A', .06 * s); shape([P2(-1.8, 2.45 + b), P2(.5, 2.45 + b), P2(.45, 2.65 + b), P2(-1.75, 2.65 + b)], '#2A2420', .04);   // canopy
+  line(P2(.45, 1.45 + b), P2(.65, 1.95 + b), '#BFD8E2', .06 * s); circ(...P2(2.15, 1.35 + b), .13 * s, '#F2E6A0', .03);
+  for (const wx of [-1.4, 1.5]) { circ(...P2(wx, .5), .48 * s, '#1A1A1E', .05); circ(...P2(wx, .5), .34 * s, '#E8DCC0', .02); const a = lt * (o.drive ? 14 : 0); for (let k = 0; k < 6; k++) { const an = a + k * Math.PI / 3; line(P2(wx, .5), P2(wx + Math.cos(an) * .32, .5 + Math.sin(an) * .32), '#5A5A62', .03); } circ(...P2(wx, .5), .08 * s, '#5A5A62', 0); }
+  if (o.drive) puff(...P2(-2.4, .3), fr(lt * 2), .8 * s, '200,170,120');
+  if (o.driver !== false) { const hp = P2(-.2, 1.95 + b); circ(hp[0], hp[1], .26 * s, C.skin, .03); g.beginPath(); g.arc(X(hp[0]), Y(hp[1] + .05 * s), .28 * s * cam.s, Math.PI, 0); g.fillStyle = '#FFFFFF'; g.fill(); rect(hp[0] - .28 * s, hp[1] + .05 * s, .56 * s, .06 * s, '#C8433A', 0); rect(hp[0] - .3 * s, hp[1] - .6 * s, .6 * s, .4 * s, '#F4F1E8', .02); }
+  return P2(-.1, 1.6 + b); }
+// smooth hill (ridge for riders), top at height h
+function hill(x0, x1, h, col = '#C99A62') { const pts = []; for (let i = 0; i <= 30; i++) { const q = i / 30; pts.push([lerp(x0, x1, q), h * Math.pow(Math.sin(Math.PI * q), .6)]); } pts.push([x1, -.3], [x0, -.3]); shape(pts, col, 0); const top = pts.slice(0, 31); g.beginPath(); top.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.strokeStyle = 'rgba(120,80,40,.5)'; g.lineWidth = 3 * K; g.stroke(); }
 function plane(x, y, lt, s = 1, f = 1) { const P2 = (dx, dy) => [x + f * dx * s, y + dy * s]; ell(x, y, 3 * s, .45 * s, '#F4F6FA', .05); shape([P2(2.6, .25), P2(3.2, 0), P2(2.6, -.3)], '#F4F6FA', .04);
   shape([P2(-.4, 0), P2(.6, 0), P2(-.8, -1.8), P2(-1.3, -1.8)], '#D8DEE8', .04); shape([P2(-2.4, .2), P2(-2.9, 1.3), P2(-3.2, 1.3), P2(-3.0, .1)], '#3A7A5A', .04); for (let i = 0; i < 7; i++) circ(...P2(-1.6 + i * .5, .1), .08 * s, '#4A6A8A', 0); line(P2(-3, -.05), P2(3, -.05), '#3A7A5A', .06 * s); }
 // ---------- town: Damascus-style skyline (domes + minarets), a house door ----------
@@ -123,7 +132,7 @@ function houseDoor(x, y, s = 1, open = 0, o = {}) { rect(x - 6 * s, y, 12 * s, 6
   const w = 2.2 * s * (1 - open * .8); rect(x - 1.1 * s, y, w, 2.8 * s, '#7A4A28', .04); for (let i = 0; i < 3; i++) circ(x - 1.1 * s + w * .5, y + (.6 + i * .8) * s, .07 * s, '#C9A440', 0);
   rect(x + 3 * s, y + 3 * s, .9 * s, 1 * s, '#4A3424', .03); rect(x - 4 * s, y + 3 * s, .9 * s, 1 * s, '#4A3424', .03); if (o.plant) palmW(x + 7 * s, y, 7 * s, o.lt || 0, 2, 0); }
 // ---------- screen-space cards: map, text pills, clock ----------
-const GEO = { 'دمشق': [33.5, 36.3], 'المزيريب': [32.7, 36.0], 'عمّان': [31.95, 35.9], 'معان': [30.2, 35.7], 'العقبة': [29.5, 35.0], 'تبوك': [28.4, 36.6], 'العلا': [26.6, 37.9], 'المدينة': [24.5, 39.6], 'مكة': [21.4, 39.8], 'جدة': [21.5, 39.2], 'الطور': [28.2, 33.6], 'كمران': [15.35, 42.6] };
+const GEO = { 'دمشق': [33.5, 36.3], 'المزيريب': [32.7, 36.0], 'عمان': [31.95, 35.9], 'معان': [30.2, 35.7], 'العقبة': [29.5, 35.0], 'تبوك': [28.4, 36.6], 'العلا': [26.6, 37.9], 'المدينة': [24.5, 39.6], 'مكة': [21.4, 39.8], 'جدة': [21.5, 39.2], 'الطور': [28.2, 33.6], 'كمران': [15.35, 42.6] };
 function mapXY(lat, lon, m) { return [m.cx + (lon - m.lon0) * m.k, m.cy - (lat - m.lat0) * m.k]; }
 function mapCard(lt, o = {}) { const m = { k: (o.k || 52) * K, lat0: o.lat0 ?? 27, lon0: o.lon0 ?? 37.5, cx: W * (o.cx ?? .5), cy: H * (o.cy ?? .48) };
   g.fillStyle = DS.parch; g.fillRect(0, 0, W, H); const P3 = (a) => mapXY(a[0], a[1], m);
@@ -132,7 +141,7 @@ function mapCard(lt, o = {}) { const m = { k: (o.k || 52) * K, lat0: o.lat0 ?? 2
   poly([[29.95, 32.55], [27.2, 33.8], [24, 35.6], [20, 37.3], [16, 39.2], [12.6, 43.3], [12.7, 43.6], [15.3, 42.7], [17, 42.3], [19, 41], [21.5, 39.15], [24, 38.1], [26, 36.5], [28, 35.2], [29.55, 35.0], [28.5, 34.6], [27.75, 34.3], [28.5, 33.4], [29.9, 32.7]], sea);
   poly([[38, 28], [36.5, 36.1], [34.6, 35.9], [33, 35.1], [32, 34.75], [31.3, 34.2], [31.1, 32.2], [31, 28]], sea);
   g.strokeStyle = 'rgba(120,90,50,.18)'; g.lineWidth = 2 * K; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(0, H * i / 8); g.lineTo(W, H * i / 8 + 30 * K); g.stroke(); }
-  const route = o.route || ['دمشق', 'المزيريب', 'عمّان', 'معان', 'تبوك', 'العلا', 'المدينة', 'مكة'], rq = o.rq ?? 1;
+  const route = o.route || ['دمشق', 'المزيريب', 'عمان', 'معان', 'تبوك', 'العلا', 'المدينة', 'مكة'], rq = o.rq ?? 1;
   if (rq > 0) { const pts = route.map(nm => P3(GEO[nm])); let tot = 0; const L = []; for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(l); tot += l; }
     let left = tot * clamp(rq); g.strokeStyle = o.rc || '#B0302A'; g.lineWidth = 9 * K; g.setLineDash([18 * K, 12 * K]); g.lineCap = 'round'; g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
     for (let i = 1; i < pts.length && left > 0; i++) { const k = Math.min(1, left / L[i - 1]); g.lineTo(lerp(pts[i - 1][0], pts[i][0], k), lerp(pts[i - 1][1], pts[i][1], k)); left -= L[i - 1]; } g.stroke(); g.setLineDash([]); }

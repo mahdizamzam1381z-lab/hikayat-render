@@ -37,4 +37,4 @@
   // 78 «بس فيه شي ثاني كان يتغيّر في الصحرا…» wind; he looks up
   change(lt) { desert(lt, { mode: 'day' }); sandBlow(lt, .3, .3); host(0, 0, lt, { f: 1, arms: 'stand', expr: 'think', look: [1, .6], sacc: 0 }); },
   // 79 «صوت صفّارة… من بعيد.» a puff of black smoke far on the horizon
-  whistle(lt) { desert(lt, { mode: 'day', far: () => layer(.4, () => { smoke(14, 1, lt, 1.6, 7); }) }); host(-4, 0, lt, { f: 1, arms: SHADE, expr: EXP(lt, [[0, 'think'], [.8, 'wide']]), look: [1, .4], sacc: 0 }); arcs(10, 4, fr(lt * .8), .8, -1, '80,80,90'); },
+  whistle(lt) { desert(lt, { mode: 'day', far: () => layer(.6, () => { for (let j = 0; j < 9; j++) { const q = fr(lt * .45 + j / 9); ell(10 - q * 4, 1.2 + q * 5, .5 + q * 1.6, .4 + q * 1.1, `rgba(50,46,50,${.6 * (1 - q)})`, 0); } }) }); host(-4, 0, lt, { f: 1, arms: SHADE, expr: EXP(lt, [[0, 'think'], [.8, 'wide']]), look: [1, .4], sacc: 0 }); arcs(10, 4, fr(lt * .8), .8, -1, '80,80,90'); },

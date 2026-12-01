@@ -33,7 +33,7 @@ const SC = {
     host(0, 0, lt, { f: 1, arms: GEST(lt, [[0, 'present'], [2.2, 'cheeks']]), expr: EXP(lt, [[0, 'think'], [2.0, 'wide']]), look: [1, -.3] });
     tPill('الرحلة: 70', .24, .2, kin(lt, .3)); tPill('راتب سنة: 20', .76, .2, kin(lt, 1.2)); },
   // 10 «وعلى راس القافلة: أمير الحج، وكلمته ما تنرد.» the amir on horseback with banner, raises his hand; line obeys
-  amir(lt) { desert(lt, { mode: 'day', scroll: lt * .3 }); camelLine(lt, -6, 3, { s: .8, walk: 0 });
+  amir(lt) { desert(lt, { mode: 'day', scroll: lt * .3 }); camelLine(lt, -1.5, 3, { s: .8, walk: 0 });
     horseRider(3.6, 0, lt, { s: 1.15, f: -1, robe: '#6B2E5E', tbc: '#F6F0E0', flagC: '#3E7A4A', arms: GEST(lt, [[0, REINS], [1.1, [[2.7, .2], [.9, .6]]]]), expr: 'proud', look: [1, .1] }); },
   // 11 «ولا أحد يغيّر مكانه، ولا يطلع من القافلة، إلا بإذنه.» he steers out of line, a soldier blocks: back in line
   noOne(lt) { desert(lt, { mode: 'day' }); camelLine(lt, 8, 2, { s: .85, walk: 0 });
@@ -43,7 +43,7 @@ const SC = {
   lines(lt) { desert(lt, { mode: 'day', scroll: lt * 2 }); const cs = camelLine(lt, 14, 7, { s: .7, gap: 3.6 });
     for (const [x, t0] of [[17.5, 1.6], [3, 2.4], [-11.5, 3.2]]) { if (lt > t0) { soldier(x, 0, lt, { h: 2.4, f: 1, arms: 'stand', expr: 'calm' }); numPill('⅓', x, 4.6, kin(lt, t0, .3)); } } },
   // 13 «المسافة من دمشق للمدينة تقريبًا ألف وثلاثمية كيلو.» map: route draws Damascus → Madinah
-  dist(lt) { mapCard(lt, { rq: kin(lt, .2, 2.4) * .86, route: ['دمشق', 'المزيريب', 'عمّان', 'معان', 'تبوك', 'العلا', 'المدينة'], names: ['دمشق', 'المدينة'] }); tPill('≈ 1,300 كم', .78, .2, kin(lt, 1.6)); },
+  dist(lt) { mapCard(lt, { rq: kin(lt, .2, 2.4) * .86, route: ['دمشق', 'المزيريب', 'عمان', 'معان', 'تبوك', 'العلا', 'المدينة'], names: ['دمشق', 'المدينة'] }); tPill('≈ 1,300 كم', .78, .2, kin(lt, 1.6)); },
   // 14 «وتاخذ منك أربعين يوم… وأحيانًا أكثر.» sun and moon wheel overhead while the line walks; day counter
   days(lt) { const day = lt * 9; const ph = fr(day); desert(lt, { mode: ph < .5 ? 'day' : 'night', scroll: lt * 3 }); camelLine(lt, 4, 3, { s: .85, night: ph >= .5 }); hostCamel(-9.5, lt, { s: .85, expr: 'sad', look: [1, .5] });
     tPill(String(Math.min(40, Math.floor(1 + lt * 9))) + ' يوم', .5, .18, 1); },

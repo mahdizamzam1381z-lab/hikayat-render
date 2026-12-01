@@ -1,6 +1,6 @@
   // ===== CHAPTER 6 «القطار… والسيارة… واليوم» =====
   // 80 «دخان أسود في الصحرا… وحديد يمشي بدون جمل.» the locomotive storms into frame
-  ch6open(lt) { desert(lt, { mode: 'day' }); rails(0, lt * 8); loco(KEY(lt, [[0, 20], [1.6, 2]]), 0, lt, { s: 1.4, f: -1 }); camel(-12, -1.5, lt, { s: .8, f: 1, headUp: .3 }); },
+  ch6open(lt) { desert(lt, { mode: 'day' }); rails(0, lt * 8); loco(KEY(lt, [[0, 20], [1.6, 2]]), 0, lt, { s: 1.4, f: -1 }); camel(-8, -1.5, lt, { s: .8, f: 1, headUp: .3 }); },
   // 81 «هذي سكة حديد الحجاز.» WIDE: the train crosses the desert
   hijaz(lt) { desert(lt, { mode: 'day' }); rails(0, 0); train(KEY(lt, [[0, 12], [3, 2]]), 0, lt, { s: .75, f: -1, n: 4 }); tPill('سكة حديد الحجاز', .5, .2, kin(lt, .4)); },
   // 82 «في سنة ألف وتسعمية، السلطان عبدالحميد طلب من المسلمين في كل العالم يتبرعون لها.» coins pour into a donation box
@@ -25,7 +25,7 @@
   // 90 «وفي العشرينات، الخاوة تبدا تنتهي… والقبايل الضعيفة تتحرر منها.» the shepherd keeps his sheep and smiles
   khawaEnd(lt) { desert(lt, { mode: 'day' }); sheep(-1, 0, lt, .9, -1); npc(-3.4, 0, lt, { h: 2.8, f: 1, robe: '#8A8A6A', armC: '#8A8A6A', arms: GEST(lt, [[0, 'stand'], [1.2, 'vee']]), expr: EXP(lt, [[0, 'calm'], [1.2, 'joy']]), look: [1, .3] }); tPill('الخاوة', .7, .2, kin(lt, .3), { strike: lt > 1.4 }); },
   // 91 «وفي سنة ألف وتسعمية وسبعة وعشرين، الناس يركبون السيارة لأول مرة من مكة للمدينة.» a 1920s car on the dirt track
-  car1927(lt) { desert(lt, { mode: 'day', scroll: lt * 4, ruts: true }); const p = oldCar(0, 0, lt, { s: 1.3, drive: true }); circ(p[0] + .6, p[1] + 1.0, .3, '#F1EAD8', .03); tPill('1927', .8, .2, kin(lt, .3), { ltr: true }); },
+  car1927(lt) { desert(lt, { mode: 'day', scroll: lt * 4, ruts: true }); oldCar(0, 0, lt, { s: 1.3, drive: true }); tPill('1927', .8, .2, kin(lt, .3), { ltr: true }); },
   // 92 «وتقول دارة الملك عبدالعزيز إن السيارات صارت توصل الحجاج من جدة للمدينة في ستطعش ساعة.» cars pass; clock spins 16 h
   darah(lt) { desert(lt, { mode: 'day', scroll: lt * 5 }); oldCar(-4, 0, lt, { s: 1, drive: true }); oldCar(5, 0, lt + .3, { s: 1, drive: true, col: '#5A3A2A' }); clockDial(.84, .22, 95, lt * 4, 1); tPill('16 ساعة', .5, .2, kin(lt, 1.2)); },
   // 93 «أربعين يوم… صارت ستطعش ساعة.» two pills: 40 days crossed out → 16 hours

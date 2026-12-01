@@ -54,7 +54,7 @@ const SC = {
     host(0, 0, lt, { f: 1, arms: GEST(lt, [[0, 'present'], [2.2, 'cheeks']]), expr: EXP(lt, [[0, 'think'], [2.0, 'wide']]), look: [1, -.3] });
     tPill('الرحلة: 70', .24, .2, kin(lt, .3)); tPill('راتب سنة: 20', .76, .2, kin(lt, 1.2)); },
   // 10 «وعلى راس القافلة: أمير الحج، وكلمته ما تنرد.» the amir on horseback with banner, raises his hand; line obeys
-  amir(lt) { desert(lt, { mode: 'day', scroll: lt * .3 }); camelLine(lt, -6, 3, { s: .8, walk: 0 });
+  amir(lt) { desert(lt, { mode: 'day', scroll: lt * .3 }); camelLine(lt, -1.5, 3, { s: .8, walk: 0 });
     horseRider(3.6, 0, lt, { s: 1.15, f: -1, robe: '#6B2E5E', tbc: '#F6F0E0', flagC: '#3E7A4A', arms: GEST(lt, [[0, REINS], [1.1, [[2.7, .2], [.9, .6]]]]), expr: 'proud', look: [1, .1] }); },
   // 11 «ولا أحد يغيّر مكانه، ولا يطلع من القافلة، إلا بإذنه.» he steers out of line, a soldier blocks: back in line
   noOne(lt) { desert(lt, { mode: 'day' }); camelLine(lt, 8, 2, { s: .85, walk: 0 });
@@ -64,7 +64,7 @@ const SC = {
   lines(lt) { desert(lt, { mode: 'day', scroll: lt * 2 }); const cs = camelLine(lt, 14, 7, { s: .7, gap: 3.6 });
     for (const [x, t0] of [[17.5, 1.6], [3, 2.4], [-11.5, 3.2]]) { if (lt > t0) { soldier(x, 0, lt, { h: 2.4, f: 1, arms: 'stand', expr: 'calm' }); numPill('⅓', x, 4.6, kin(lt, t0, .3)); } } },
   // 13 «المسافة من دمشق للمدينة تقريبًا ألف وثلاثمية كيلو.» map: route draws Damascus → Madinah
-  dist(lt) { mapCard(lt, { rq: kin(lt, .2, 2.4) * .86, route: ['دمشق', 'المزيريب', 'عمّان', 'معان', 'تبوك', 'العلا', 'المدينة'], names: ['دمشق', 'المدينة'] }); tPill('≈ 1,300 كم', .78, .2, kin(lt, 1.6)); },
+  dist(lt) { mapCard(lt, { rq: kin(lt, .2, 2.4) * .86, route: ['دمشق', 'المزيريب', 'عمان', 'معان', 'تبوك', 'العلا', 'المدينة'], names: ['دمشق', 'المدينة'] }); tPill('≈ 1,300 كم', .78, .2, kin(lt, 1.6)); },
   // 14 «وتاخذ منك أربعين يوم… وأحيانًا أكثر.» sun and moon wheel overhead while the line walks; day counter
   days(lt) { const day = lt * 9; const ph = fr(day); desert(lt, { mode: ph < .5 ? 'day' : 'night', scroll: lt * 3 }); camelLine(lt, 4, 3, { s: .85, night: ph >= .5 }); hostCamel(-9.5, lt, { s: .85, expr: 'sad', look: [1, .5] });
     tPill(String(Math.min(40, Math.floor(1 + lt * 9))) + ' يوم', .5, .18, 1); },
@@ -85,7 +85,7 @@ const SC = {
   forts(lt) { desert(lt, { mode: 'day' }); const q = kin(lt, .2, 2.2); g.save(); g.beginPath(); g.rect(0, Y(5.8 * q), W, H); g.clip(); fort(0, 0, 1, { lt }); g.restore();
     for (let i = 0; i < 3; i++) npc(-7 + i * 1.6, 0, lt + i, { h: 2.7, f: 1, robe: ROBES[i + 2], armC: ROBES[i + 2], arms: hammerArms(lt + i * .4), expr: 'calm', seed: i }); },
   // 20 «تقول مجلة أرامكو إن بين دمشق والعقبة كان فيه خمسطعش قلعة، شغلتها الأولى: تحرس الماي.» map: 15 dots pop along the road
-  fifteen(lt) { mapCard(lt, { k: 120, lat0: 31.5, lon0: 36, cx: .5, cy: .5, rq: 1, route: ['دمشق', 'المزيريب', 'عمّان', 'معان', 'العقبة'], names: ['دمشق', 'العقبة'], extra: (P3) => {
+  fifteen(lt) { mapCard(lt, { k: 120, lat0: 31.5, lon0: 36, cx: .5, cy: .5, rq: 1, route: ['دمشق', 'المزيريب', 'عمان', 'معان', 'العقبة'], names: ['دمشق', 'العقبة'], extra: (P3) => {
       const a = GEO['دمشق'], b = GEO['العقبة']; for (let i = 0; i < 15; i++) { const q = (i + .5) / 15; const p = P3([lerp(a[0], b[0], q) + Math.sin(i * 1.7) * .08, lerp(a[1], b[1], q) - .35 + Math.sin(i * 2.3) * .15]); mapDot(p, kin(lt, .3 + i * .14, .25), '#6A4A2A', 14); } } });
     tPill('15 قلعة', .8, .2, kin(lt, 2.4)); },
   // 21 «وكل قلعة جنبها بركة كبيرة، على بُعد طلقة بندق.» fort + pool; a dotted musket-shot arc from the wall to the pool
@@ -162,11 +162,11 @@ const SC = {
   y1430(lt) { desert(lt, { mode: 'noon', heat: .35 }); for (let i = 0; i < 6; i++) { qirba(-10 + i * 4, .2, .4, 0); rect(-8.6 + i * 4, 0, 1.2, .5, '#7A4A28', .04); }
     tPill('1430', .3, .2, kin(lt, .3), { ltr: true }); tPill('≈ 3,000', .7, .2, kin(lt, 1.6), { ltr: true, foot: '#E2463A' }); },
   // 48 «وتطلع الشمس، وتشوف على طرف التل… خيّالة واقفين يطالعونكم.» dawn: riders on a hilltop
-  riders(lt) { desert(lt, { mode: 'dawn' }); shape([[2, 0], [7, 3.2], [14, 3.6], [20, 0]], '#B8885E', .05);
+  riders(lt) { desert(lt, { mode: 'dawn' }); hill(2, 22, 3.9);
     for (let i = 0; i < 3; i++) if (lt > .4 + i * .4) horseRider(9 + i * 2.6, 3.4, lt + i, { s: .7, f: -1, spear: true, expr: 'calm', seed: i }); hostCamel(-8, lt, { s: .9, walk: 0, expr: EXP(lt, [[0, 'calm'], [1.4, 'wide']]), look: [1, .3], sacc: 0 }); },
   // ===== CHAPTER 4 «الخاوة» =====
   // 49 «خيّالة على التل… وما تدري: يحمونك، ولا يغزونك؟» closer: riders on the ridge, his face below
-  ch4open(lt) { desert(lt, { mode: 'dawn' }); shape([[-4, 0], [1, 3.4], [12, 3.8], [18, 0]], '#B8885E', .05);
+  ch4open(lt) { desert(lt, { mode: 'dawn' }); hill(-4, 18, 4.1);
     for (let i = 0; i < 3; i++) horseRider(3 + i * 3, 3.6, lt + i, { s: .85, f: -1, spear: i !== 1, expr: 'calm', seed: i, look: [1, -.4] }); host(-6, 0, lt, { f: 1, arms: 'stand', expr: EXP(lt, [[0, 'think'], [1.6, 'worried']]), look: [1, .5], sacc: 0 }); },
   // 50 «القبايل على الطريق تعرف إن القافلة فيها مال، وأكل، وجمال.» riders look down at the loaded line
   know(lt) { desert(lt, { mode: 'day', scroll: lt * 1.5 }); camelLine(lt, 2, 4, { s: .8, loads: ['bags', 'rider', 'water'] }); horseRider(11, 0, lt, { s: .9, f: -1, expr: 'sly', look: [1, -.2] });
@@ -192,12 +192,12 @@ const SC = {
   late(lt) { desert(lt, { mode: 'day' }); const s = sheikh(1.6, 0, lt, { f: -1, arms: HOLD, expr: EXP(lt, [[0, 'calm'], [1.0, 'angry']]), look: [1, -.3] }); purse(s.hf[0] - .4, s.hf[1] - .3, .9, 0);
     official(-2.8, 0, lt, { f: 1, arms: 'shrug', expr: 'worried', look: [1, .1] }); },
   // 57 «بعض القبايل تهجم.» riders charge down the slope, dust
-  attack(lt) { desert(lt, { mode: 'day' }); shape([[-4, 0], [4, 3], [20, 3.4], [24, 0]], '#B8885E', .05); const q = kin(lt, .1, 1.6);
+  attack(lt) { desert(lt, { mode: 'day' }); hill(-2, 26, 3.6); const q = kin(lt, .1, 1.6);
     for (let i = 0; i < 3; i++) { const x = lerp(10 + i * 3, 2 + i * 3, q), y = lerp(3.2, 0, clamp(q * 1.2 - i * .1)); horseRider(x, y, lt + i, { s: .85, f: -1, run: true, spear: true, expr: 'angry', seed: i }); puff(x + 1.4, y, fr(lt * 2 + i * .3), 1, '200,170,120'); }
     hostCamel(-9, lt, { s: .9, walk: 0, expr: 'wide', look: [1, 0], sacc: 0, arms: 'shield' }); },
   // 58 «وتقول دراسة أردنية إن أحيانًا القافلة تمر بسلام في أرض قبيلة، وتنهجم في أرض قبيلة ثانية.» map: green stretch then red stretch
-  twoTribes(lt) { mapCard(lt, { k: 120, lat0: 30.5, lon0: 36.3, cx: .5, cy: .5, rq: kin(lt, .2, 3), route: ['عمّان', 'معان', 'تبوك'], names: ['عمّان', 'معان', 'تبوك'], rc: '#2A1E14', extra: (P3) => {
-      const a = P3(GEO['عمّان']), b = P3(GEO['معان']), c = P3(GEO['تبوك']); g.globalAlpha = .35; g.fillStyle = '#2DB45A'; g.beginPath(); g.arc((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 130 * K, 0, 6.3); g.fill(); g.fillStyle = '#E2463A'; g.beginPath(); g.arc((b[0] + c[0]) / 2, (b[1] + c[1]) / 2, 130 * K, 0, 6.3); g.fill(); g.globalAlpha = 1; } });
+  twoTribes(lt) { mapCard(lt, { k: 120, lat0: 30.5, lon0: 36.3, cx: .5, cy: .5, rq: kin(lt, .2, 3), route: ['عمان', 'معان', 'تبوك'], names: ['عمان', 'معان', 'تبوك'], rc: '#2A1E14', extra: (P3) => {
+      const a = P3(GEO['عمان']), b = P3(GEO['معان']), c = P3(GEO['تبوك']); g.globalAlpha = .35; g.fillStyle = '#2DB45A'; g.beginPath(); g.arc((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 130 * K, 0, 6.3); g.fill(); g.fillStyle = '#E2463A'; g.beginPath(); g.arc((b[0] + c[0]) / 2, (b[1] + c[1]) / 2, 130 * K, 0, 6.3); g.fill(); g.globalAlpha = 1; } });
     markPill(true, .3, .25, kin(lt, 1.2)); markPill(false, .7, .75, kin(lt, 2.8)); },
   // 59 «وفي سنة ألف وسبعمية وسبعة وخمسين، تقريبًا كل قافلة الشام راحت… في غارة.» scattered loads, overturned litter, dust
   y1757(lt) { desert(lt, { mode: 'dusk' }); for (let i = 0; i < 5; i++) { sack(-9 + i * 4.4, 0, .8, .4); qirba(-7.6 + i * 4.4, .2, .5, 0); } smoke(3, 0, lt, 2, 6); tPill('1757', .5, .2, kin(lt, .4), { ltr: true, foot: '#E2463A' }); },
@@ -250,10 +250,10 @@ const SC = {
   // 78 «بس فيه شي ثاني كان يتغيّر في الصحرا…» wind; he looks up
   change(lt) { desert(lt, { mode: 'day' }); sandBlow(lt, .3, .3); host(0, 0, lt, { f: 1, arms: 'stand', expr: 'think', look: [1, .6], sacc: 0 }); },
   // 79 «صوت صفّارة… من بعيد.» a puff of black smoke far on the horizon
-  whistle(lt) { desert(lt, { mode: 'day', far: () => layer(.4, () => { smoke(14, 1, lt, 1.6, 7); }) }); host(-4, 0, lt, { f: 1, arms: SHADE, expr: EXP(lt, [[0, 'think'], [.8, 'wide']]), look: [1, .4], sacc: 0 }); arcs(10, 4, fr(lt * .8), .8, -1, '80,80,90'); },
+  whistle(lt) { desert(lt, { mode: 'day', far: () => layer(.6, () => { for (let j = 0; j < 9; j++) { const q = fr(lt * .45 + j / 9); ell(10 - q * 4, 1.2 + q * 5, .5 + q * 1.6, .4 + q * 1.1, `rgba(50,46,50,${.6 * (1 - q)})`, 0); } }) }); host(-4, 0, lt, { f: 1, arms: SHADE, expr: EXP(lt, [[0, 'think'], [.8, 'wide']]), look: [1, .4], sacc: 0 }); arcs(10, 4, fr(lt * .8), .8, -1, '80,80,90'); },
   // ===== CHAPTER 6 «القطار… والسيارة… واليوم» =====
   // 80 «دخان أسود في الصحرا… وحديد يمشي بدون جمل.» the locomotive storms into frame
-  ch6open(lt) { desert(lt, { mode: 'day' }); rails(0, lt * 8); loco(KEY(lt, [[0, 20], [1.6, 2]]), 0, lt, { s: 1.4, f: -1 }); camel(-12, -1.5, lt, { s: .8, f: 1, headUp: .3 }); },
+  ch6open(lt) { desert(lt, { mode: 'day' }); rails(0, lt * 8); loco(KEY(lt, [[0, 20], [1.6, 2]]), 0, lt, { s: 1.4, f: -1 }); camel(-8, -1.5, lt, { s: .8, f: 1, headUp: .3 }); },
   // 81 «هذي سكة حديد الحجاز.» WIDE: the train crosses the desert
   hijaz(lt) { desert(lt, { mode: 'day' }); rails(0, 0); train(KEY(lt, [[0, 12], [3, 2]]), 0, lt, { s: .75, f: -1, n: 4 }); tPill('سكة حديد الحجاز', .5, .2, kin(lt, .4)); },
   // 82 «في سنة ألف وتسعمية، السلطان عبدالحميد طلب من المسلمين في كل العالم يتبرعون لها.» coins pour into a donation box
@@ -278,7 +278,7 @@ const SC = {
   // 90 «وفي العشرينات، الخاوة تبدا تنتهي… والقبايل الضعيفة تتحرر منها.» the shepherd keeps his sheep and smiles
   khawaEnd(lt) { desert(lt, { mode: 'day' }); sheep(-1, 0, lt, .9, -1); npc(-3.4, 0, lt, { h: 2.8, f: 1, robe: '#8A8A6A', armC: '#8A8A6A', arms: GEST(lt, [[0, 'stand'], [1.2, 'vee']]), expr: EXP(lt, [[0, 'calm'], [1.2, 'joy']]), look: [1, .3] }); tPill('الخاوة', .7, .2, kin(lt, .3), { strike: lt > 1.4 }); },
   // 91 «وفي سنة ألف وتسعمية وسبعة وعشرين، الناس يركبون السيارة لأول مرة من مكة للمدينة.» a 1920s car on the dirt track
-  car1927(lt) { desert(lt, { mode: 'day', scroll: lt * 4, ruts: true }); const p = oldCar(0, 0, lt, { s: 1.3, drive: true }); circ(p[0] + .6, p[1] + 1.0, .3, '#F1EAD8', .03); tPill('1927', .8, .2, kin(lt, .3), { ltr: true }); },
+  car1927(lt) { desert(lt, { mode: 'day', scroll: lt * 4, ruts: true }); oldCar(0, 0, lt, { s: 1.3, drive: true }); tPill('1927', .8, .2, kin(lt, .3), { ltr: true }); },
   // 92 «وتقول دارة الملك عبدالعزيز إن السيارات صارت توصل الحجاج من جدة للمدينة في ستطعش ساعة.» cars pass; clock spins 16 h
   darah(lt) { desert(lt, { mode: 'day', scroll: lt * 5 }); oldCar(-4, 0, lt, { s: 1, drive: true }); oldCar(5, 0, lt + .3, { s: 1, drive: true, col: '#5A3A2A' }); clockDial(.84, .22, 95, lt * 4, 1); tPill('16 ساعة', .5, .2, kin(lt, 1.2)); },
   // 93 «أربعين يوم… صارت ستطعش ساعة.» two pills: 40 days crossed out → 16 hours

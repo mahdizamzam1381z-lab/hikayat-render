@@ -1,6 +1,6 @@
   // ===== CHAPTER 4 «الخاوة» =====
   // 49 «خيّالة على التل… وما تدري: يحمونك، ولا يغزونك؟» closer: riders on the ridge, his face below
-  ch4open(lt) { desert(lt, { mode: 'dawn' }); shape([[-4, 0], [1, 3.4], [12, 3.8], [18, 0]], '#B8885E', .05);
+  ch4open(lt) { desert(lt, { mode: 'dawn' }); hill(-4, 18, 4.1);
     for (let i = 0; i < 3; i++) horseRider(3 + i * 3, 3.6, lt + i, { s: .85, f: -1, spear: i !== 1, expr: 'calm', seed: i, look: [1, -.4] }); host(-6, 0, lt, { f: 1, arms: 'stand', expr: EXP(lt, [[0, 'think'], [1.6, 'worried']]), look: [1, .5], sacc: 0 }); },
   // 50 «القبايل على الطريق تعرف إن القافلة فيها مال، وأكل، وجمال.» riders look down at the loaded line
   know(lt) { desert(lt, { mode: 'day', scroll: lt * 1.5 }); camelLine(lt, 2, 4, { s: .8, loads: ['bags', 'rider', 'water'] }); horseRider(11, 0, lt, { s: .9, f: -1, expr: 'sly', look: [1, -.2] });
@@ -26,12 +26,12 @@
   late(lt) { desert(lt, { mode: 'day' }); const s = sheikh(1.6, 0, lt, { f: -1, arms: HOLD, expr: EXP(lt, [[0, 'calm'], [1.0, 'angry']]), look: [1, -.3] }); purse(s.hf[0] - .4, s.hf[1] - .3, .9, 0);
     official(-2.8, 0, lt, { f: 1, arms: 'shrug', expr: 'worried', look: [1, .1] }); },
   // 57 «بعض القبايل تهجم.» riders charge down the slope, dust
-  attack(lt) { desert(lt, { mode: 'day' }); shape([[-4, 0], [4, 3], [20, 3.4], [24, 0]], '#B8885E', .05); const q = kin(lt, .1, 1.6);
+  attack(lt) { desert(lt, { mode: 'day' }); hill(-2, 26, 3.6); const q = kin(lt, .1, 1.6);
     for (let i = 0; i < 3; i++) { const x = lerp(10 + i * 3, 2 + i * 3, q), y = lerp(3.2, 0, clamp(q * 1.2 - i * .1)); horseRider(x, y, lt + i, { s: .85, f: -1, run: true, spear: true, expr: 'angry', seed: i }); puff(x + 1.4, y, fr(lt * 2 + i * .3), 1, '200,170,120'); }
     hostCamel(-9, lt, { s: .9, walk: 0, expr: 'wide', look: [1, 0], sacc: 0, arms: 'shield' }); },
   // 58 «وتقول دراسة أردنية إن أحيانًا القافلة تمر بسلام في أرض قبيلة، وتنهجم في أرض قبيلة ثانية.» map: green stretch then red stretch
-  twoTribes(lt) { mapCard(lt, { k: 120, lat0: 30.5, lon0: 36.3, cx: .5, cy: .5, rq: kin(lt, .2, 3), route: ['عمّان', 'معان', 'تبوك'], names: ['عمّان', 'معان', 'تبوك'], rc: '#2A1E14', extra: (P3) => {
-      const a = P3(GEO['عمّان']), b = P3(GEO['معان']), c = P3(GEO['تبوك']); g.globalAlpha = .35; g.fillStyle = '#2DB45A'; g.beginPath(); g.arc((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 130 * K, 0, 6.3); g.fill(); g.fillStyle = '#E2463A'; g.beginPath(); g.arc((b[0] + c[0]) / 2, (b[1] + c[1]) / 2, 130 * K, 0, 6.3); g.fill(); g.globalAlpha = 1; } });
+  twoTribes(lt) { mapCard(lt, { k: 120, lat0: 30.5, lon0: 36.3, cx: .5, cy: .5, rq: kin(lt, .2, 3), route: ['عمان', 'معان', 'تبوك'], names: ['عمان', 'معان', 'تبوك'], rc: '#2A1E14', extra: (P3) => {
+      const a = P3(GEO['عمان']), b = P3(GEO['معان']), c = P3(GEO['تبوك']); g.globalAlpha = .35; g.fillStyle = '#2DB45A'; g.beginPath(); g.arc((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 130 * K, 0, 6.3); g.fill(); g.fillStyle = '#E2463A'; g.beginPath(); g.arc((b[0] + c[0]) / 2, (b[1] + c[1]) / 2, 130 * K, 0, 6.3); g.fill(); g.globalAlpha = 1; } });
     markPill(true, .3, .25, kin(lt, 1.2)); markPill(false, .7, .75, kin(lt, 2.8)); },
   // 59 «وفي سنة ألف وسبعمية وسبعة وخمسين، تقريبًا كل قافلة الشام راحت… في غارة.» scattered loads, overturned litter, dust
   y1757(lt) { desert(lt, { mode: 'dusk' }); for (let i = 0; i < 5; i++) { sack(-9 + i * 4.4, 0, .8, .4); qirba(-7.6 + i * 4.4, .2, .5, 0); } smoke(3, 0, lt, 2, 6); tPill('1757', .5, .2, kin(lt, .4), { ltr: true, foot: '#E2463A' }); },

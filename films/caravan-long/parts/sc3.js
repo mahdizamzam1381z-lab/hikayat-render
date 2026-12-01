@@ -37,5 +37,5 @@
   y1430(lt) { desert(lt, { mode: 'noon', heat: .35 }); for (let i = 0; i < 6; i++) { qirba(-10 + i * 4, .2, .4, 0); rect(-8.6 + i * 4, 0, 1.2, .5, '#7A4A28', .04); }
     tPill('1430', .3, .2, kin(lt, .3), { ltr: true }); tPill('≈ 3,000', .7, .2, kin(lt, 1.6), { ltr: true, foot: '#E2463A' }); },
   // 48 «وتطلع الشمس، وتشوف على طرف التل… خيّالة واقفين يطالعونكم.» dawn: riders on a hilltop
-  riders(lt) { desert(lt, { mode: 'dawn' }); shape([[2, 0], [7, 3.2], [14, 3.6], [20, 0]], '#B8885E', .05);
+  riders(lt) { desert(lt, { mode: 'dawn' }); hill(2, 22, 3.9);
     for (let i = 0; i < 3; i++) if (lt > .4 + i * .4) horseRider(9 + i * 2.6, 3.4, lt + i, { s: .7, f: -1, spear: true, expr: 'calm', seed: i }); hostCamel(-8, lt, { s: .9, walk: 0, expr: EXP(lt, [[0, 'calm'], [1.4, 'wide']]), look: [1, .3], sacc: 0 }); },

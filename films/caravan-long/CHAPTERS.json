@@ -1,0 +1,57 @@
+{
+ "video": "caravan-long-final.mp4",
+ "size": "1920x1080",
+ "fps": 30,
+ "duration": 405.11,
+ "vo_offset": 0.2,
+ "chapters": [
+  {
+   "chapter": 1,
+   "title": "الذاهب مفقود",
+   "first_shot": "hook",
+   "start": 0.0,
+   "end": 71.22,
+   "length": 71.22
+  },
+  {
+   "chapter": 2,
+   "title": "الماي",
+   "first_shot": "ch2open",
+   "start": 71.22,
+   "end": 121.82,
+   "length": 50.6
+  },
+  {
+   "chapter": 3,
+   "title": "الليل والدليل",
+   "first_shot": "ch3open",
+   "start": 121.82,
+   "end": 185.0,
+   "length": 63.18
+  },
+  {
+   "chapter": 4,
+   "title": "الخاوة",
+   "first_shot": "ch4open",
+   "start": 185.0,
+   "end": 252.28,
+   "length": 67.28
+  },
+  {
+   "chapter": 5,
+   "title": "الكوليرا… والمحجر",
+   "first_shot": "ch5open",
+   "start": 252.28,
+   "end": 327.56,
+   "length": 75.28
+  },
+  {
+   "chapter": 6,
+   "title": "القطار… والسيارة… واليوم",
+   "first_shot": "ch6open",
+   "start": 327.56,
+   "end": 405.11,
+   "length": 77.55
+  }
+ ]
+}

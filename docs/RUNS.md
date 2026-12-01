@@ -13,3 +13,4 @@
 - 2026-12-01 03:41Z · run 46567425599 · film caravan-long · mode render · retime false · result success · outputs: branch out/caravan-long + artifact caravan-long-render-46567425599
 - 2026-12-01 05:28Z · run 46582587927 · film hadama-long · mode voice · retime true · result success · outputs: branch out/hadama-long + artifact hadama-long-voice-46582587927
 - 2026-12-01 05:31Z · run 46583330394 · film hadama-long · mode stills · retime false · result success · outputs: branch out/hadama-long + artifact hadama-long-stills-46583330394
+- 2026-12-01 05:32Z · run 46583666896 · film hadama-long · mode render · retime false · result cancelled · outputs: branch out/hadama-long + artifact hadama-long-render-46583666896

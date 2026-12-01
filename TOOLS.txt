@@ -1,0 +1,67 @@
+# tools inventory 2026-12-01T06:08:19Z
+tools/AI-Product-Development-Toolkit cb7956e 2026-10-17
+tools/ClaudeAnimationBase 0ac8bf2 2026-09-24
+tools/OpenMontage 2e003e6 2026-11-15
+tools/ai-kit 293de53 2026-11-28
+tools/awesome-claude-video-skills f584056 2026-11-30
+tools/claude-eyes a540961 2026-10-16
+tools/claude-motion 6f80380 2026-11-08
+tools/claude-motion-design 3d90d34 2026-10-02
+tools/claude-shorts a369fad 2026-04-10
+tools/earshot 7a7f7c5 2026-11-20
+tools/everything-claude-code 4adeee6 2026-11-19
+tools/explainroo 5dbd3af 2026-11-26
+tools/ffmpeg-skill 2d5abe1 2026-12-01
+tools/gsap-skills aed9cfd 2026-04-21
+tools/herk-edit-kit 10511e5 2026-10-14
+tools/huashu-art-motion 9febcec 2026-11-28
+tools/huashu-motion f4f38bf 2026-11-23
+tools/hyperframes 571d5c1 2026-12-01
+tools/lemo-opuscar 439b98a 2026-11-26
+tools/line-art-animation f9be468 2026-11-28
+tools/motion-design-skill d77a9fc 2026-11-19
+tools/motion-graphics 3d83d98 2026-10-13
+tools/motion-skills e8ba1f4 2026-11-17
+tools/remotion-skills 10b5cd0 2026-11-30
+tools/tvhead-studio 27e4459 2026-11-29
+tools/video-studio-kit fbd31eb 2026-11-12
+tools/directing/DirectorSKILL c65ae0d 2026-08-31
+tools/directing/ai-film-director eeb6da7 2026-10-07
+tools/directing/ai-film-skills 5fda574 2026-11-06
+tools/directing/cinema-skills 0ea4971 2026-09-26
+tools/directing/cinematography-director 0005e0a 2026-11-05
+tools/directing/director-skills 35ca0a2 2026-06-02
+tools/directing/vision_art_creator 9b93d24 2026-10-31
+tools/directing/visual-skills 61a60d3 2026-11-06
+tools/directing/visual-storytelling-skills 5253c74 2026-11-28
+earshot                                  1.0.0
+librosa                                  1.0.1
+numpy                                    2.5.5
+pillow                                   13.0.0
+pytorch-lightning                        2.6.6
+pytorch-metric-learning                  2.9.0
+scipy                                    1.18.1
+torch                                    2.8.0
+torch-audiomentations                    0.12.0
+torch_pitch_shift                        1.2.5
+torchaudio                               2.8.0
+torchcodec                               0.7.0
+torchmetrics                             1.9.0
+torchvision                              0.23.0
+whisperx                                 3.8.6
+webkit@1.0.0 /home/runner/work/hikayat-render/hikayat-render/tools/webkit
+├── @react-three/fiber@9.8.2
+├── @react-three/postprocessing@3.2.2
+├── @react-three/rapier@2.2.0
+├── @remotion/cli@4.0.548
+├── @remotion/renderer@4.0.548
+├── gsap@3.15.1
+├── lottie-web@5.13.0
+├── postprocessing@6.39.6
+├── react-dom@19.3.1
+├── react@19.3.1
+├── remotion@4.0.548
+├── three.quarks@0.18.0
+├── three@0.187.0
+└── tweakpane@4.0.5
+

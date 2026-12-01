@@ -8,3 +8,4 @@
 - 2026-11-30 · run 46377434206 · film pearl-long · mode render · render ok, publish failed (MP4 >100 MB; button over face)
 - 2026-11-30 · run 46381139825 · film pearl-long · mode render · result success (final)
 - 2026-12-01 03:11Z · run 46566032496 · film caravan-long · mode voice · retime true · result success · outputs: branch out/caravan-long + artifact caravan-long-voice-46566032496
+- 2026-12-01 03:14Z · run 46566774540 · film caravan-long · mode stills · retime false · result success · outputs: branch out/caravan-long + artifact caravan-long-stills-46566774540

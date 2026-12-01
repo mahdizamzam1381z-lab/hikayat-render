@@ -4,7 +4,9 @@ Thumbnail lines: «الساعة 3 الفجر…» (white) / «والسقف بي�
 
 Alternative titles (A/B):
 - B — لو كنت في الكويت سنة الهدامة… بتطلع منها سالم؟
+  Cover publish/thumbnail_b.jpg: «لا ترجع!» (white) / «الجدار بيطيح!» (yellow) — frame 1:46 (you stopping Abu Saleh from going back into his collapsed house, night rain), cropped above subs.
 - C — أول ليلة رمضان 1934… المطر هدم 500 بيت في الكويت!
+  Cover publish/thumbnail_c.jpg: «بيتنا راح؟» (white) / «18 ألف بلا بيت!» (yellow) — frame 2:37 (you and your crying sister sheltering in the mosque), cropped above subs and below the speech bubble.
 
 Description:
 وش يصير لو كنت نايم في بيت طين بالكويت، أول ليلة من رمضان سنة 1934… والمطر ما وقف؟

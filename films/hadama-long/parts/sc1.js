@@ -69,6 +69,6 @@ const SC = {
     tPill('اطلعوا للحوش!', .5, .2, kin(lt, 1.3), { foot: '#E2463A' }); darkness(-5.5, 3, 13, .4); },
   // 20 «وما تمر دقيقة… إلا وتسمع من بيت الجيران: طاااخ!» courtyard: the neighbour's roof collapses behind the wall, dust, flash
   crash(lt) { rainSky(lt); const q = clamp((lt - 1.0) / .5); mudHome(3, 9, 5.2 * (1 - q * .45), { wet: true, col: '#5A4838', win: true, lit: q < .2 }); chunks(7.5, 5, lt, 1.0, 8, 1.3);
-    rect(-40, 0, 80, 2.6, '#6E5440', .04); shape([[-40, -60], [-40, 0], [40, 0], [40, -60]], '#5A4432', 0);
+    rect(-40, 0, 80, 1.5, '#6E5440', .04); shape([[-40, -60], [-40, 0], [40, 0], [40, -60]], '#5A4432', 0);
     hostCarry(-3, 0, lt, { f: 1, expr: EXP(lt, [[0, 'worried'], [1.05, 'wide']]), look: [1, .4] }); mother(-5.6, 0, lt, { f: 1, arms: GEST(lt, [[0, 'stand'], [1.1, 'cheeks']]), expr: EXP(lt, [[0, 'worried'], [1.1, 'wide']]) });
     rainFx(lt, 1.2); flash(lt, [1.0], .5); tPill('طاااخ!', .68, .2, kin(lt, 1.05), { foot: '#E2463A', fs: 80 }); },

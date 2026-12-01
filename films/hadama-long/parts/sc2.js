@@ -52,7 +52,7 @@
   families(lt) { mosqueIn(lt); crowdSit(lt, -8, 8, 1, true); for (let i = 0; i < 8; i++) drip(-7 + i * 2.1, 1.6, 0, lt, i * .3, 1.1); },
   // 38 «تعصر ثوبك، وتلف أختك بعباية أمك.» you wring your sleeve; mother wraps your sister
   wring(lt) { mosqueIn(lt, { lamps: [-4, 5] }); const r = host(-1.2, 0, lt, { f: 1, arms: 'clutch', expr: 'calm', look: [1, -.4], tilt: .06 }); stream(r.hf[0], r.hf[1] - .1, 0, lt, .06); rings(r.hf[0], 0, fr(lt * 2), .4, '170,200,230');
-    wifeSit(2.2, lt, { f: -1, arms: 'carry', expr: 'worried' }); sister(1.2, -.2, lt, { f: 1, h: 1.7, arms: 'cross', expr: 'sad', tilt: shiver(lt) }); ell(1.25, .75, .62, .75, '#24202A', .03); ell(1.25, 1.45, .4, .2, '#24202A', 0); },
+    wifeSit(2.2, lt, { f: -1, arms: 'carry', expr: 'worried' }); sister(1.2, 0, lt, { f: 1, h: 1.9, arms: 'cross', expr: 'sad', tilt: shiver(lt) }); ell(1.22, .55, .5, .5, '#24202A', .03); },
   // 39 «وشايب جالس جنبك يقول: لو ما كنا صاحين للسحور…» an old man beside you speaks
   oldMan(lt) { mosqueIn(lt, { lamps: [-3, 6] }); npcSit(2.2, lt, { f: -1, beard: '#E8E4DC', robe: '#6A5A4A', expr: 'sad', talk: lt < 2.6 ? .8 : 0, arms: GEST(lt, [[0, 'low'], [.8, 'talkL']]), look: [-1, 0] });
     hostSit(-.6, lt, { f: 1, expr: 'think', look: [1, 0], arms: 'low' }); },

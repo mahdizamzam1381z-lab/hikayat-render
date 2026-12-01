@@ -134,7 +134,7 @@ const SC = {
     tPill('اطلعوا للحوش!', .5, .2, kin(lt, 1.3), { foot: '#E2463A' }); darkness(-5.5, 3, 13, .4); },
   // 20 «وما تمر دقيقة… إلا وتسمع من بيت الجيران: طاااخ!» courtyard: the neighbour's roof collapses behind the wall, dust, flash
   crash(lt) { rainSky(lt); const q = clamp((lt - 1.0) / .5); mudHome(3, 9, 5.2 * (1 - q * .45), { wet: true, col: '#5A4838', win: true, lit: q < .2 }); chunks(7.5, 5, lt, 1.0, 8, 1.3);
-    rect(-40, 0, 80, 2.6, '#6E5440', .04); shape([[-40, -60], [-40, 0], [40, 0], [40, -60]], '#5A4432', 0);
+    rect(-40, 0, 80, 1.5, '#6E5440', .04); shape([[-40, -60], [-40, 0], [40, 0], [40, -60]], '#5A4432', 0);
     hostCarry(-3, 0, lt, { f: 1, expr: EXP(lt, [[0, 'worried'], [1.05, 'wide']]), look: [1, .4] }); mother(-5.6, 0, lt, { f: 1, arms: GEST(lt, [[0, 'stand'], [1.1, 'cheeks']]), expr: EXP(lt, [[0, 'worried'], [1.1, 'wide']]) });
     rainFx(lt, 1.2); flash(lt, [1.0], .5); tPill('طاااخ!', .68, .2, kin(lt, 1.05), { foot: '#E2463A', fs: 80 }); },
 
@@ -191,7 +191,7 @@ const SC = {
   families(lt) { mosqueIn(lt); crowdSit(lt, -8, 8, 1, true); for (let i = 0; i < 8; i++) drip(-7 + i * 2.1, 1.6, 0, lt, i * .3, 1.1); },
   // 38 «تعصر ثوبك، وتلف أختك بعباية أمك.» you wring your sleeve; mother wraps your sister
   wring(lt) { mosqueIn(lt, { lamps: [-4, 5] }); const r = host(-1.2, 0, lt, { f: 1, arms: 'clutch', expr: 'calm', look: [1, -.4], tilt: .06 }); stream(r.hf[0], r.hf[1] - .1, 0, lt, .06); rings(r.hf[0], 0, fr(lt * 2), .4, '170,200,230');
-    wifeSit(2.2, lt, { f: -1, arms: 'carry', expr: 'worried' }); sister(1.2, -.2, lt, { f: 1, h: 1.7, arms: 'cross', expr: 'sad', tilt: shiver(lt) }); ell(1.25, .75, .62, .75, '#24202A', .03); ell(1.25, 1.45, .4, .2, '#24202A', 0); },
+    wifeSit(2.2, lt, { f: -1, arms: 'carry', expr: 'worried' }); sister(1.2, 0, lt, { f: 1, h: 1.9, arms: 'cross', expr: 'sad', tilt: shiver(lt) }); ell(1.22, .55, .5, .5, '#24202A', .03); },
   // 39 «وشايب جالس جنبك يقول: لو ما كنا صاحين للسحور…» an old man beside you speaks
   oldMan(lt) { mosqueIn(lt, { lamps: [-3, 6] }); npcSit(2.2, lt, { f: -1, beard: '#E8E4DC', robe: '#6A5A4A', expr: 'sad', talk: lt < 2.6 ? .8 : 0, arms: GEST(lt, [[0, 'low'], [.8, 'talkL']]), look: [-1, 0] });
     hostSit(-.6, lt, { f: 1, expr: 'think', look: [1, 0], arms: 'low' }); },
@@ -344,7 +344,7 @@ const SC = {
   n1000(lt) { rainSky(lt, { mode: 'day' }); shape([[-90, -60], [-90, 0], [90, 0], [90, -60]], '#6A5A4A', 0); for (let i = 0; i < 7; i++) ruinHome(-20 + i * 6, 5, 3 + (i % 3) * .6, { col: '#7A5C40' }); floodW(lt, -.3, { flow: 1, debris: 4 }); rainFx(lt, 1);
     tPill('أكثر من 1,000 بيت', .5, .2, kin(lt, .6)); },
   // 90 «بس هالمرة، الكويت غير.» you (older now) look up from under a new metal gutter
-  different(lt) { rainSky(lt, { mode: 'day' }); shape([[-90, -60], [-90, 0], [90, 0], [90, -60]], '#6A5A4A', 0); blockHome(-6, 7, 4.6, { flow: 1, lt, door: true }); host(4.6, 0, lt, { f: -1, arms: 'hips', beard: '#5A5A5A', expr: EXP(lt, [[0, 'think'], [1.2, 'proud']]), look: [-1, .5] }); rainFx(lt, .9); tPill('هالمرة… غير', .6, .2, kin(lt, .8)); },
+  different(lt) { rainSky(lt, { mode: 'day' }); shape([[-90, -60], [-90, 0], [90, 0], [90, -60]], '#6A5A4A', 0); blockHome(-6, 7, 4.6, { flow: 1, lt, door: true }); host(5.8, 0, lt, { f: -1, arms: 'hips', beard: '#5A5A5A', expr: EXP(lt, [[0, 'think'], [1.2, 'proud']]), look: [-1, .5] }); rainFx(lt, .9); tPill('هالمرة… غير', .6, .2, kin(lt, .8)); },
   // 91 «الحكومة توزع خيام، وأغطية للسقوف، وتفتح المدارس.» tent camp, tarpaulins over roofs, a school open
   tents(lt) { rainSky(lt, { mode: 'day' }); shape([[-90, -60], [-90, 0], [90, 0], [90, -60]], '#7A6A54', 0); govBuilding(-14, lt); for (let i = 0; i < 4; i++) tentB(-2 + i * 4.2, 0, 1.1, i % 2 ? '#E8DCC0' : '#D8C8A8'); mudHome(15, 6, 4, { wet: true }); tarpRoof(15, 6, 4, lt);
     for (let i = 0; i < 3; i++) { const x = KEY(lt, [[0, 6 + i * 2], [4, 1 + i * 2]], t => t); official(x, 0, lt + i, { f: -1, walk: true, walkPh: WP(x) + i, arms: 'carry', seed: i }); } rainFx(lt, .6); tPill('خيام', .3, .2, kin(lt, .4)); tPill('أغطية', .5, .2, kin(lt, 1.2)); tPill('مدارس', .7, .2, kin(lt, 2.0)); },

@@ -26,3 +26,12 @@ directing/cinematography-director     jayaprakash-pixel/cinematography-director
 directing/visual-storytelling-skills  leynos/visual-storytelling-skills
 directing/visual-skills               smixs/visual-skills
 directing/DirectorSKILL               wuwangzhang1216/DirectorSKILL
+# added 2026-11-30 (owner's list of 33 AI video tools; see docs/TOOLS.md for what was taken and why)
+ffmpeg-skill                          kajisho5/ffmpeg-skill
+claude-shorts                         AgriciDaniel/claude-shorts
+claude-eyes                           moritzkremb/claude-eyes
+motion-skills                         iart-ai/motion-skills
+motion-graphics                       Barty-Bart/motion-graphics
+claude-motion-design                  howseen-ai/claude-motion-design
+herk-edit-kit                         nateherkai/herk-edit-kit
+awesome-claude-video-skills           zhuyansen/awesome-claude-video-skills

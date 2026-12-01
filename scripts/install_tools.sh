@@ -14,6 +14,7 @@ P="$ROOT/.venv-tools/bin/pip --no-cache-dir"; $P install -q -U pip
 $P install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu || { echo "::warning::cpu torch failed"; FAIL=1; }
 $P install -q "$T/earshot" || { echo "::warning::earshot pip install failed"; FAIL=1; }
 $P install -q librosa whisperx numpy scipy pillow || { echo "::warning::librosa/whisperx install failed"; FAIL=1; }
+$P install -q yt-dlp scenedetect[opencv-headless] silero-vad auto-editor || { echo "::warning::yt-dlp/scenedetect/silero/auto-editor install failed"; FAIL=1; }
 # Node packages
 mkdir -p "$T/webkit" && cd "$T/webkit" && { [ -f package.json ] || npm init -y >/dev/null; }
 npm i --no-audit --no-fund remotion @remotion/cli @remotion/renderer gsap lottie-web three @react-three/fiber @react-three/postprocessing @react-three/rapier postprocessing three.quarks tweakpane react react-dom || { echo "::warning::npm install failed"; FAIL=1; }

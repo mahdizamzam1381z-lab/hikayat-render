@@ -10,3 +10,4 @@
 - 2026-12-01 03:11Z · run 46566032496 · film caravan-long · mode voice · retime true · result success · outputs: branch out/caravan-long + artifact caravan-long-voice-46566032496
 - 2026-12-01 03:14Z · run 46566774540 · film caravan-long · mode stills · retime false · result success · outputs: branch out/caravan-long + artifact caravan-long-stills-46566774540
 - 2026-12-01 03:16Z · run 46567279529 · film caravan-long · mode render · retime false · result cancelled · outputs: branch out/caravan-long + artifact caravan-long-render-46567279529
+- 2026-12-01 03:41Z · run 46567425599 · film caravan-long · mode render · retime false · result success · outputs: branch out/caravan-long + artifact caravan-long-render-46567425599

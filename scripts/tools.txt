@@ -35,3 +35,7 @@ motion-graphics                       Barty-Bart/motion-graphics
 claude-motion-design                  howseen-ai/claude-motion-design
 herk-edit-kit                         nateherkai/herk-edit-kit
 awesome-claude-video-skills           zhuyansen/awesome-claude-video-skills
+# thumbnails (2026-11-30, see docs/THUMBNAILS.md) — rules only; their image-gen parts (Gemini/Nano Banana) are NOT used (no AI imagery)
+thumbnails/claude-skills-pottertech   pottertech/claude-skills
+thumbnails/claude-youtube-editor      hassancs91/claude-youtube-editor
+thumbnails/inference-sh-skills        inference-sh/skills

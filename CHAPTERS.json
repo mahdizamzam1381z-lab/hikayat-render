@@ -1,0 +1,73 @@
+{
+ "video": "hadama-long-final.mp4",
+ "size": "1920x1080",
+ "fps": 30,
+ "duration": 380.71,
+ "vo_offset": 0.2,
+ "chapters": [
+  {
+   "chapter": 1,
+   "title": "الساعة 3 الفجر",
+   "first_shot": "hook",
+   "start": 0.0,
+   "end": 40.4,
+   "length": 40.4
+  },
+  {
+   "chapter": 2,
+   "title": "أول دقيقة",
+   "first_shot": "ch2open",
+   "start": 40.4,
+   "end": 74.02,
+   "length": 33.62
+  },
+  {
+   "chapter": 3,
+   "title": "الساعة 4 الفجر",
+   "first_shot": "ch3open",
+   "start": 74.02,
+   "end": 132.42,
+   "length": 58.4
+  },
+  {
+   "chapter": 4,
+   "title": "وقت الفجر",
+   "first_shot": "ch4open",
+   "start": 132.42,
+   "end": 176.56,
+   "length": 44.14
+  },
+  {
+   "chapter": 5,
+   "title": "اليوم الثاني",
+   "first_shot": "ch5open",
+   "start": 176.56,
+   "end": 241.76,
+   "length": 65.2
+  },
+  {
+   "chapter": 6,
+   "title": "اليوم الثالث",
+   "first_shot": "ch6open",
+   "start": 241.76,
+   "end": 303.16,
+   "length": 61.4
+  },
+  {
+   "chapter": 7,
+   "title": "بعد أسبوعين",
+   "first_shot": "ch7open",
+   "start": 303.16,
+   "end": 331.62,
+   "length": 28.46
+  },
+  {
+   "chapter": 8,
+   "title": "بعد عشرين سنة",
+   "first_shot": "ch8open",
+   "start": 331.62,
+   "end": 380.71,
+   "length": 49.09
+  }
+ ]
+}

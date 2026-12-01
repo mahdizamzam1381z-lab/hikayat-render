@@ -1,0 +1,99 @@
+hook|أهلك يودّعونك|town
+ifYou|لو كنت|desert
+sham|تطلع من|town
+saying|وكان فيه|town
+gather|تتجمّعون برّا|desert
+counts|مجلة أرامكو|desert
+pay|وكل واحد|town
+register|وفي سجل|room
+imam|وراتب إمام|room
+amir|وعلى راس|desert
+noOne|ولا أحد|desert
+lines|الجمال مربوطة|desert
+dist|المسافة من|map
+days|وتاخذ منك|desert
+stare|تطالع الصحرا|desert
+whereWater|وين بنلقى|desert
+ch2open|قربة جلد|desert
+noRiver|الصحرا هنا|desert
+forts|عشان كذا|fort
+fifteen|تقول مجلة أرامكو إن بين|map
+birka|وكل قلعة|fort
+garrison|وفي القلعة|fort
+fill|البرك هذي|fort
+drought|وفي سنين|desert
+rest|وتنزلون عند|fort
+danger|بس الماي|desert
+flood|في الشتا|desert
+storm|وفي الربيع|desert
+summer|وفي الصيف|desert
+mirage|تشوف قدامك|desert
+sunUp|والشمس فوقك|desert
+mustNight|والقافلة لازم|night
+ch3open|الساعة ثنتين|night
+why|ليش بالليل|desert
+sched1|تقول مجلة أرامكو إن القافلة|night
+sched2|وبعدها ترتاحون|desert
+sched3|وترجعون تمشون|desert
+twelve|يعني تقريبًا|desert
+torches|وبالليل يشبّون|night
+battuta|وابن بطوطة|night
+doze|والركاب يغفون|night
+awake|بس فيه|night
+staff|القافلة فيها|desert
+guide|والدليل يعرف|desert
+ruts|وحتى الأرض|desert
+lost|وإذا ضاع|desert
+y1430|تقول أرامكو إن في|desert
+riders|وتطلع الشمس|desert
+ch4open|خيّالة على|desert
+know|القبايل على|desert
+surra|عشان كذا الدولة|desert
+amin|ومعكم في|desert
+deal|ومقابل الفلوس|desert
+khawa|وهذي فكرة|desert
+weakStrong|الضعيف يدفع|desert
+late|بس إذا|desert
+attack|بعض القبايل|desert
+twoTribes|وتقول دراسة|map
+y1757|وفي سنة ألف وسبعمية|desert
+wali|ووالي دمشق|room
+war|وتقول أرامكو إن حماية|desert
+watch|تمشي وعينك|desert
+fall|وفجأة الرجّال|desert
+ch5open|عدو ما|night
+y1865|في سنة ألف وثمنمية وخمسة|camp
+third|وتقول موسوعة|camp
+spread|والحجاج اللي|map
+conf|فاجتمعت الدول|room
+mahjar|يعني الحاج|camp
+kamaran|اللي جاي|map
+tor|واللي راجع|map
+seven|وفي ملف|camp
+disinfect|وثيابهم وأغراضهم|camp
+railQ|وبعدها حتى|camp
+wait|تخيّل بعد|camp
+y1918|وآخر مرة|camp
+vaccine|ومع التطعيم|camp
+change|بس فيه|desert
+whistle|صوت صفّارة|desert
+ch6open|دخان أسود|train
+hijaz|هذي سكة|train
+y1900|في سنة ألف وتسعمية|room
+y1908|وفي سنة ألف وتسعمية وثمان|train
+fiveDays|والرحلة اللي|train
+noMakkah|بس القطار|map
+ww1|وفي الحرب|train
+years|وبعدها بسنين|desert
+y1924|الملك عبدالعزيز|town
+sheikhResp|ويخلّي شيخ|desert
+khawaEnd|وفي العشرينات|desert
+car1927|وفي سنة ألف وتسعمية وسبعة|road
+darah|وتقول دارة|road
+fortyTo16|أربعين يوم|road
+today|واليوم|modern
+y2025|في حج|modern
+planes|وأكثر من|modern
+fortsNow|والقلاع اللي|fort
+door|والبيوت للحين|town
+loop|بس هالمرة|town

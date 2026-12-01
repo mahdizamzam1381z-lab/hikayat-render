@@ -1,7 +1,7 @@
 # caravan-long: assemble shots.js (SHOTS from plan.txt + cameras from parts/cam*.js) and scenes.js (parts/sc*.js)
 import glob, os
 D = os.path.dirname(os.path.abspath(__file__)) + '/'
-open(D + 'world.js', 'w').write(open(D + 'world_base.js').read() + open(D + 'world_caravan.js').read())   # world.js = world_base (never changes) + pearl part
+open(D + 'world.js', 'w').write(open(D + 'world_base.js').read() + open(D + 'world_kit.js').read() + open(D + 'world_caravan.js').read())   # world.js = world_base + world_kit (pearl-long helpers, unchanged) + caravan part
 L = [l.split('|') for l in open(D + 'plan.txt').read().strip().split('\n')]
 open(D + 'shots_list.txt', 'w').write(''.join(f'{n}|{a}\n' for n, a, s in L))
 cams = ''.join(open(f).read() for f in sorted(glob.glob(D + 'parts/cam*.js')))

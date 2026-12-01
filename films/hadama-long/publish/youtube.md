@@ -49,3 +49,7 @@ Download (gofile, 2026-11-30): https://gofile.io/d/BAsWF0cz
 - B «لو كنت في الكويت سنة الهدامة… بتطلع منها سالم؟» → publish/cover_v2_b.jpg: «3 أيام» / «مطر!» (3 days of rain: SOURCES.md line 8); host chest-deep in a flooded alley, floating wooden chest, broken wall.
 - C «أول ليلة رمضان 1934… المطر هدم 500 بيت في الكويت!» → publish/cover_v2_c.jpg: «وين» / «ننام؟»; host crying with a lantern, Ramadan crescent, row of houses with collapsed gaps (red circle).
 Legibility test copies: publish/cover_tests/*_320.jpg, *_160.jpg.
+
+## Covers v3 (2026-11-30, AI-generated art + Pillow text) — current pick
+- Recommended: B title «لو كنت في الكويت سنة الهدامة… بتطلع منها سالم؟» + cover_v3_b.jpg («3 أيام / مطر!»).
+- C title + cover_v3_c.jpg («وين / ننام؟»); main title + cover_v3_a.jpg («اطلع / بسرعة!»).

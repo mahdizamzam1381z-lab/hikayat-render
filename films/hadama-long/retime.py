@@ -1,9 +1,9 @@
-# caravan-long: automatic 2.0 s floor after align.py (Manus/ANIMATION_QUALITY floor). A short shot borrows time from the
+# hadama-long: automatic 2.0 s floor after align.py (Manus/ANIMATION_QUALITY floor). A short shot borrows time from the
 # neighbour with spare time (next shot starts later, or this one starts earlier). Chapter-start shots never move.
 import json
 L = [l.split('|')[0] for l in open('shots_list.txt').read().strip().split('\n')]
 T = json.load(open('times.json')); t = T['times']; MIN = 2.02
-FIX = {'hook', 'ch2open', 'ch3open', 'ch4open', 'ch5open', 'ch6open'}
+FIX = {'hook'} | {f'ch{i}open' for i in range(2, 9)}
 for it in range(4):
     for i in range(len(L)):
         tt = t + [T['dur']]; d = tt[i + 1] - tt[i]

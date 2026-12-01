@@ -1,12 +1,12 @@
-# caravan-long: assemble shots.js (SHOTS from plan.txt + cameras from parts/cam*.js) and scenes.js (parts/sc*.js)
+# hadama-long: assemble shots.js (SHOTS from plan.txt + cameras from parts/cam*.js) and scenes.js (parts/sc*.js)
 import glob, os
 D = os.path.dirname(os.path.abspath(__file__)) + '/'
-open(D + 'world.js', 'w').write(open(D + 'world_base.js').read() + open(D + 'world_kit.js').read() + open(D + 'world_caravan.js').read())   # world.js = world_base + world_kit (pearl-long helpers, unchanged) + caravan part
+open(D + 'world.js', 'w').write(''.join(open(D + f).read() for f in ['world_base.js', 'world_kit.js', 'world_caravan.js', 'world_hadama.js']))   # world.js = base + kit (pearl helpers) + caravan props (unchanged copies) + hadama part
 L = [l.split('|') for l in open(D + 'plan.txt').read().strip().split('\n')]
 open(D + 'shots_list.txt', 'w').write(''.join(f'{n}|{a}\n' for n, a, s in L))
 cams = ''.join(open(f).read() for f in sorted(glob.glob(D + 'parts/cam*.js')))
 open(D + 'shots.js', 'w').write("""
-// ---------------- shots: [name, 'anchor words', set] ; cameras + transitions in CAMS — caravan-long (16:9 1920x1080, 30 Nov 2026) ----------------
+// ---------------- shots: [name, 'anchor words', set] ; cameras + transitions in CAMS — hadama-long (16:9 1920x1080, 30 Nov 2026) ----------------
 // FH(hxp, s, fy, wx, wy): host (feet at wx,wy) head centre at screen (hxp, fy), scale s. Keep fy + 0.76 s < 915 (subtitle band y 930–1010).
 const FH = (hxp, s, fy, wx = 0, wy = 0) => [wx + .02 * HU + (W / 2 - hxp) / s, wy + 1.76 * HU - (H / 2 - fy) / s, s];
 const CM = (x, y, s) => [x, y, s];

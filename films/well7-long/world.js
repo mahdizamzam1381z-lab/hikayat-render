@@ -758,14 +758,14 @@ function rig(x, lt, o = {}) { const s = o.s || 1, fh = 1.7 * s, top = fh + 12 * 
   // rotary table
   ell(x, kb + .05, 1.0 * s, .22 * s, '#2A2A30', .04); for (let j = 0; j < 4; j++) { const a = sp + j * 1.57; line([x + Math.cos(a) * .9 * s, kb + .05 + Math.sin(a) * .18 * s], [x, kb + .05], 'rgba(200,200,210,.5)', .05 * s); }
   // lights at night
-  if (o.lights) for (const q of [.15, .45, .75]) { const ly = Yq(q); glow(L(q), ly, 1.6 * s, OW.lamp, .5); circ(L(q), ly, .12 * s, '#FFE6A8', .02); glow(R(q), ly, 1.6 * s, OW.lamp, .5); circ(R(q), ly, .12 * s, '#FFE6A8', .02); }
+  if (o.lights) for (const q of [.15, .45, .75]) { const ly = Yq(q); glow(L(q), ly, .8 * s, OW.lamp, .35); circ(L(q), ly, .12 * s, '#FFE6A8', .02); glow(R(q), ly, .8 * s, OW.lamp, .35); circ(R(q), ly, .12 * s, '#FFE6A8', .02); }
   if (o.blow) blowPlume(x, kb, top + 3 * s, lt, o.blow, s);
   return { fh: kb, top, x }; }
 // mud + gas blowout: dark mud column, grey gas billows, falling clots
 function blowPlume(x, y0, y1, lt, k, s = 1) { if (k <= 0) return; const hh = (y1 - y0) * clamp(k * 1.4), r = mulberry(21);
-  for (let j = 0; j < 26; j++) { const q = fr(lt * 1.6 + j / 26), yy = y0 + q * hh, w = (.25 + q * 1.3) * s; ell(x + Math.sin(j * 2.1 + lt * 3) * .35 * s * q, yy, w, w * .8, `rgba(${OW.gas},${.55 * (1 - q) * k})`, 0); }
-  g.save(); g.strokeStyle = `rgba(52,40,30,${.95 * k})`; g.lineCap = 'round'; for (let j = 0; j < 7; j++) { g.lineWidth = (.18 + .1 * Math.sin(lt * 20 + j)) * cam.s * s; g.beginPath(); g.moveTo(X(x + (j - 3) * .06 * s), Y(y0)); g.lineTo(X(x + (j - 3) * .25 * s + Math.sin(lt * 9 + j) * .2), Y(y0 + hh * (.75 + .25 * Math.sin(lt * 5 + j)))); g.stroke(); } g.restore();
-  for (let j = 0; j < 22; j++) { const q = fr(lt * .9 + r()), dx = (r() - .5) * 9 * s, px = x + dx * q, py = y0 + hh * (1 - q * q) - q * 2 * s; if (py > 0) ell(px, py, .1 * s, .14 * s, `rgba(58,44,32,${.9 * k})`, 0); } }
+  for (let j = 0; j < 34; j++) { const q = fr(lt * 1.3 + j / 34), yy = y0 + q * hh * 1.05, w = (.5 + q * 2.6) * s; ell(x + Math.sin(j * 2.1 + lt * 3) * .9 * s * q, yy, w, w * .75, `rgba(${OW.gas},${.62 * (1 - q * .8) * k})`, 0); }
+  g.save(); g.lineCap = 'round'; for (let j = 0; j < 11; j++) { const a = (j - 5) * .07; g.strokeStyle = `rgba(${j % 2 ? '40,30,22' : '62,48,34'},${.95 * k})`; g.lineWidth = (.32 + .14 * Math.sin(lt * 20 + j)) * cam.s * s; g.beginPath(); g.moveTo(X(x + (j - 5) * .05 * s), Y(y0)); g.lineTo(X(x + Math.sin(a) * hh + Math.sin(lt * 9 + j) * .3), Y(y0 + hh * (.8 + .2 * Math.sin(lt * 5 + j)))); g.stroke(); } g.restore();
+  for (let j = 0; j < 40; j++) { const q = fr(lt * .9 + r()), dx = (r() - .5) * 14 * s, px = x + dx * q, py = y0 + hh * (1 - q * q) - q * 3 * s; if (py > 0) ell(px, py, .14 * s, .2 * s, `rgba(58,44,32,${.9 * k})`, 0); } }
 // steam boiler with chimney + engine shed (left/right of rig)
 function boiler(x, lt, o = {}) { const s = o.s || 1; shadow(x, 0, 2.6 * s, .25); rect(x - 2.2 * s, .4 * s, 4.4 * s, 1.8 * s, '#4A4A52', .05); ell(x - 2.2 * s, 1.3 * s, .35 * s, .9 * s, '#5A5A64', .04);
   for (const dx of [-1.2, 0, 1.2]) line([x + dx * s, .4 * s], [x + dx * s, 2.2 * s], 'rgba(0,0,0,.25)', .05 * s); rect(x + 1.2 * s, 2.2 * s, .5 * s, 3.2 * s, '#2E2E36', .04);
@@ -808,12 +808,14 @@ function bunk(x, w, h, o = {}) { shadow(x + w / 2, 0, w * .55, .2); rect(x, .2, 
   rect(x + w - 1, .2, .7, 1.6, '#5E3E26', .03); for (let i = 0; i < Math.ceil(w / .9); i++) rect(x + i * .9, 0, .12, .2, '#5E3E26', 0); }
 function barasti(x, w = 3.4, h = 2.4) { shadow(x + w / 2, 0, w * .55, .2); rect(x, 0, w, h, '#B89A62', .05); for (let i = 0; i < w / .18; i++) line([x + i * .18, 0], [x + i * .18, h], 'rgba(90,70,40,.35)', .03); shape([[x - .2, h], [x + w + .2, h], [x + w / 2, h + .9]], '#9A7A48', .04); rect(x + w * .4, 0, w * .25, h * .6, '#3A2A1A', .03); }
 function waterTank(x, lt, s = 1) { for (const dx of [-.9, .9]) line([x + dx * s, 0], [x + dx * .7 * s, 3.4 * s], OW.steel, .12 * s); line([x - .8 * s, 1.6 * s], [x + .8 * s, 1.6 * s], OW.steel, .08 * s); rect(x - 1.3 * s, 3.4 * s, 2.6 * s, 1.8 * s, '#9AA0A8', .05); shape([[x - 1.4 * s, 5.2 * s], [x + 1.4 * s, 5.2 * s], [x, 5.8 * s]], '#7A8088', .04); }
-function camp(lt, o = {}) { const n = o.night; layer(.6, () => { bunk(-22, 7, 2.6, { lit: n }); barasti(-13); barasti(-8.6, 3); tentB(-3.6, 0, 1, OW.canvas, { dark: n }); tentB(.6, 0, 1.1, OW.canvas, { dark: n }); waterTank(6, lt); bunk(9, 6, 2.4, { lit: n, col: '#C0A07A' }); tentB(17.5, 0, 1, OW.canvas, { dark: n }); barasti(20.5, 3); }); }
+function camp(lt, o = {}) { const n = o.night; layer(o.p ?? .28, () => { bunk(-22, 7, 2.6, { lit: n }); barasti(-13); barasti(-8.6, 3); tentB(-3.6, 0, 1, OW.canvas, { dark: n }); tentB(.6, 0, 1.1, OW.canvas, { dark: n }); waterTank(6, lt); bunk(9, 6, 2.4, { lit: n, col: '#C0A07A' }); tentB(17.5, 0, 1, OW.canvas, { dark: n }); barasti(20.5, 3); }); }
 // a worker crew member in thobe + ghutra; abuNasser (grey beard, older); salem (your friend, green); driller (American, overalls + hat)
-function abuNasser(x, y, lt, o = {}) { return villager(x, y, lt, { robe: '#8A7A62', armC: '#8A7A62', beard: '#D8D4CC', tbc: '#F2EEE4', seed: 3.3, ...o }); }
-function salem(x, y, lt, o = {}) { const r = npc(x, y, lt, { h: 3.25, robe: '#5D8A4A', armC: '#5D8A4A', beard: '#2A2220', tbc: '#FFFFFF', seed: 2.2, ...o }); return r; }
-function driller(x, y, lt, o = {}) { return jworker(x, y, lt, { h: 3.25, robe: '#3E5A8A', armC: '#3E5A8A', ...o }); }
-function mudSplat(r, u, k = 1) { if (k <= 0) return; const rr = mulberry(14); for (let j = 0; j < 9; j++) ell(r.hc[0] + (rr() - .5) * 1.4 * u, r.hc[1] - .6 * u - rr() * 1.6 * u, .09 * u, .07 * u, `rgba(58,44,32,${.85 * k})`, 0); }
+const WK = ['#E8E0CC', '#C8BEA8', '#D8DCE0', '#BFC8B8', '#E0D2B8', '#B8B0A0'];
+function wk(x, y, lt, i = 0, o = {}) { const c = WK[i % WK.length]; return npc(x, y, lt, { h: 3.25 - (i % 3) * .08, head: 'arab', tb: false, band: '#2A2A2A', robe: c, armC: c, pants: C.skin, beard: i % 2 ? '#2A2220' : '#4A3A30', seed: 1.1 + i * 1.37, ...o }); }
+function abuNasser(x, y, lt, o = {}) { return npc(x, y, lt, { h: 3.3, head: 'arab', tb: false, band: '#2A2A2A', robe: '#B8A888', armC: '#B8A888', pants: C.skin, beard: '#D8D4CC', seed: 3.3, ...o }); }
+function salem(x, y, lt, o = {}) { const r = npc(x, y, lt, { h: 3.25, head: 'arab', tb: false, band: '#2A2A2A', robe: '#9DB58A', armC: '#9DB58A', pants: C.skin, beard: '#2A2220', seed: 2.2, ...o }); return r; }
+function driller(x, y, lt, o = {}) { return jworker(x, y, lt, { h: 3.25, robe: '#3E5A8A', armC: '#3E5A8A', hat: 'cap', ...o }); }
+function mudSplat(r, u, k = 1) { if (k <= 0) return; const rr = mulberry(14); for (let j = 0; j < 9; j++) ell(r.hc[0] + (rr() - .5) * .9 * u, r.hc[1] - .7 * u - rr() * 1.2 * u, .045 * u, .035 * u, `rgba(58,44,32,${.85 * k})`, 0); }
 // big screen-space cards: telegram, depth gauge, barrels counter
 function telegram(lt, k, o = {}) { if (k <= 0) return; UI.push(() => { const kk = back(clamp(k)); g.save(); g.translate(W * (o.x ?? .5), H * (o.y ?? .45)); g.rotate(-.04); g.scale(kk, kk); const w = 880 * K, h = 460 * K;
   g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(-w / 2 + 14 * K, -h / 2 + 16 * K, w, h); g.fillStyle = '#F2E8C8'; g.fillRect(-w / 2, -h / 2, w, h); g.fillStyle = '#C9A04A'; g.fillRect(-w / 2, -h / 2, w, 70 * K);
@@ -830,9 +832,13 @@ function tanker(x, y, lt, o = {}) { const s = o.s || 1, b = bobY(lt) * s * .5; c
   rect(x + 4 * s, y + b + 2.2 * s, 4 * s, 1.6 * s, '#E8E4DA', .04); rect(x + 5 * s, y + b + 3.8 * s, 2.2 * s, 1 * s, '#E8E4DA', .04); rect(x + 6.6 * s, y + b + 3.8 * s, .7 * s, 1.8 * s, '#2A2A30', .03); rect(x - 7 * s, y + b + 2.2 * s, 2.4 * s, 1.1 * s, '#E8E4DA', .04);
   for (let i = 0; i < 5; i++) circ(x + 4.6 * s + i * .7 * s, y + b + 3 * s, .14 * s, '#3A4A5A', .02); smoke(x + 6.95 * s, y + b + 5.6 * s, lt, 1.2 * s, 5); line(P2(-1, 2.2), P2(-1, 6), '#2A2A30', .08 * s); }
 // hands turning a big valve wheel (no face ever): sleeves white, bisht edge brown-gold
-function handsOnWheel(cx, cy, R, a, lt) { valveWheel(cx, cy, R, a, '#B03A2E'); for (const sd of [-1, 1]) { const ang = Math.PI / 2 + sd * .75 + a * .15, hx = cx + Math.cos(ang) * R, hy = cy + Math.sin(ang) * R;
-  const ex = hx + sd * 2.2, ey = hy - 2.6; limb([[ex + sd * .8, ey - 1.5], [ex, ey], [hx, hy]], '#F4F1E8', .62); line([ex + sd * .4, ey - .5], [ex - sd * .2, ey + .6], '#8A5A2A', .18); line([ex + sd * .5, ey - .45], [ex - sd * .1, ey + .65], '#E8C25A', .06);
-  ell(hx, hy, .38, .3, C.skin, .04); for (let f = 0; f < 4; f++) ell(hx - sd * .18 + f * .08 * -sd, hy + .2 - f * .05, .09, .17, C.skin, .02); } }
+function handsOnWheel(cx, cy, R, a, lt) { valveWheel(cx, cy, R, a, '#B03A2E'); for (const side of [-1, 1]) { const ang = side < 0 ? Math.PI - .55 + a * .12 : .55 + a * .12, hx = cx + Math.cos(ang) * R, hy = cy + Math.sin(ang) * R;
+  const ex = hx + side * 1.5, ey = hy - 2.6, sx = ex + side * .6, sy = ey - 3; limb([[sx, sy], [ex, ey], [hx, hy - .2]], '#F4F1E8', .7); line([sx + side * .35, sy], [ex + side * .35, ey], '#7A4A22', .22); line([sx + side * .45, sy], [ex + side * .45, ey], '#E8C25A', .07);
+  ell(hx, hy, .42, .34, C.skin, .04); for (let f = 0; f < 4; f++) ell(hx - side * .05 - .24 + f * .16, hy + .3, .08, .16, C.skin, .02); } }
+function oilFountain(x, y, h, lt, k = 1) { if (k <= 0) return; const r = mulberry(33); for (let j = 0; j < 46; j++) { const q = fr(lt * 1.1 + r()), side = r() - .5, v = h * (.75 + r() * .35) * k;
+  const px = x + side * 5 * q * k, py = y + v * (2 * q - q * q * 1.6); if (py < y - .2) continue; const w = .16 + r() * .2; ell(px, py, w, w * 1.3, `rgba(14,12,10,${.95 - q * .3})`, 0); }
+  g.save(); g.strokeStyle = 'rgba(14,12,10,.95)'; g.lineCap = 'round'; g.lineWidth = .45 * cam.s * k; g.beginPath(); g.moveTo(X(x), Y(y)); g.lineTo(X(x + Math.sin(lt * 7) * .15), Y(y + h * .78 * k)); g.stroke(); g.restore();
+  for (let j = 0; j < 6; j++) { const q = fr(lt * .5 + j / 6); ell(x + (j - 3) * .5 * q, y + h * .75 * k + q * 1.2, (.6 + q * 1.4) * k, (.4 + q) * k, `rgba(30,26,22,${.45 * (1 - q)})`, 0); } }
 // a big plaque «بئر الخير»
 function plaque(x, y, s, k = 1) { if (k <= 0) return; rect(x - 2.4 * s, y, 4.8 * s, 2 * s, '#2E4A3A', .06); rect(x - 2.2 * s, y + .2 * s, 4.4 * s, 1.6 * s, '#3E6A4E', .03); UI.push(() => { g.save(); g.globalAlpha = clamp(k); g.font = `800 ${Math.round(.8 * s * cam.s)}px Taj, sans-serif`; g.direction = 'rtl'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F2D06A'; g.fillText('بئر الخير', X(x), Y(y + 1.05 * s)); g.restore(); }); }
 // tent interior (canvas walls, pole, lamp)

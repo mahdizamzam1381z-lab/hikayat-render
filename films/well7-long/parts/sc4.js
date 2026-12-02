@@ -12,14 +12,14 @@
     host(6, 0, lt, { f: -1, arms: 'scratch', expr: 'worried', look: [-1, -.4] }); tPill('وين نحطه؟', .5, .2, kin(lt, .8)); },
   // 75 «ما فيه خزانات تكفي» one small tank overflowing
   noTanks(lt) { desert(lt, { mode: 'day' }); rect(-1.6, 0, 3.2, 3, '#9AA0A8', .05); ell(0, 3, 1.6, .25, '#7A8088', .04); for (let j = 0; j < 4; j++) stream(-1.5 + j * 1, 3, .05, lt, .12, 'rgba(14,12,10,.9)'); ell(0, 0, 3.6, .4, 'rgba(14,12,10,.85)', 0);
-    crew(4.4, 0, lt, 2, { f: -1, arms: 'shrugB', expr: 'worried', talk: .5 }); markPill(false, .3, .3, kin(lt, .8)); },
+    wk(4.4, 0, lt, 2, { f: -1, arms: 'shrugB', expr: 'worried', talk: .5 }); markPill(false, .3, .3, kin(lt, .8)); },
   // 76 «وواحد يقترح: نحرقه!» a worker raises a torch toward the pit; red alarm
-  burnIt(lt) { desert(lt, { mode: 'day' }); pit(-3, 3.2, 1, OW.oil, lt); const w = crew(2.4, 0, lt, 0, { f: -1, arms: [[2.4, .4], [-.1, .2]], expr: 'sly', talk: .7 }); torch(w.hf[0] - .1, w.hf[1] - .4, lt, 1.2);
+  burnIt(lt) { desert(lt, { mode: 'day' }); pit(-3, 3.2, 1, OW.oil, lt); const w = wk(2.4, 0, lt, 0, { f: -1, arms: [[2.4, .4], [-.1, .2]], expr: 'sly', talk: .7 }); torch(w.hf[0] - .1, w.hf[1] - .4, lt, 1.2);
     abuNasser(6, 0, lt, { f: -1, arms: GEST(lt, [[0, 'low'], [.9, 'shake']]), expr: 'angry', talk: .8 }); tintC('200,30,20', .14 * sinp(lt, .5, 2.8)); tPill('نحرقه؟', .3, .22, kin(lt, .4), { foot: '#E2463A' }); },
   // 77 «لكن الحفارين يسوون فكرة أذكى: يرجّعون النفط في البئر رقم واحد» section: pipe from well 7 back down into old well 1
   smarter(lt) { g.fillStyle = '#1A1612'; g.fillRect(0, 0, W, H); sky(lt, 'day'); shape([[-60, 0], [60, 0], [60, -80], [-60, -80]], '#9A7656', 0); for (let i = 1; i < 5; i++) rect(-60, -i * 1.6, 120, .08, 'rgba(0,0,0,.18)', 0);
-    for (const [x, lab, oil] of [[-5, '7', 0], [5, '1', kin(lt, 1.2, 1.8)]]) { rect(x - .3, -8, .6, 8, '#1E1A16', .03); derrick(x, 0, .4, 1); wlabel(lab, x, 5, 1, { fs: 54 }); if (oil > 0) rect(x - .3, -8, .6, 8 * oil, 'rgba(14,12,10,.95)', 0); }
-    rect(-5.3, -8, .6, 8, 'rgba(14,12,10,.95)', 0); pipeline(-4.6, 4.6, .3, '#5A5A64'); const q = fr(lt * .8); circ(-4.6 + 9.2 * q, .48, .14, '#0E0C0A', .02); wlabel('نخزنه تحت الأرض', 0, -3.8, kin(lt, 1.6), { fs: 54 }); },
+    for (const [x, lab, oil] of [[-5, '7', 0], [5, '1', kin(lt, 1.2, 1.8)]]) { rect(x - .3, -8, .6, 8, '#1E1A16', .03); derrick(x, 0, .4, 1); wlabel(lab, x, 3.9, 1, { fs: 54 }); if (oil > 0) rect(x - .3, -8, .6, 8 * oil, 'rgba(14,12,10,.95)', 0); }
+    rect(-5.3, -8, .6, 8, 'rgba(14,12,10,.95)', 0); pipeline(-4.6, 4.6, .3, '#5A5A64'); const q = fr(lt * .8); circ(-4.6 + 9.2 * q, .48, .14, '#0E0C0A', .02); wlabel('نخزنه تحت الأرض', 0, -4.6, kin(lt, 1.6), { fs: 54 }); },
   // 78 «وفي أمريكا، يوصلهم الخبر ببرقية… وردهم كلمة وحدة بس: مبروك» the telegram types CONGRATULATIONS → «مبروك»
   cable(lt) { roomBg(lt, { wall: '#3A3A4A' }); telegram(lt, kin(lt, .2, 1.6), { ar: kin(lt, 2.0, .5) }); },
   // 79 «وأبو ناصر يطالعك ويقول: شفت؟ الناقة العنيدة طلعت كريمة» Abu Nasser pats your shoulder; the camel kneels content
@@ -31,19 +31,19 @@
   ch8open(lt) { desert(lt, { mode: 'day' }); jabal(lt, {}); for (let i = 0; i < 9; i++) { const k = kin(lt, .3 + i * .15, .3); if (k > 0) tentB(-16 + i * 4, 0, 1.2 * back(k), '#FFFFFF'); } timeCard('بعد سنة', kin(lt, .2), { y: .2 }); timeCard('1 مايو 1939', kin(lt, 1.2), { y: .33, fs: 64, col: '#FFFFFF' }); },
   // 81 «صارت مدينة… 350 خيمة بيضاء!» rows of white tents in parallax, crowd
   tents(lt) { desert(lt, { mode: 'day' }); for (let row = 3; row >= 0; row--) layer(.4 + row * .18, () => { for (let i = 0; i < 16; i++) tentB(-30 + i * 4 + (row % 2) * 2, 0, 1.1, '#FFFFFF'); });
-    for (let i = 0; i < 5; i++) npc(-6 + i * 3, 0, lt + i, { f: i % 2 ? 1 : -1, robe: '#F4F1E8', armC: '#F4F1E8', beard: '#2A2220', arms: 'low', expr: 'happy', seed: i }); bigNum(String(Math.round(350 * clamp(lt / 1.5))), kin(lt, .3), { y: .24, fs: 140 }); tPill('خيمة', .5, .38, kin(lt, 1.2)); },
+    for (let i = 0; i < 5; i++) wk(-6 + i * 3, 0, lt + i, i, { f: i % 2 ? 1 : -1, arms: i % 2 ? 'clap' : 'low', expr: 'happy' }); bigNum(String(Math.round(350 * clamp(lt / 1.5))), kin(lt, .3), { y: .24, fs: 140 }); tPill('خيمة', .5, .38, kin(lt, 1.2)); },
   // 82 «لأن الملك عبدالعزيز جاء من الرياض، بقافلة فيها 500 سيارة» a long line of old cars over the dunes, dust
   kingCars(lt) { desert(lt, { mode: 'day', scroll: lt * 3 }); for (let i = 0; i < 7; i++) { const x = 10 - i * 5.2 + lt * 2.4; oldCar(x, 0, lt + i, { s: 1, f: 1, drive: true, col: ['#2E3A4A', '#3A2E2A', '#2A3A2E'][i % 3] }); puff(x - 2.4, .3, fr(lt * 1.2 + i * .3), 1.4, '210,180,130'); }
     tPill('500 سيارة', .5, .2, kin(lt, .6)); },
   // 83 «وفي رأس تنورة، أنبوب طوله 69 كيلو، وسفينة تنتظر» the pipeline runs to the pier; the tanker waits
-  rasTanura(lt) { seaSky(lt, 'day'); seaBack(lt, {}); tanker(8, 0, lt, { s: .9 }); rect(-40, -.2, 38, .2, '#D9B880', 0); shape([[-40, -60], [-40, 0], [-2, 0], [-2, -60]], DS.sand, 0); rect(-2, .5, 8, .3, PL.wood, .03);
+  rasTanura(lt) { seaSky(lt, 'day'); seaBack(lt, {}); tanker(9, 0, lt, { s: 1.15 }); rect(-40, -.2, 38, .2, '#D9B880', 0); shape([[-40, -60], [-40, 0], [-2, 0], [-2, -60]], DS.sand, 0); rect(-2, .5, 8, .3, PL.wood, .03);
     for (let x = -1.5; x < 6; x += 1.5) line([x, .5], [x, -1], PL.woodD, .1); pipeline(-30, 5, .9); const q = fr(lt * .6); circ(-30 + 35 * q, 1.08, .16, '#0E0C0A', .02); seaFront(lt, {}); tPill('69 كم', .3, .2, kin(lt, .5)); },
   // 84 «والملك بيده يدير الصمام… وأول شحنة نفط سعودي تطلع للعالم» hands (no face) turn the big wheel; flow arrow to the tanker
   valveKing(lt) { g.fillStyle = '#C9B08A'; g.fillRect(0, 0, W, H); seaSky(lt, 'day'); seaBack(lt, { hz: -2 }); layer(.5, () => tanker(14, -2, lt, { s: .8 })); rect(-40, -60, 80, 58, '#B8BCC4', 0);
     rect(-1, -10, 2, 10, '#9A9EA6', .05); handsOnWheel(0, 1, 2.2, lt * .9, lt); for (let i = 0; i < 4; i++) { const q = fr(lt * .7 + i / 4); shape([[4 + q * 8, -.8], [4.6 + q * 8, -.5], [4 + q * 8, -.2]], `rgba(242,201,74,${1 - q})`, 0); }
     tPill('أول شحنة', .72, .22, kin(lt, 1.2)); },
   // 85 «وأنت واقف بين الناس، تتذكر ليلة الانفجار… والطين على ثوبك» you in the crowd at the pier; a flash of the blowout night
-  remember(lt) { const fl2 = sinp(lt, 1.2, 2.4); seaSky(lt, 'day'); seaBack(lt, {}); tanker(10, 0, lt, { s: .7 }); rect(-40, -60, 80, 60, DS.sand, 0); for (let i = 0; i < 5; i++) npc(-9 + i * 2.2, 0, lt + i, { f: 1, robe: '#F4F1E8', armC: '#F4F1E8', beard: '#2A2220', arms: i % 2 ? 'clap' : 'up', expr: 'joy', seed: i, h: 3 });
+  remember(lt) { const fl2 = sinp(lt, 1.2, 2.4); seaSky(lt, 'day'); seaBack(lt, {}); tanker(10, 0, lt, { s: .7 }); rect(-40, -60, 80, 60, DS.sand, 0); for (let i = 0; i < 5; i++) wk(-9 + i * 2.2, 0, lt + i, i, { f: 1, arms: i % 2 ? 'clap' : 'up', expr: 'joy', h: 3 });
     if (fl2 > 0) { g.save(); g.globalAlpha = fl2 * .85; g.fillStyle = '#0A0C18'; g.fillRect(0, 0, W, H); g.restore(); g.save(); g.globalAlpha = fl2; rig(-8, lt, { lights: true, blow: 1, spin: 0, s: .7 }); g.restore(); }
     fgAt(.75, .55, 165, () => { const r = host(0, 0, lt, { f: -1, arms: 'low', expr: EXP(lt, [[0, 'happy'], [1.2, 'think'], [2.5, 'proud']]), look: [-1, .2] }); mudSplat(r, 1.65 * 1.9, fl2); }, lt); },
   // 86 «والبئر رقم سبعة؟ ما وقفت سنة ولا سنتين» the wellhead through the years; calendar leaves flip

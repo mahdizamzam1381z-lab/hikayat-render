@@ -12,7 +12,7 @@ function fgAt(fx, fy, sc, fn, lt = 0) { const s = sc * K; withCam({ x: -(fx * W 
 // label at a world point (UI layer)
 function wlabel(txt, x, y, k, o = {}) { if (k <= 0) return; const sx = X(x) / W, sy = Y(y) / H; tPill(txt, sx, sy, k, o); }
 // sets
-function nightSite(lt, o = {}) { desert(lt, { mode: 'night' }); moon(W * .82, H * .16, 44 * K); jabal(lt, { night: true }); camp(lt, { night: true });
+function nightSite(lt, o = {}) { desert(lt, { mode: 'night' }); jabal(lt, { night: true }); camp(lt, { night: true });
   boiler(o.bx ?? -9, lt, { night: true, rate: o.rate || .6 }); engineShed(o.ex ?? -15, 4, 2.6, { lit: true }); pipes(6.5, 0, 6, 5);
   return rig(o.x ?? 0, lt, { lights: true, spin: o.spin ?? 1, shake: o.shake || 0, blow: o.blow || 0, drill: o.drill }); }
 function daySite(lt, o = {}) { desert(lt, { mode: o.mode || 'day' }); jabal(lt, {}); if (o.camp !== false) camp(lt, {}); boiler(o.bx ?? -9, lt, { rate: o.rate || .5 });

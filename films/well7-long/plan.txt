@@ -69,7 +69,6 @@ mar4|وفي أربعة مارس|rig
 litres|يعني أكثر من|card
 imagine|تخيل لو سالم|rig
 ch7open|مرت ثلاث أيام|rig
-grows|والبئر بدل ما|rig
 n3690|ثلاث آلاف وستمية|card
 storage|وهنا مشكلة ما|rig
 noTanks|ما فيه خزانات|rig

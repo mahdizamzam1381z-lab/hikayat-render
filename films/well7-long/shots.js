@@ -75,7 +75,6 @@ const SHOTS = [
  ['litres', 'يعني أكثر من', 'card'],
  ['imagine', 'تخيل لو سالم', 'rig'],
  ['ch7open', 'مرت ثلاث أيام', 'rig'],
- ['grows', 'والبئر بدل ما', 'rig'],
  ['n3690', 'ثلاث آلاف وستمية', 'card'],
  ['storage', 'وهنا مشكلة ما', 'rig'],
  ['noTanks', 'ما فيه خزانات', 'rig'],
@@ -99,6 +98,43 @@ const SHOTS = [
 const CAMS = {}, CAMK = {};
 const DEF = (x = 0, y = 3.8, s = 100, dx = .35, ds = 1.05, pz, tr = 'cut') => [CM(x, y, s), CM(x + dx, y, s * ds), pz, tr];
 const PULL = (x, y, s, ds = .9, tr = 'cut') => [CM(x, y, s), CM(x, y + .3, s * ds), undefined, tr];
+
+// cameras (well7-long): ground at screen y≈900 → cam.y = 360/s (+2.0 on the drill floor). Character shots s 120–170, wides s 55–80 with a foreground figure (fgAt).
+// One motivated move per shot (cinematography-director m03): push in on reveals, pull back on scale, track on runs.
+const G = (s, up = 0) => 360 / s + up;   // cam.y that puts world y=up at screen y≈900
+Object.assign(CAMS, {
+  hook: DEF(0, G(58) + 1.5, 58, 1.5, 1.07, undefined, 'cut'), underRig: DEF(.6, G(125, 2) + .4, 125, .2, 1.06, undefined, 'wipe'), steamDrill: DEF(-1.5, G(105), 105, 1.2, 1.05, undefined, 'whip'),
+  quake: DEF(0, G(130, 2), 130, 0, 1.08, .5, 'cut'), roar: DEF(.6, G(160, 2) + .3, 160, 0, 1.12, .8, 'cut'), blowout: PULL(0, G(55) + 2.6, 62, .86, 'cut'),
+  tempt: DEF(3, G(95) + .8, 95, -.8, 1.05, undefined, 'cut'), mistake: DEF(1.5, G(95), 95, .3, 1.08, .8, 'cut'), title: DEF(0, 7.5, 62, 0, 1.06, undefined, 'wipe'), promise: DEF(-.6, G(125), 125, .4, 1.05, undefined, 'wipe'),
+  ch2open: DEF(0, G(105, 2) + .6, 105, .4, 1.05, undefined, 'cut'), abuShout: DEF(2.6, G(150), 150, 0, 1.08, .9, 'cut'), gasWarn: DEF(-1, G(80) + .5, 80, 1, 1.05, undefined, 'wipe'),
+  runWind: [CM(4, G(110), 110), CM(4 + 3.2 * 3, G(110), 110), undefined, 'whip'], cantHold: DEF(-1, G(125, 2) + .4, 125, .3, 1.06, undefined, 'cut'), calm: PULL(0, G(62) + 2, 66, .9, 'wipe'),
+  mudRobe: DEF(0, G(175), 175, 0, 1.08, undefined, 'cut'), depth1382: DEF(0, -3.4, 82, 0, 1.04, undefined, 'wipe'), salemWhisper: DEF(.1, G(170) - .9, 170, 0, 1.06, undefined, 'cut'),
+  ch3open: PULL(0, G(60) + 1.6, 64, .9, 'wipe'), silentCamp: DEF(-2, G(70) + 1.2, 70, 1.4, 1.04, undefined, 'cut'), fromNajd: [CM(-3.5, G(110), 110), CM(-3.5 + 4, G(110), 115), undefined, 'wipe'],
+  shiftWork: DEF(-.5, G(125), 125, .3, 1.05, undefined, 'cut'), n1076: PULL(0, G(70) + .5, 82, .82, 'wipe'), problem: DEF(0, G(75) + .8, 75, 1, 1.05, undefined, 'cut'),
+  w1: DEF(0, G(85) + 1.2, 85, -1, 1.04, undefined, 'wipe'), w2: DEF(0, G(85) + 1.2, 85, .5, 1.04, undefined, 'cut'), w4: DEF(1, G(85) + 1.2, 85, .5, 1.05, undefined, 'cut'), w56: DEF(3, G(85) + 1.2, 85, 1, 1.04, undefined, 'cut'),
+  w7hope: [CM(1, G(70) + 2, 70), CM(1.5, G(70) + 2.6, 76), undefined, 'wipe'], question: DEF(0, G(115), 115, .3, 1.05, undefined, 'cut'),
+  ch4open: DEF(0, G(95, 2) + 1, 95, .5, 1.05, undefined, 'wipe'), noRest: DEF(2, G(155, 2), 155, .2, 1.07, undefined, 'cut'), stuck: DEF(0, -4.8, 95, 0, 1.06, .5, 'wipe'),
+  chain: DEF(1.5, G(140), 140, 0, 1.06, 1.2, 'cut'), bitLost: [CM(0, -3, 85), CM(0, -5, 95), undefined, 'cut'], stubborn: DEF(-1, G(95), 95, 1, 1.04, undefined, 'wipe'),
+  notWater: DEF(-3, -2.8, 82, 1.5, 1.03, undefined, 'wipe'), eiffel: PULL(1, -4, 92, .85, 'cut'), cave: DEF(0, -4.6, 100, 0, 1.08, .6, 'cut'),
+  october: DEF(1.5, G(120), 120, .3, 1.06, undefined, 'wipe'), sixLitres: DEF(0, G(170) + .3, 170, 0, 1.07, undefined, 'cut'), salemQuit: DEF(-1.2, G(125), 125, .4, 1.05, undefined, 'wipe'),
+  quitLine: DEF(2, G(100), 100, 1.2, 1.03, undefined, 'cut'),
+  ch5open: PULL(0, G(62) + 1.5, 66, .9, 'wipe'), rumour: DEF(-2, G(100), 100, 3, 1.03, undefined, 'cut'), geologist: DEF(1, G(110), 110, .4, 1.05, undefined, 'wipe'),
+  millions: DEF(-1.5, G(90) + .8, 90, 0, 1.06, undefined, 'wipe'), fight: DEF(0, G(100), 100, .6, 1.05, .8, 'cut'), noRiyal: DEF(.6, G(165), 165, 0, 1.08, 1.0, 'cut'), abuStop: DEF(0, G(115), 115, 0, 1.06, undefined, 'cut'),
+  reveal: DEF(1, G(130), 130, .3, 1.05, undefined, 'wipe'), sevenKids: DEF(.5, G(130), 130, .3, 1.05, undefined, 'cut'), fearLesson: PULL(0, G(110), 120, .88, 'wipe'),
+  letter: DEF(.5, G(165) - .5, 165, .2, 1.07, undefined, 'wipe'), oneWeek: DEF(0, G(135), 135, 0, 1.06, undefined, 'cut'),
+  ch6open: PULL(0, G(60) + 1.8, 64, .9, 'wipe'), deeper: [CM(0, -3.6, 80), CM(0, -5.6, 95), undefined, 'wipe'], feel: DEF(1, G(150, 2) + .2, 150, 0, 1.08, undefined, 'cut'),
+  tremble: DEF(.5, G(160, 2) + .3, 160, 0, 1.06, .2, 'cut'), careful: DEF(.5, G(125), 125, 0, 1.05, undefined, 'cut'), nobody: DEF(0, G(64) + 1.6, 64, .6, 1.04, undefined, 'wipe'),
+  valve: DEF(1.2, G(125) + .3, 125, 0, 1.08, undefined, 'cut'), gush: [CM(1.5, G(110) + .6, 110), CM(3, G(80) + 1.4, 80), .25, 'cut'], oilReal: DEF(0, G(95) + .5, 95, .6, 1.05, undefined, 'whip'),
+  depth1440: DEF(0, -5.6, 90, 0, 1.06, undefined, 'wipe'), ghutra: DEF(1.5, G(105) + .8, 105, .3, 1.04, undefined, 'cut'), mar4: DEF(-1, G(80) + .8, 80, .6, 1.04, undefined, 'wipe'),
+  litres: PULL(0, G(85) + 1.4, 95, .82, 'cut'), imagine: DEF(2, G(100), 100, .8, 1.04, undefined, 'wipe'),
+  ch7open: DEF(-1, G(80) + .8, 80, .6, 1.04, undefined, 'wipe'), grows: DEF(-1.5, G(95) + .6, 95, .5, 1.05, .5, 'cut'), n3690: DEF(0, G(80) + 1.5, 80, 0, 1.05, undefined, 'cut'),
+  storage: DEF(0, G(95) + .5, 95, .4, 1.05, undefined, 'cut'), noTanks: DEF(1, G(120) + .3, 120, 0, 1.06, undefined, 'cut'), burnIt: DEF(1.5, G(105) + .3, 105, .3, 1.06, .5, 'cut'),
+  smarter: DEF(0, -2.2, 80, 0, 1.04, undefined, 'wipe'), cable: DEF(0, 4, 100, 0, 1.04, undefined, 'wipe'), kareema: DEF(-1, G(105), 105, .5, 1.05, undefined, 'cut'),
+  ch8open: PULL(0, G(70) + 1.4, 74, .9, 'wipe'), tents: PULL(0, G(75) + 1.2, 82, .82, 'cut'), kingCars: DEF(0, G(85) + .6, 85, 1.5, 1.03, undefined, 'whip'),
+  rasTanura: DEF(-4, G(60) + 1.4, 60, 3, 1.04, undefined, 'wipe'), valveKing: DEF(1.5, 1.2, 105, 0, 1.08, undefined, 'cut'), remember: DEF(0, G(80) + .8, 80, .5, 1.05, undefined, 'cut'),
+  notStop: DEF(0, G(95) + .5, 95, .6, 1.04, undefined, 'wipe'), years45: PULL(0, G(80) + 1.6, 90, .85, 'cut'), khair: DEF(2, G(120) + .3, 120, .3, 1.06, undefined, 'wipe'),
+  lesson: [CM(-4, G(70) + 1.8, 70), CM(2, G(70) + 1.8, 72), undefined, 'wipe'], callback: DEF(0, G(58) + 1.5, 58, 1.5, 1.07, undefined, 'wipe'),
+});
 
 const SH = SHOTS.map((s, i) => { const c = CAMS[s[0]] || [CM(0, 4, 100), CM(0, 4, 100), undefined, 'cut']; return { t: (i ? TIMES[i] + VO : 0), n: s[0], r: s[2], c0: c[0], c1: c[1], pz: c[2], tr: c[3] || 'cut' }; });
 function shotAt(t) { let i = 0; while (i < SH.length - 1 && t >= SH[i + 1].t) i++; const s = SH[i]; const e = i < SH.length - 1 ? SH[i + 1].t : DUR; return { ...s, i, lt: t - s.t, d: e - s.t, f: clamp((t - s.t) / (e - s.t)) }; }

@@ -28,3 +28,6 @@ function wellsBoard(lt, o = {}) { desert(lt, { mode: 'day' }); const xs = [-11, 
     if (m === 'x' || m === 'dry' || m === 'water') markPill(false, X(x) / W, Y(3.2) / H, k); } }
 // sitting on a pipe rack (cut legs below y .55 like hadama sitters)
 function sitPipe(fn) { return sitter(fn, 0, '#000', { cut: .9 }); }
+function sunRays(lt, q) { if (q <= 0) return; g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 6; i++) { const a = .5 + i * .12 + Math.sin(lt * .4 + i) * .02; g.fillStyle = `rgba(255,230,170,${.06 * q})`; g.beginPath(); g.moveTo(W * .8, -20); g.lineTo(W * .8 - Math.cos(a) * W * 1.5 - 60 * K, Math.sin(a) * W * 1.5); g.lineTo(W * .8 - Math.cos(a) * W * 1.5 + 60 * K, Math.sin(a) * W * 1.5); g.fill(); } g.restore(); }
+function bigBucket(x, y, s = 1) { shape([[x - .8 * s, y + 1.4 * s], [x + .8 * s, y + 1.4 * s], [x + .6 * s, y], [x - .6 * s, y]], '#8A8E96', .05); ell(x, y + 1.4 * s, .8 * s, .18 * s, '#3A3430', .04); line([x - .75 * s, y + .9 * s], [x + .75 * s, y + .9 * s], 'rgba(0,0,0,.25)', .05 * s);
+  g.beginPath(); g.arc(X(x), Y(y + 1.4 * s), .8 * s * cam.s, Math.PI, 0); g.strokeStyle = '#4A4A52'; g.lineWidth = .06 * cam.s; g.stroke(); }

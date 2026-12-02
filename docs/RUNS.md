@@ -17,3 +17,4 @@
 - 2026-12-01 05:47Z · run 46583730233 · film hadama-long · mode render · retime false · result success · outputs: branch out/hadama-long + artifact hadama-long-render-46583730233
 - 2026-12-01 06:04Z · run 46586815050 · install-tools · result success · inventory: branch out/tools
 - 2026-12-01 06:08Z · run 46587302564 · install-tools · result success · inventory: branch out/tools
+- 2026-12-02 03:04Z · run 46799224580 · film well7-long · mode voice · retime true · result failure · outputs: branch out/well7-long + artifact well7-long-voice-46799224580

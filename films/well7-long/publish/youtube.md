@@ -42,4 +42,5 @@ Covers: AI art (generate_image, host design from hadama-long cover_v3_b.jpg) + A
 1) ch1 «لو البئر انفجر قدامك… تقرب؟» 2) ch2+3 «6 آبار فاضية… تصبر ولا ترجع ديرتك؟» 3) ch4 «ليش الحفر هنا أصعب من أي بئر ماي؟» 4) ch5 «الشركة بترحل… وش تسوي؟» 5) ch6 «أول نفط سعودي… كيف طلع؟» 6) ch7+8 «وين خزنوا النفط لما ما فيه خزانات؟»
 
 ## Download
-(gofile links added after upload)
+- Long video (5:21): https://gofile.io/d/PFApX39Q
+- Promo Short (77 s): https://gofile.io/d/2KA8mbqN

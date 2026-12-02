@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+import { mulberry, clamp, lerp, seg, ss, eio, eo, ei, back, spring } from '/core/lib.js';
+const cv = document.getElementById('c');
+const W = innerWidth, H = innerHeight; cv.width = W; cv.height = H;
+const g = cv.getContext('2d');
+const VO = 0.2, DUR = 74.81; window.DUR = DUR;
+let OL = 'rgba(40,30,30,.35)';
+const FF = new FontFace('Taj', 'url(/@film/fonts/Tajawal-ExtraBold.ttf)');
+await FF.load(); document.fonts.add(FF);
+// Cloudflare FLUX props (cf_prop.py): white removed offline by img/cut_props.py → *_a.png
+const IMG = {};
+for (const n of []) { try { const r = await fetch(`/@film/img/${n}_a.png`); if (!r.ok) continue; const im = new Image(); im.src = URL.createObjectURL(await r.blob()); await im.decode(); IMG[n] = im; } catch (e) {} }
+// mottled paper texture (screen space), made once
+const TEX = document.createElement('canvas'); TEX.width = W; TEX.height = H; { const x = TEX.getContext('2d'); const r = mulberry(5);
+  for (let i = 0; i < 2600; i++) { const px = r() * W, py = r() * H, rr = (6 + r() * 60) * Math.min(W, H) / 1080; x.fillStyle = r() < .5 ? `rgba(255,255,255,${.03 + r() * .05})` : `rgba(0,0,0,${.03 + r() * .06})`; x.beginPath(); x.arc(px, py, rr, 0, 6.3); x.fill(); }
+  for (let i = 0; i < 26000; i++) { x.fillStyle = r() < .5 ? 'rgba(255,255,255,.07)' : 'rgba(0,0,0,.08)'; x.fillRect(r() * W, r() * H, 2, 2); } }

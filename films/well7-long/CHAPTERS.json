@@ -1,0 +1,73 @@
+{
+ "video": "well7-long-final.mp4",
+ "size": "1920x1080",
+ "fps": 30,
+ "duration": 321.25,
+ "vo_offset": 0.2,
+ "chapters": [
+  {
+   "chapter": 1,
+   "title": "الساعة 11 الليل",
+   "first_shot": "hook",
+   "start": 0.0,
+   "end": 38.7,
+   "length": 38.7
+  },
+  {
+   "chapter": 2,
+   "title": "أول دقيقة",
+   "first_shot": "ch2open",
+   "start": 38.7,
+   "end": 74.08,
+   "length": 35.38
+  },
+  {
+   "chapter": 3,
+   "title": "الساعة 6 الصبح",
+   "first_shot": "ch3open",
+   "start": 74.08,
+   "end": 114.93,
+   "length": 40.85
+  },
+  {
+   "chapter": 4,
+   "title": "بعد أسبوع",
+   "first_shot": "ch4open",
+   "start": 114.93,
+   "end": 154.96,
+   "length": 40.03
+  },
+  {
+   "chapter": 5,
+   "title": "بعد شهر",
+   "first_shot": "ch5open",
+   "start": 154.96,
+   "end": 196.48,
+   "length": 41.52
+  },
+  {
+   "chapter": 6,
+   "title": "الساعة 4 العصر",
+   "first_shot": "ch6open",
+   "start": 196.48,
+   "end": 243.38,
+   "length": 46.9
+  },
+  {
+   "chapter": 7,
+   "title": "بعد 3 أيام",
+   "first_shot": "ch7open",
+   "start": 243.38,
+   "end": 275.18,
+   "length": 31.8
+  },
+  {
+   "chapter": 8,
+   "title": "بعد سنة",
+   "first_shot": "ch8open",
+   "start": 275.18,
+   "end": 321.25,
+   "length": 46.07
+  }
+ ]
+}

@@ -45,3 +45,6 @@
 - Owner changes during the task: (1) no well7 v2 opening/script; (2) no generate_image covers — art is made on Infinall, we give English prompts + 2–3 Arabic words; (3) write a full script for a NEW long video instead.
 - Topic candidates: (1) سنة الرحمة 1337هـ/1918–19 in Riyadh — CHOSEN: everyone lived COVID (relatable), a sick little brother = family stake + dilemma, Najdi setting fits the voice, solid Saudi sources; (2) سيل الكعبة 1941 (people swimming in the mataf) — great image but a second flood after hadama; (3) فجر 2 أغسطس 1990 في الكويت — most relatable (living memory) but recent and politically sensitive.
 - films/rahma-long/script.txt (8 chapters, 106 lines, 865 words ≈ 6:10, Najdi narrator only, «أنت» + brother عبدالله + neighbour أبو سليمان/نورة; 3 teasers paid off; mid twist = you fall sick), SOURCES.md (Al-Jazirah 2015 Najdi chroniclers, Arab News 2020, Saudipedia, MOH booklet, King Saud history, Sabq/Darah), publish/youtube.md (3 titles, 3 cover concepts). Not yet: N.txt split / TTS / animation / owner review.
+
+## 2026-12-03 rahma-long covers
+- Infinall GPT Image 2.5 Flare (free) art A, B; concept C failed to render twice on Infinall. Text via Pillow Tajawal ExtraBold. publish/cover_v2_a.jpg «يده نار…» (recommended), cover_v2_b.jpg «أقعد ولا أهرب؟». Helped: yes, one huge face + warm/cold contrast.

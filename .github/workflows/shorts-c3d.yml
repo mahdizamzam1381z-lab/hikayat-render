@@ -4,12 +4,25 @@ name: shorts-c3d
 on:
   workflow_dispatch:
     inputs:
-      mode: { description: "stills | render", default: "stills" }
+      mode: { description: "stills | render | ytref", default: "stills" }
       story: { description: "story key (story/<key>.json + voice path)", default: "story1" }
       voice: { description: "voice wav (repo path)", default: "reddit/episodes/ep01/voice/story1/voice_paced.wav" }
+      urls: { description: "mode=ytref: space-separated YouTube URLs to download as reference (style study)", default: "" }
       comp: { description: "composition: Cake3D (1920x1080 long) | Short3D (1080x1920 Shorts)", default: "Cake3D" }
       ks: { description: "render chunk indexes as JSON list; number of parts = its length", default: "[0,1,2,3,4,5]" }
 jobs:
+  ytref:
+    if: ${{ inputs.mode == 'ytref' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: |
+          pip install -q -U yt-dlp
+          mkdir ref && cd ref
+          for u in ${{ inputs.urls }}; do yt-dlp -q -f "bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" --merge-output-format mp4 -o "%(id)s.%(ext)s" --write-info-json "$u" || echo "FAIL $u"; done
+          ls -la
+      - uses: actions/upload-artifact@v4
+        with: { name: ytref, path: "ref/*", retention-days: 2 }
   stills:
     if: ${{ inputs.mode == 'stills' }}
     runs-on: ubuntu-latest

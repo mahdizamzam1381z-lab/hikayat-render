@@ -30,7 +30,7 @@ export const Captions: React.FC = () => {
           const on = f >= a - 1 && f < Math.max(b, nextA) - 1;
           const pop = on ? 1 + (vert ? 0.1 : 0.06) * Math.max(0, 1 - (f - a + 1) / 4) : 1;
           return (
-            <span key={i} style={{ display: "inline-block", margin: vert ? "0 10px" : "0 12px", color: on ? "#FFD83A" : "#FFFFFF", transform: `scale(${pop})`,
+            <span key={i} style={{ display: "inline-block", margin: vert ? "0 20px" : "0 12px", color: on ? "#FFD83A" : "#FFFFFF", transform: `scale(${pop})`,
               WebkitTextStroke: vert ? "14px #141018" : "10px #141018", paintOrder: "stroke fill", textShadow: "0 6px 14px rgba(0,0,0,0.45)" }}>{t}</span>
           );
         })}

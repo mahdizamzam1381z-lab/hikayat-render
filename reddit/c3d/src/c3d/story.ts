@@ -1,0 +1,45 @@
+// Story data contract (one JSON per story, written by tools/author.py). The engine only interprets it:
+// sets, light, grade, camera keys, actors with pose keys, props/screens, dips, DOF, captions, lip-sync envelope.
+import { getInputProps } from "remotion";
+import story1 from "../../story/story1.json";
+import story2 from "../../story/story2.json";
+import story3 from "../../story/story3.json";
+import lineup from "../../story/lineup.json";
+import ep02_story1 from "../../story/ep02_story1.json";
+import ep02_story2 from "../../story/ep02_story2.json";
+import ep02_story3 from "../../story/ep02_story3.json";
+import s00_test from "../../story/s00_test.json"; // Short3D vertical engine test (2026-12-04)
+import type { ArmSpec, Expr, Hold } from "./toon";
+
+export type V3 = [number, number, number];
+export type CamKey = { f: number; p: V3; l: V3; fov: number; roll?: number; lin?: boolean };
+export type ActorKey = {
+  f: number; x?: number; z?: number; y?: number; walk?: boolean; expr?: Expr; facing?: -1 | 0 | 1; look?: number; tilt?: number;
+  armL?: string | ArmSpec | null; armR?: string | ArmSpec | null; holdL?: Hold | null; holdR?: Hold | null; cross?: boolean;
+  mode?: "stand" | "sit"; lean?: number; scale?: number; hide?: boolean; take?: number;
+};
+export type ActorSpec = { who: string; keys: ActorKey[]; talk?: [number, number][]; blob?: boolean };
+export type ScreenRow = { f: number; t: string; s: string };
+export type ScreenSpec = { app: string; title?: string; sub?: string; rows: ScreenRow[]; ring?: [number, number]; press?: number; accent?: string };
+export type PropSpec = { kind: "phone" | "laptop" | "hand" | "box"; pos: V3; rot?: V3; scale?: number; screen?: ScreenSpec;
+  path?: { f: number; pos: V3; rot?: V3 }[]; pinch?: number; ang?: number };
+export type Shot = {
+  id: string; a: number; b: number; set: string; light: string; grade: string;
+  cams: CamKey[]; actors: ActorSpec[]; props?: PropSpec[]; crowd?: boolean; dress?: Record<string, unknown>;
+};
+export type Story = {
+  fps: number; frames: number; voice: string; legacyEnd: number; shots: Shot[];
+  dof: { f: number; c: number; at: V3 }[]; dips: [number, number, number, string, number][]; kicks: [number, number][];
+  phrases: { w: [string, number, number][] }[]; env: number[];
+};
+// story is chosen by the input prop {"story":"story2"|"story3"} (default story1, so story 1 renders exactly as before).
+// Each story JSON names its own voice in public/: story1 voice.wav (= voice_story1.wav), story2 voice_story2.wav, story3 voice_story3.wav
+// ep02 (2026-12-04): {"story":"ep02_story1"|"ep02_story2"|"ep02_story3"}, voices public/voice_ep02_storyN.wav
+const STORIES: Record<string, unknown> = { story1, story2, story3, lineup, ep02_story1, ep02_story2, ep02_story3, s00_test };
+const KEY = String((getInputProps() as { story?: string }).story ?? "story1");
+export const STORY = (STORIES[KEY] ?? story1) as unknown as Story;
+export const shotOf = (f: number): Shot | null => {
+  if (f < STORY.legacyEnd) return null;
+  for (const s of STORY.shots) if (f >= s.a && f < s.b) return s;
+  return STORY.shots[STORY.shots.length - 1];
+};

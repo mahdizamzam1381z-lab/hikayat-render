@@ -1,0 +1,351 @@
+{
+ "fps": 30,
+ "voice": "/workspace/projects/d2ba7820-2a3c-4077-a31c-21538e8110b5/ep03/reddit/c3d/public/voice_story2.wav",
+ "out_wav": "sfx_story2.wav",
+ "out_csv": "sfx_story2_cues.csv",
+ "duck_bed_db": 4,
+ "duck_cue_db": 2,
+ "beds": [
+  {
+   "a": 0,
+   "b": 278,
+   "s": "raw:crickets_yard",
+   "rms": -43,
+   "src": 0,
+   "note": "driveway night exterior"
+  },
+  {
+   "a": 64,
+   "b": 278,
+   "s": "raw:car_arrive_idle_leave",
+   "rms": -48,
+   "src": 13.5,
+   "lp": 3500,
+   "fi": 1.2,
+   "note": "Lisa's car idling at end of driveway (distant)"
+  },
+  {
+   "a": 278,
+   "b": 468,
+   "s": "raw:dinner_atmo",
+   "rms": -44,
+   "src": 5,
+   "lp": 2500,
+   "note": "welcome-home dinner murmur + cutlery"
+  },
+  {
+   "a": 468,
+   "b": 735,
+   "s": "raw:kitchen_tone",
+   "rms": -47,
+   "src": 0,
+   "note": "kitchen night room tone"
+  },
+  {
+   "a": 735,
+   "b": 917,
+   "s": "raw:crickets_yard",
+   "rms": -43,
+   "src": 20,
+   "note": "driveway night"
+  },
+  {
+   "a": 735,
+   "b": 917,
+   "s": "raw:car_arrive_idle_leave",
+   "rms": -49,
+   "src": 15.5,
+   "lp": 3500,
+   "note": "car still idling"
+  },
+  {
+   "a": 917,
+   "b": 1020,
+   "s": "raw:kitchen_tone",
+   "rms": -47,
+   "src": 40
+  },
+  {
+   "a": 1020,
+   "b": 1328,
+   "s": "raw:room_apartment",
+   "rms": -49,
+   "src": 0,
+   "note": "bedroom 3am"
+  },
+  {
+   "a": 1020,
+   "b": 1328,
+   "s": "ep03:tick_soft",
+   "rms": -52,
+   "src": 0,
+   "lp": 6000,
+   "note": "bedside clock (clock dressing 3:05)"
+  },
+  {
+   "a": 1328,
+   "b": 1500,
+   "s": "raw:family_amb",
+   "rms": -45,
+   "src": 10,
+   "lp": 3000,
+   "note": "memory: get-togethers"
+  },
+  {
+   "a": 1500,
+   "b": 1612,
+   "s": "raw:wedding_crowd",
+   "rms": -43,
+   "src": 30,
+   "lp": 3000,
+   "note": "memory: wedding reception crowd"
+  },
+  {
+   "a": 1612,
+   "b": 1722,
+   "s": "raw:room_apartment",
+   "rms": -49,
+   "src": 30
+  },
+  {
+   "a": 1612,
+   "b": 1722,
+   "s": "ep03:tick_soft",
+   "rms": -52,
+   "src": 3,
+   "lp": 6000
+  },
+  {
+   "a": 1722,
+   "b": 1922,
+   "s": "raw:kitchen_tone",
+   "rms": -47,
+   "src": 80,
+   "note": "kitchen day"
+  },
+  {
+   "a": 1722,
+   "b": 1922,
+   "s": "raw:birds_spring",
+   "rms": -52,
+   "src": 0,
+   "lp": 5000,
+   "note": "birds through window"
+  },
+  {
+   "a": 1922,
+   "b": 1988,
+   "s": "raw:room_apartment",
+   "rms": -47,
+   "src": 50,
+   "note": "Jen's apartment"
+  },
+  {
+   "a": 1988,
+   "b": 2350,
+   "s": "raw:birds_spring",
+   "rms": -47,
+   "src": 30,
+   "note": "garage/driveway day"
+  },
+  {
+   "a": 2350,
+   "b": 3402,
+   "s": "raw:kitchen_tone",
+   "rms": -48,
+   "src": 100,
+   "note": "confrontation kitchen"
+  },
+  {
+   "a": 3402,
+   "b": 3497,
+   "s": "raw:birds_spring",
+   "rms": -47,
+   "src": 70,
+   "note": "garage"
+  },
+  {
+   "a": 3497,
+   "b": 3665,
+   "s": "raw:kitchen_tone",
+   "rms": -47,
+   "src": 10,
+   "note": "one year later kitchen"
+  },
+  {
+   "a": 3665,
+   "b": 4108,
+   "s": "raw:cafe_amb",
+   "rms": -43,
+   "src": 0,
+   "lp": 4000,
+   "note": "coffee with Daniel"
+  },
+  {
+   "a": 4108,
+   "b": 4424,
+   "s": "raw:car_interior",
+   "rms": -41,
+   "src": 5,
+   "note": "road trip car interior"
+  }
+ ],
+ "cues": [
+  {
+   "f": 8,
+   "s": "raw:steps_gravel",
+   "peak": -22,
+   "src": 0,
+   "dur": 2.6,
+   "lead": 0.16,
+   "note": "s0 Nora walks up driveway carrying dish"
+  },
+  {
+   "f": 540,
+   "s": "ep03:door_open",
+   "peak": -24,
+   "src": 0,
+   "dur": 0.55,
+   "lead": 0.1,
+   "note": "s4a Mark+Lisa head out"
+  },
+  {
+   "f": 566,
+   "s": "ep03:door_close",
+   "peak": -24,
+   "src": 0.1,
+   "dur": 0.6,
+   "lead": 0.14,
+   "note": "s4a door shuts behind them"
+  },
+  {
+   "f": 660,
+   "s": "raw:dish_down",
+   "peak": -22,
+   "src": 0.1,
+   "dur": 0.6,
+   "lead": 0.12,
+   "note": "s5 the forgotten casserole dish"
+  },
+  {
+   "f": 860,
+   "s": "raw:steps_gravel",
+   "peak": -23,
+   "src": 2.3,
+   "dur": 2.0,
+   "lead": 0.2,
+   "note": "s6b Nora walks back to house"
+  },
+  {
+   "f": 921,
+   "s": "ep03:door_close",
+   "peak": -24,
+   "src": 0.1,
+   "dur": 0.6,
+   "lead": 0.14,
+   "note": "s7 Mark comes back in"
+  },
+  {
+   "f": 1036,
+   "s": "ep03:cloth1",
+   "peak": -26,
+   "src": 0,
+   "dur": 0.75,
+   "lead": 0.16,
+   "note": "s9a reaches for his phone in bed"
+  },
+  {
+   "f": 1353,
+   "s": "ep03:cloth1",
+   "peak": -24,
+   "src": 0,
+   "dur": 0.75,
+   "lead": 0.16,
+   "note": "s11b Mark hugs Lisa"
+  },
+  {
+   "f": 1575,
+   "s": "ep03:door_close",
+   "peak": -28,
+   "src": 0.1,
+   "dur": 0.6,
+   "lead": 0.14,
+   "lp": 2500,
+   "note": "s11d they slip out a side door (distant)"
+  },
+  {
+   "f": 2010,
+   "s": "ep03:paper",
+   "peak": -22,
+   "src": 0.2,
+   "dur": 1.5,
+   "lead": 0.14,
+   "note": "s14a packing documents"
+  },
+  {
+   "f": 2315,
+   "s": "raw:box_openclose",
+   "peak": -22,
+   "src": 4.6,
+   "dur": 1.6,
+   "lead": 0.34,
+   "note": "s14c box set down in garage"
+  },
+  {
+   "f": 2352,
+   "s": "ep03:door_close",
+   "peak": -24,
+   "src": 0.1,
+   "dur": 0.6,
+   "lead": 0.14,
+   "note": "s16 Mark home from trip"
+  },
+  {
+   "f": 2362,
+   "s": "raw:suitcase_roll",
+   "peak": -25,
+   "src": 0.9,
+   "dur": 3.0,
+   "lead": 0.28,
+   "fo": 0.6,
+   "note": "s16 suitcase rolls in"
+  },
+  {
+   "f": 2866,
+   "s": "raw:notif_chime",
+   "peak": -26,
+   "src": 0,
+   "dur": 0.32,
+   "lead": 0.1,
+   "note": "s20b 'Side door. 5 min.' message"
+  },
+  {
+   "f": 3420,
+   "s": "raw:box_rustle",
+   "peak": -24,
+   "src": 0.7,
+   "dur": 0.7,
+   "lead": 0.2,
+   "note": "s24 Mark lifts his box"
+  },
+  {
+   "f": 3505,
+   "s": "raw:laptop_typing",
+   "peak": -26,
+   "src": 0,
+   "dur": 2.0,
+   "lead": 0,
+   "fo": 0.4,
+   "note": "s25 typing"
+  },
+  {
+   "f": 3700,
+   "s": "raw:mug_down",
+   "peak": -24,
+   "src": 0,
+   "dur": 0.45,
+   "lead": 0.1,
+   "note": "s26a coffee mug on table"
+  }
+ ]
+}

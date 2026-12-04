@@ -1,0 +1,4 @@
+# generated thread dumps
+/*.json
+__pycache__/
+*.pyc

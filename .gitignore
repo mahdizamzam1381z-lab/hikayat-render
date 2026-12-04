@@ -1,0 +1,4 @@
+node_modules/
+reddit/c3d/out/
+*.pcm
+__pycache__/

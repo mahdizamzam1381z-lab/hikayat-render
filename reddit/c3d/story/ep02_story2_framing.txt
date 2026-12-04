@@ -1,0 +1,133 @@
+    s0 f2     vanessa:(1452,343) h163
+    s0 f52    vanessa:(1156,336) h168
+    s0 f103   vanessa:(1164,327) h176
+   s1a f107   nora:(710,308) h304  vanessa:(1269,269) h376
+   s1a f125   nora:(703,302) h312  vanessa:(1279,260) h388
+   s1a f144   nora:(695,295) h322  vanessa:(1291,249) h403
+   s1b f148   vanessa:(1152,410) h615
+   s1b f166   vanessa:(1162,404) h646
+   s1b f184   vanessa:(1173,397) h680
+    s2 f188   nora:(767,410) h616
+    s2 f201   nora:(764,408) h626
+    s2 f214   nora:(761,406) h636
+    s3 f218   vanessa:(1114,410) h615
+    s3 f255   vanessa:(1123,403) h650
+    s3 f292   vanessa:(1132,395) h690
+    s4 f296   nora:(845,410) h615
+    s4 f310   nora:(836,401) h660
+    s4 f325   nora:(825,389) h718
+   s5a f329   nora:(661,296) h327  derek:(1275,285) h346
+   s5a f398   nora:(624,296) h327  derek:(1236,285) h346
+   s5a f468   nora:(586,296) h327  derek:(1195,285) h346
+   s5b f472   nora:(251,272) h365  derek:(1099,284) h343
+   s5b f546   nora:(209,272) h365  derek:(1610,310) h298
+   s5b f620   nora:(167,272) h365  derek:(1576,310) h298
+   s6a f624   derek:(1152,410) h615
+   s6a f674   derek:(1161,405) h642
+   s6a f724   derek:(1170,398) h671
+   s6b f728   nora:(645,286) h344  derek:(1261,295) h329
+   s6b f776   nora:(635,278) h355  derek:(1270,287) h339
+   s6b f824   nora:(625,270) h366  derek:(1280,279) h350
+    s7 f828   nora:(806,410) h615
+    s7 f852   nora:(797,403) h650
+    s7 f876   nora:(788,395) h689
+   s8a f880   nora:(666,302) h316  vanessa:(1294,278) h359
+   s8a f915   nora:(629,302) h316  vanessa:(1253,278) h359
+   s8a f950   nora:(593,302) h316  vanessa:(1212,278) h359
+   s8b f954   nora:(768,410) h615
+   s8b f995   nora:(758,404) h646
+   s8b f1036  nora:(747,397) h680
+    s9 f1040  vanessa:(1152,410) h615
+    s9 f1080  vanessa:(1161,405) h642
+    s9 f1120  vanessa:(1170,398) h671
+  s10a f1124  nora:(806,410) h615
+  s10a f1172  nora:(804,408) h626
+  s10a f1220  nora:(801,406) h637
+  s10b f1224  nora:(724,310) h301  vanessa:(1257,266) h380
+  s10b f1266  nora:(718,304) h310  vanessa:(1072,284) h345
+  s10b f1309  nora:(711,297) h319  vanessa:(969,291) h329
+   s11 f1313  nora:(646,287) h342  vanessa:(1263,294) h330
+   s11 f1398  nora:(615,287) h342  vanessa:(1233,294) h330
+   s11 f1484  nora:(583,287) h342  vanessa:(1202,294) h330
+   s12 f1488  vanessa:(489,293) h332
+   s12 f1538  vanessa:(1080,281) h349
+   s12 f1588  vanessa:(1085,271) h363
+   s13 f1592  vanessa:(1152,410) h615
+   s13 f1655  vanessa:(1161,405) h642
+   s13 f1719  vanessa:(1170,398) h671
+  s14a f1723  
+  s14a f1791  
+  s14a f1860  
+  s14b f1864  vanessa:(1275,286) h345  nora:(660,295) h328
+  s14b f1926  vanessa:(1285,278) h356  nora:(651,288) h338
+  s14b f1988  vanessa:(1295,269) h367  nora:(642,280) h349
+  s14c f1992  
+  s14c f2055  
+  s14c f2118  
+   s15 f2122  nora:(768,410) h615
+   s15 f2160  nora:(758,404) h646
+   s15 f2198  nora:(747,397) h680
+   s16 f2202  vanessa:(1152,410) h615
+   s16 f2265  vanessa:(1156,408) h626
+   s16 f2329  vanessa:(1159,406) h637
+   s17 f2333  nora:(645,284) h349  vanessa:(1252,297) h324
+   s17 f2410  nora:(685,284) h349  vanessa:(1289,297) h324
+   s17 f2488  nora:(726,284) h349  vanessa:(1327,297) h324
+   s18 f2492  vanessa:(1148,372) h176  nora:(560,345) h200
+   s18 f2556  vanessa:(1154,367) h181  nora:(938,340) h185
+   s18 f2621  vanessa:(1160,362) h187  nora:(937,334) h191
+  s19a f2625  nora:(1114,291) h336
+  s19a f2682  nora:(1076,291) h336
+  s19a f2740  nora:(1037,291) h336
+  s19b f2744  
+  s19b f2796  
+  s19b f2848  
+   s21 f2852  nora:(768,410) h615
+   s21 f2895  nora:(761,405) h638
+   s21 f2938  nora:(753,400) h663
+   s22 f2942  nora:(845,410) h616
+   s22 f2966  nora:(843,408) h626
+   s22 f2990  nora:(841,406) h636
+  s23a f2994  vanessa:(1274,287) h342  nora:(657,294) h330
+  s23a f3052  vanessa:(1242,287) h342  nora:(627,294) h330
+  s23a f3110  vanessa:(1211,287) h342  nora:(596,294) h330
+  s23b f3114  nora:(477,329) h528  vanessa:(1411,339) h493
+  s23b f3170  nora:(458,321) h549  vanessa:(1427,332) h511
+  s23b f3226  nora:(438,312) h571  vanessa:(1444,324) h530
+  s24a f3230  nora:(1114,410) h615
+  s24a f3299  nora:(1116,408) h626
+  s24a f3368  nora:(1119,406) h637
+  s24b f3372  nora:(729,334) h510
+  s24b f3439  nora:(720,327) h529
+  s24b f3507  nora:(711,318) h550
+  s25a f3511  nora:(452,296) h326  priya:(1210,288) h341
+  s25a f3554  nora:(710,286) h341  priya:(1218,280) h352
+  s25a f3598  nora:(702,278) h352  priya:(1227,271) h364
+  s25b f3602  priya:(1191,334) h510  nora:(504,347) h465
+  s25b f3660  priya:(1200,327) h529  nora:(489,341) h481
+  s25b f3718  priya:(1209,318) h550  nora:(472,334) h498
+  s26a f3722  nora:(1076,291) h336
+  s26a f3775  nora:(1045,291) h336
+  s26a f3828  nora:(1014,291) h336
+  s26b f3832  nora:(845,410) h615
+  s26b f3878  nora:(840,405) h642
+  s26b f3924  nora:(834,398) h671
+  s27a f3928  nora:(806,410) h615
+  s27a f3983  nora:(804,408) h626
+  s27a f4038  nora:(801,406) h637
+  s27b f4042  nora:(1153,334) h510
+  s27b f4100  nora:(1158,328) h526
+  s27b f4158  nora:(1165,321) h543
+  s27c f4162  nora:(806,410) h615
+  s27c f4220  nora:(804,408) h626
+  s27c f4278  nora:(801,406) h637
+  s27d f4282  nora:(1037,291) h336
+  s27d f4335  nora:(1032,307) h314
+  s27d f4388  nora:(1028,321) h295
+  s28a f4392  
+  s28a f4495  
+  s28a f4598  
+  s28b f4602  
+  s28b f4693  
+  s28b f4784  
+FLAGS 0

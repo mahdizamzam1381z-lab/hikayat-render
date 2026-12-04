@@ -1,0 +1,20 @@
+# framing 1080x1920 vertical Short3D
+    h1 f2     derek:(443,691) h483
+    h1 f19    derek:(437,676) h510
+    h1 f36    derek:(431,659) h541
+    h2 f40    nora:(467,655) h286
+    h2 f64    nora:(352,663) h277
+    h2 f88    nora:(384,663) h277
+    p1 f92    nora:(464,691) h483
+    p1 f120   nora:(461,679) h504
+    p1 f148   nora:(457,666) h527
+    k1 f152   priya:(960,643) h236 !RIGHT15
+    k1 f175   priya:(766,632) h243
+    k1 f198   priya:(775,619) h253
+    k2 f202   derek:(486,691) h483
+    k2 f219   derek:(477,649) h558
+    k2 f236   derek:(467,596) h654
+    k3 f240   priya:(486,691) h483
+    k3 f269   priya:(483,676) h510
+    k3 f298   priya:(479,659) h541
+FLAGS 1

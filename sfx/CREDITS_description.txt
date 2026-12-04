@@ -1,0 +1,5 @@
+Sound effects (story 2 "The Driveway" and story 3 "Lockscreen"):
+"Oculus Audio Pack 01" by Oculus VR, LLC (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/), licensed under CC BY 4.0.
+"heart_monitor.wav" source: https://freesound.org/people/KodyTron/sounds/641917 by KodyTron, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+"family_amb.wav" source: https://freesound.org/people/f-r-a-g-i-l-e/sounds/496749 by f-r-a-g-i-l-e, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Additional CC0 recordings from Freesound.org users: Aurelon, BurghRecords, Daphne_in_Wonderland, FirediesProductions, JaenKleynhans, Jofae, Kinoton, Nightflame, Pandos, Sethroph, SpliceSound, blaukreuz, burkay, domrodrig, jeremjuru, kvgarlic, kyles, leonelmail, mikemoons, simosco, supersnd, xkeril.

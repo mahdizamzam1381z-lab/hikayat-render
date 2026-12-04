@@ -1,0 +1,257 @@
+{
+ "fps": 30,
+ "voice": "/workspace/projects/d2ba7820-2a3c-4077-a31c-21538e8110b5/ep03/reddit/c3d/public/voice_story3.wav",
+ "out_wav": "sfx_story3.wav",
+ "out_csv": "sfx_story3_cues.csv",
+ "duck_bed_db": 4,
+ "duck_cue_db": 2,
+ "beds": [
+  {
+   "a": 0,
+   "b": 262,
+   "s": "raw:room_apartment",
+   "rms": -49,
+   "src": 5,
+   "note": "bedroom 6am"
+  },
+  {
+   "a": 0,
+   "b": 262,
+   "s": "raw:birds_spring",
+   "rms": -49,
+   "src": 60,
+   "lp": 5000,
+   "note": "dawn birds outside"
+  },
+  {
+   "a": 262,
+   "b": 586,
+   "s": "raw:family_amb",
+   "rms": -45,
+   "src": 40,
+   "lp": 3000,
+   "note": "dad's house, family"
+  },
+  {
+   "a": 586,
+   "b": 820,
+   "s": "raw:room_apartment",
+   "rms": -49,
+   "src": 20
+  },
+  {
+   "a": 586,
+   "b": 820,
+   "s": "raw:birds_spring",
+   "rms": -51,
+   "src": 90,
+   "lp": 5000
+  },
+  {
+   "a": 820,
+   "b": 1066,
+   "s": "raw:family_amb",
+   "rms": -46,
+   "src": 80,
+   "lp": 3000,
+   "note": "memory with Brooke"
+  },
+  {
+   "a": 1066,
+   "b": 1134,
+   "s": "raw:room_apartment",
+   "rms": -49,
+   "src": 40
+  },
+  {
+   "a": 1134,
+   "b": 1817,
+   "s": "raw:room_apartment",
+   "rms": -48,
+   "src": 0,
+   "note": "home office"
+  },
+  {
+   "a": 1817,
+   "b": 2291,
+   "s": "raw:kitchen_tone",
+   "rms": -48,
+   "src": 120,
+   "note": "quiet at dad's house"
+  },
+  {
+   "a": 2291,
+   "b": 2487,
+   "s": "raw:lake_camp",
+   "rms": -43,
+   "src": 10,
+   "note": "cabin by the lake"
+  },
+  {
+   "a": 2487,
+   "b": 3030,
+   "s": "raw:room_apartment",
+   "rms": -48,
+   "src": 10,
+   "note": "family get-together / slideshow room"
+  },
+  {
+   "a": 3030,
+   "b": 3484,
+   "s": "raw:lake_camp",
+   "rms": -49,
+   "src": 50,
+   "lp": 4000,
+   "note": "inside cabin, lake outside"
+  },
+  {
+   "a": 3484,
+   "b": 3960,
+   "s": "raw:crickets_yard",
+   "rms": -44,
+   "src": 40,
+   "note": "cabin porch at night"
+  },
+  {
+   "a": 3960,
+   "b": 4418,
+   "s": "raw:hospital_tone",
+   "rms": -47,
+   "src": 0,
+   "note": "hospital room"
+  },
+  {
+   "a": 3960,
+   "b": 4171,
+   "s": "raw:heart_monitor",
+   "rms": -51,
+   "src": 0,
+   "lp": 5000,
+   "fo": 1.0,
+   "note": "bedside monitor"
+  }
+ ],
+ "cues": [
+  {
+   "f": 57,
+   "s": "raw:phone_vibrate",
+   "peak": -20,
+   "src": 0.3,
+   "dur": 1.6,
+   "lead": 0.14,
+   "note": "s0 phone lights up (ring 57-97)"
+  },
+  {
+   "f": 388,
+   "s": "ep03:cloth1",
+   "peak": -24,
+   "src": 0,
+   "dur": 0.75,
+   "lead": 0.16,
+   "note": "s3a Dad hugs Nora"
+  },
+  {
+   "f": 1002,
+   "s": "ep03:cloth1",
+   "peak": -24,
+   "src": 0,
+   "dur": 0.75,
+   "lead": 0.16,
+   "note": "s5b Brooke holds her"
+  },
+  {
+   "f": 1138,
+   "s": "ep03:door_close",
+   "peak": -26,
+   "src": 0.1,
+   "dur": 0.6,
+   "lead": 0.14,
+   "note": "s7a into her office"
+  },
+  {
+   "f": 1552,
+   "s": "raw:laptop_typing",
+   "peak": -26,
+   "src": 0,
+   "dur": 3.2,
+   "lead": 0,
+   "fo": 0.5,
+   "note": "s9a checklist typed"
+  },
+  {
+   "f": 2014,
+   "s": "ep03:paper",
+   "peak": -22,
+   "src": 0.2,
+   "dur": 1.5,
+   "lead": 0.14,
+   "note": "s10a hands over the screenshots"
+  },
+  {
+   "f": 2310,
+   "s": "raw:car_door",
+   "peak": -26,
+   "src": 0.45,
+   "dur": 0.9,
+   "lead": 0.13,
+   "note": "s14 arrive at cabin"
+  },
+  {
+   "f": 2697,
+   "s": "raw:remote_click",
+   "peak": -24,
+   "src": 0.22,
+   "dur": 0.35,
+   "lead": 0.1,
+   "note": "s16 slide change"
+  },
+  {
+   "f": 2707,
+   "s": "raw:remote_click",
+   "peak": -25,
+   "src": 0.8,
+   "dur": 0.35,
+   "lead": 0.1,
+   "note": "s16 slide change"
+  },
+  {
+   "f": 2715,
+   "s": "raw:remote_click",
+   "peak": -24,
+   "src": 0.22,
+   "dur": 0.35,
+   "lead": 0.1,
+   "note": "s16 slide 47"
+  },
+  {
+   "f": 3030,
+   "s": "raw:phone_vibrate",
+   "peak": -22,
+   "src": 0.3,
+   "dur": 6.8,
+   "lead": 0,
+   "loop": true,
+   "fo": 0.4,
+   "note": "s21a phone ringing nonstop (ring 3030-3234)"
+  },
+  {
+   "f": 3326,
+   "s": "raw:notif_chime",
+   "peak": -24,
+   "src": 0,
+   "dur": 0.32,
+   "lead": 0.1,
+   "note": "s22a Brooke's text arrives"
+  },
+  {
+   "f": 3500,
+   "s": "raw:controller",
+   "peak": -28,
+   "src": 4.5,
+   "dur": 3.5,
+   "lead": 0.24,
+   "fo": 0.5,
+   "note": "s23a old game console"
+  }
+ ]
+}

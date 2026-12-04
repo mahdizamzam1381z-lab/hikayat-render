@@ -1,0 +1,103 @@
+name: shorts-c3d
+# Cartoon-3D Reddit story renders (reddit/c3d). mode=stills: labelled QA contact sheet of the frames in story/qa_frames.json.
+# mode=render: 6 parallel chunk jobs -> concat + mux (voice only, AAC 48 kHz) + 16-frame sheet (+720p copy if > 60 MB).
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: "stills | render", default: "stills" }
+      story: { description: "story key (story/<key>.json + voice path)", default: "story1" }
+      voice: { description: "voice wav (repo path)", default: "reddit/episodes/ep01/voice/story1/voice_paced.wav" }
+      comp: { description: "composition: Cake3D (1920x1080 long) | Short3D (1080x1920 Shorts)", default: "Cake3D" }
+      ks: { description: "render chunk indexes as JSON list; number of parts = its length", default: "[0,1,2,3,4,5]" }
+jobs:
+  stills:
+    if: ${{ inputs.mode == 'stills' }}
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { part: [0, 1, 2] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm, cache-dependency-path: reddit/c3d/package-lock.json }
+      - name: setup
+        working-directory: reddit/c3d
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+          cp ../../${{ inputs.voice }} public/voice.wav
+          npx remotion bundle src/index.ts --out-dir=out/bundle --log=error
+      - name: stills
+        working-directory: reddit/c3d
+        run: |
+          Q=story/qa_frames_${{ inputs.story }}.json; [ -f $Q ] || Q=story/qa_frames.json
+          FR=$(python3 -c "import json;f=json.load(open('$Q'))['frames'];print(','.join(map(str,f[${{ matrix.part }}::3])))")
+          COMP=${{ inputs.comp }} STORY=${{ inputs.story }} node tools/stills.mjs out/stills "$FR" 0.5
+      - uses: actions/upload-artifact@v4
+        with: { name: "stills-${{ matrix.part }}", path: reddit/c3d/out/stills/*.png, retention-days: 3 }
+  sheet:
+    needs: [stills]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: st, merge-multiple: true }
+      - run: |
+          pip install -q pillow
+          Q=reddit/c3d/story/qa_frames_${{ inputs.story }}.json; [ -f $Q ] || Q=reddit/c3d/story/qa_frames.json
+          python3 -c "import json;json.dump(json.load(open('$Q'))['labels'],open('lab.json','w'))"
+          python3 reddit/c3d/tools/sheet.py st qa_sheet.jpg 6 lab.json
+      - uses: actions/upload-artifact@v4
+        with: { name: qa-sheet, path: "qa_sheet.jpg\nst/*.png", retention-days: 5 }
+  chunk:
+    if: ${{ inputs.mode == 'render' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        k: ${{ fromJSON(inputs.ks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm, cache-dependency-path: reddit/c3d/package-lock.json }
+      - name: setup
+        working-directory: reddit/c3d
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+          cp ../../${{ inputs.voice }} public/voice.wav
+          npx remotion bundle src/index.ts --out-dir=out/bundle --log=error
+      - name: render chunk
+        working-directory: reddit/c3d
+        run: |
+          N=$(python3 -c "import json;print(json.load(open('story/${{ inputs.story }}.json'))['frames'])")
+          P=$(python3 -c "import json;print(len(json.loads('${{ inputs.ks }}')))")
+          A=$(( N * ${{ matrix.k }} / P )); B=$(( N * (${{ matrix.k }} + 1) / P - 1 ))
+          echo "frames $A-$B"; T0=$(date +%s)
+          npx remotion render out/bundle ${{ inputs.comp }} out/c${{ matrix.k }}.mp4 --frames=$A-$B --muted --concurrency=2 --crf=16 --pixel-format=yuv420p --gl=swangle --timeout=240000 --props='{"noaudio":true,"story":"${{ inputs.story }}"}' --log=error
+          echo "chunk ${{ matrix.k }} frames $A-$B took $(( $(date +%s) - T0 )) s" | tee out/c${{ matrix.k }}.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "chunk-${{ matrix.k }}", path: "reddit/c3d/out/c${{ matrix.k }}.*", retention-days: 3 }
+  final:
+    needs: [chunk]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: ch, merge-multiple: true }
+      - name: install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: concat + mux + sheet
+        run: |
+          N=$(python3 -c "import json;print(json.load(open('reddit/c3d/story/${{ inputs.story }}.json'))['frames'])")
+          for k in $(python3 -c "import json;print(' '.join(map(str,json.loads('${{ inputs.ks }}'))))"); do echo "file '$PWD/ch/c$k.mp4'"; done > l.txt
+          cat ch/c*.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i l.txt -c copy v.mp4
+          O=${{ inputs.story }}_c3d.mp4
+          ffmpeg -y -loglevel error -i v.mp4 -i ${{ inputs.voice }} -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -frames:v $N -shortest -movflags +faststart $O \
+            || ffmpeg -y -loglevel error -i v.mp4 -i ${{ inputs.voice }} -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -frames:v $N -shortest $O
+          STEP=$(( N / 16 ))
+          ffmpeg -y -loglevel error -i $O -vf "select='eq(mod(n\,$STEP)\,$(( STEP / 2 )))',scale=480:-1,tile=4x4" -frames:v 1 -q:v 3 ${{ inputs.story }}_c3d_sheet.jpg
+          SZ=$(stat -c %s $O); if [ $SZ -gt 62914560 ]; then ffmpeg -y -loglevel error -i $O -vf "scale='if(gt(iw,ih),1280,720)':-2" -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -c:a aac -b:a 128k -ar 48000 ${{ inputs.story }}_c3d_720.mp4; fi
+          ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,r_frame_rate,sample_rate,nb_frames:format=duration,size -of compact $O | tee probe.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ inputs.story }}-c3d", path: "${{ inputs.story }}_c3d*\nprobe.txt", retention-days: 7 }

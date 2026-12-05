@@ -27,11 +27,13 @@ class Short:
         return o
 
     def shot(self, id_, a, b, set_, light, grade, size, k0, mv="creep", amt=1.0, actors=(), props=None, dress=None, crowd=False,
-             dof=10, focus=None, lin=None):
+             dof=10, focus=None, lin=None, whip_in=0, whip_out=0):
+        """whip_in / whip_out = +1 (swing right) / -1 (swing left): camera yaws ~30 deg in the 4 frames next to the cut;
+        pair whip_out on shot i with whip_in (same sign) on shot i+1 and pass the cut frame to write(whips=...)."""
         k1 = move(k0, mv, amt)
         lin = (mv == "creep") if lin is None else lin
         o = {"id": id_, "a": int(a), "b": int(b), "set": set_, "light": light, "grade": grade, "size": author.vsize(size),
-             "cams": [key(a, k0), key(b, k1, lin=lin)], "actors": list(actors)}
+             "cams": cams_whip(a, b, k0, k1, lin, whip_in, whip_out), "actors": list(actors)}
         if props: o["props"] = props
         if dress: o["dress"] = dress
         if crowd: o["crowd"] = True
@@ -39,7 +41,7 @@ class Short:
         fc = focus or k0["l"]
         self.DOF.append({"f": int(a), "c": dof, "at": fc}); self.DOF.append({"f": int(b) - 1, "c": dof, "at": fc})
 
-    def write(self, kicks=(), dips=()):
+    def write(self, kicks=(), dips=(), whips=()):
         S = self.SHOTS
         for i in range(len(S) - 1):
             assert S[i]["b"] == S[i + 1]["a"], (S[i]["id"], S[i]["b"], S[i + 1]["a"])
@@ -48,7 +50,7 @@ class Short:
         wav = os.path.join(self.V, "voice_paced.wav")
         env = envelope(wav, self.FR)
         story = {"fps": 30, "frames": self.FR, "voice": "voice.wav", "legacyEnd": 0, "vertical": True, "shots": S,
-                 "dof": self.DOF, "dips": list(dips), "kicks": list(kicks), "phrases": self.W.phrases(), "env": env}
+                 "dof": self.DOF, "dips": list(dips), "kicks": list(kicks), "phrases": self.W.phrases(), "env": env, "whips": [list(x) for x in whips]}
         out = os.path.join(ROOT, "story", self.key + ".json")
         json.dump(story, open(out, "w"), separators=(",", ":"))
         flags = qa_framing(story, os.path.join(ROOT, "story", self.key + "_framing.txt"))
@@ -66,3 +68,29 @@ def K(f, **kw):
 
 def H(set_, x, z, mode="stand", y=0.0, s=1.0):
     return (SET_X[set_] + x, y + HEAD[mode] * s, z)
+
+
+def _yaw(k, deg):
+    """camera k with its look point swung `deg` degrees around the camera (whip-pan)"""
+    import math
+    p, l = k["p"], k["l"]; dx, dz = l[0] - p[0], l[2] - p[2]; a = math.radians(-deg)
+    return {"p": p, "l": [round(p[0] + dx * math.cos(a) - dz * math.sin(a), 4), l[1], round(p[2] + dx * math.sin(a) + dz * math.cos(a), 4)], "fov": k["fov"]}
+
+
+def _mix(k0, k1, t):
+    return {"p": [round(a + (b - a) * t, 4) for a, b in zip(k0["p"], k1["p"])], "l": [round(a + (b - a) * t, 4) for a, b in zip(k0["l"], k1["l"])],
+            "fov": round(k0["fov"] + (k1["fov"] - k0["fov"]) * t, 2)}
+
+
+def cams_whip(a, b, k0, k1, lin, wi, wo, n=4, deg=30):
+    """camera keys for a shot; whip_in starts swung back by -deg*wi and lands on k0 after n frames, whip_out swings +deg*wo in the last n frames"""
+    ks = []
+    if wi:
+        ks.append(key(a, _yaw(k0, -deg * wi), lin=True)); ks.append(key(a + n, _mix(k0, k1, n / (b - a))))
+    else:
+        ks.append(key(a, k0))
+    if wo:
+        e = _mix(k0, k1, (b - 1 - n - a) / (b - a)); ks.append(key(b - 1 - n, e, lin=True)); ks.append(key(b - 1, _yaw(e, deg * wo)))
+    else:
+        ks.append(key(b, k1, lin=lin))
+    return ks

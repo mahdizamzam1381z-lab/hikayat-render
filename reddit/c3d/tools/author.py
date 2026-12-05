@@ -65,6 +65,8 @@ def envelope(wav_path, frames):
     a = np.frombuffer(raw, dtype=np.int16 if sw == 2 else np.int32).astype(np.float32)
     if ch > 1:
         a = a.reshape(-1, ch).mean(1)
+    if not np.any(a):
+        return [0.0] * frames  # silent track (no-voice Shorts)
     hop = sr / FPS
     rms = np.array([np.sqrt(np.mean(a[int(i * hop):int((i + 1) * hop)] ** 2) + 1e-9) for i in range(frames)])
     ref = np.percentile(rms[rms > np.percentile(rms, 40)], 90)

@@ -39,6 +39,12 @@ const dipAt = (f: number): [number, string] => {
   for (const [a, m, b, c, pk] of STORY.dips) if (f >= a && f < b) return [pk * (f < m ? ss((f - a) / Math.max(1, m - a)) : 1 - ss((f - m) / Math.max(1, b - m))), c];
   return [0, "#000"];
 };
+/** whip-pan blur 0..1 around a whip cut (4 frames each side, peak on the cut) */
+const whipAt = (f: number): number => {
+  let w = 0;
+  for (const [c] of STORY.whips ?? []) { const d = Math.abs(f + 0.5 - c); if (d < 4.5) w = Math.max(w, 1 - d / 4.5); }
+  return w;
+};
 const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 
 const useKit = () => {
@@ -100,14 +106,22 @@ export const Film: React.FC = () => {
   const kit = useKit();
   const fl = flashAt(f);
   const [dp, dc] = dipAt(f);
+  const wb = whipAt(f);
   return (
     <AbsoluteFill style={{ background: "#20202a" }}>
+      {wb > 0 && (
+        <svg width="0" height="0" style={{ position: "absolute" }}>
+          <filter id={`whip${f}`} x="-10%" y="0%" width="120%" height="100%"><feGaussianBlur stdDeviation={`${(wb * wb * 0.06 * width).toFixed(1)} 0`} edgeMode="duplicate" /></filter>
+        </svg>
+      )}
+      <AbsoluteFill style={wb > 0 ? { filter: `url(#whip${f})` } : undefined}>
       {kit ? (
         <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, stencil: false, preserveDrawingBuffer: true, toneMappingExposure: 1.0 }}
           camera={{ fov: 35, near: 0.05, far: 600 }}>
           <Inner kit={kit} />
         </ThreeCanvas>
       ) : null}
+      </AbsoluteFill>
       {fl > 0 && <AbsoluteFill style={{ background: "#fff8ea", opacity: fl }} />}
       {dp > 0 && <AbsoluteFill style={{ background: dc, opacity: dp }} />}
       {(getInputProps() as { nocap?: boolean }).nocap ? null : <Captions />}

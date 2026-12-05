@@ -1,15 +1,38 @@
-// Burned-in English karaoke captions: one short phrase at a time, the word being spoken in yellow.
-import React from "react";
+// Burned-in English captions. Landscape (Cake3D): karaoke, one short phrase at a time, the word being spoken in yellow.
+// Vertical (Short3D, every vertical story; fix 6b after h04 stills round 1): rival style - white only, 1-3 words per group
+// (median 2, max 4, see capgroups.ts), one line, ALL CAPS, heavy outline + drop shadow, line centre at 69 % of the frame
+// height, each group pops in at 118 % and settles to 100 % over 4 frames.
+import React, { useMemo } from "react";
 import { AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import { PHRASES } from "./words";
+import { makeGroups, CAP, Word } from "./capgroups";
 
 loadFont({ family: "MontserratCap", url: staticFile("Montserrat.ttf"), weight: "100 900" });
+
+const VerticalCaptions: React.FC<{ width: number; height: number }> = ({ width, height }) => {
+  const f = useCurrentFrame();
+  const groups = useMemo(() => makeGroups(PHRASES.flatMap((p) => p.w as Word[]), width), [width]);
+  const g = groups.find((q) => f >= q.a - 1 && f < q.end);
+  if (!g) return null;
+  const t = Math.min(1, Math.max(0, (f - (g.a - 1)) / 4));
+  const pop = 1.18 - 0.18 * (1 - Math.pow(1 - t, 3)); // 118 % -> 100 % in 4 frames, ease-out
+  const k = width / 1080; // sizes are authored for 1080 wide
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <div style={{ position: "absolute", left: Math.round(width * 0.46), top: Math.round(height * 0.69), transform: `translate(-50%, -50%) scale(${pop.toFixed(4)})`,
+        fontFamily: "MontserratCap, Montserrat, sans-serif", fontWeight: 900, fontSize: Math.round(g.px * k), lineHeight: 1.0, letterSpacing: CAP.letter * k,
+        whiteSpace: "nowrap", color: "#FFFFFF", WebkitTextStroke: `${Math.round(CAP.stroke * k)}px #141018`, paintOrder: "stroke fill",
+        textShadow: `0 ${Math.round(7 * k)}px ${Math.round(12 * k)}px rgba(0,0,0,0.55)` }}>{g.text}</div>
+    </AbsoluteFill>
+  );
+};
 
 export const Captions: React.FC = () => {
   const f = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const vert = height > width;
+  if (vert) return <VerticalCaptions width={width} height={height} />;
   let idx = -1;
   for (let i = 0; i < PHRASES.length; i++) {
     const a = PHRASES[i].w[0][1], next = i + 1 < PHRASES.length ? PHRASES[i + 1].w[0][1] : 99999;

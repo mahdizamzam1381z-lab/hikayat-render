@@ -112,7 +112,7 @@ sh(12, FRD, "sunset", "golden", "MED", frame([H(FRD, -0.45, -2.05, "sit", y=0.35
    dress={"bike": {"x": -0.85, "z": -2.0, "x1": -0.35, "f0": a, "f1": a + 14}}, dof=6)
 # 13 "arrest you" - CU punch-in: her wrist grabbed, the bicycle falls
 a, b = CUT[12], CUT[13]
-sh(13, FRD, "sunset", "golden", "CU", frame([(1080 - 0.3, 1.25, -2.0)], "CU", yaw=6),
+sh(13, FRD, "sunset", "golden", "CU", frame([(1080 - 0.3, 1.25, -2.0)], "CU", yaw=6, dx=0.04),  # fix 6b: dx 0.04 clears the EDGE flag on Dorothy
    [A("dorothy", D(a, x=-0.52, z=-2.05, expr="shock", facing=1, armL="rest", armR="reach"), D(a + 6, tilt=6)),
     A("ge0", K(a, x=-0.08, z=-1.95, expr="stern", facing=-1, armL="rest", armR="reach"), main=False)],
    dress={"bike": {"x": -0.75, "z": -2.25, "fall": a + 2}}, dof=8)
@@ -125,27 +125,30 @@ sh(14, FRD, "sunset", "golden", "WIDE", frame([H(FRD, 0.8, -2.2)], "WIDE", lift=
    dress={"front": True, "bike": {"x": -0.75, "z": -2.25, "fall": 0}}, dof=0)
 
 # ================= That night: the haystack (zoom-dissolve) =================
-HD = dict(x=0.25, z=-2.45, mode="sit")
-# 15 "That night, in a haystack," - haystack under the moon
+# fix 6b (stills round 1): Dorothy used to sit at z -2.45, i.e. INSIDE the haystack cylinder (x -0.9, z -3.4, r 1.75), so the
+# hay hid her in s15-s19. She now sits in the hay at the front of the mound (mound front edge z -1.18), in the clear in front
+# of the stack, in her civilian look; s19 stands her up in front of the mound with the bicycle beside her.
+HD = dict(x=0.3, z=-1.25, mode="sit")
+# 15 "That night, in a haystack," - haystack under the moon, Dorothy small at its base
 a, b = CUT[14], CUT[15]
-sh(15, HY, "moon", "cold", "WIDE", frame([(1020 - 0.4, 1.6, -3.2)], "WIDE", yaw=4),
-   [A("dorothy", D(a, **HD, expr="sad", facing=-1, armL="rest", armR="rest", tilt=10), main=False)], dress={"bike": {"x": 1.35, "z": -2.6, "ry": 0.25}}, dof=2)
+sh(15, HY, "moon", "cold", "WIDE", frame([(1020 - 0.3, 1.45, -2.6)], "WIDE", yaw=4, frac=0.30),
+   [A("dorothy", D(a, **HD, expr="sad", facing=-1, armL="rest", armR="rest", tilt=10), main=False)], dress={"bike": {"x": 1.25, "z": -1.05, "ry": 0.15}}, dof=2)
 # 16 "you decide:" - CU static: in the hay, her eyes harden
 a, b = CUT[15], CUT[16]
-sh(16, HY, "moon", "cold", "CU", frame([H(HY, 0.25, -2.45, "sit", s=DS)], "CU", yaw=-4),
+sh(16, HY, "moon", "cold", "CU", frame([H(HY, 0.3, -1.25, "sit", s=DS)], "CU", yaw=-4),
    [A("dorothy", D(a, **HD, expr="sad", facing=0, look=-0.3, armL="rest", armR="rest", tilt=8), D(a + 9, expr="stern", look=0.0, tilt=2))], dof=14)
 # 17 "I'll see what an ordinary English girl..." - MCU push: she sits up and says it
 a, b = CUT[16], CUT[17]
-sh(17, HY, "moon", "cold", "MCU", frame([H(HY, 0.25, -2.45, "sit", s=DS)], "MCU", yaw=6),
+sh(17, HY, "moon", "cold", "MCU", frame([H(HY, 0.3, -1.25, "sit", s=DS)], "MCU", yaw=6),
    [A("dorothy", D(a, **HD, expr="stern", facing=0, armL="rest", armR="rest", lean=12, y=-0.08), D(a + 12, lean=0, y=0, tw=True), D(a + 14, expr="confident"))], dof=12)
 # 18 "without credentials or money," - INSERT: a few coins in her palm, no papers
 a, b = CUT[17], CUT[18]
-sh(18, HY, "moon", "cold", "ECU", frame([(1020 + 0.25, 1.05, -1.7)], "ECU", frac=0.4),
-   [], dress={"ins": {"k": "coins", "x": 0.25, "y": 1.05, "z": -1.7, "s": 0.8}}, dof=6, focus=[1020.25, 1.05, -1.7])
-# 19 "can accomplish." - low angle rise: she stands, bicycle beside her, moonlight
+sh(18, HY, "moon", "cold", "ECU", frame([(1020 + 0.25, 1.05, -0.7)], "ECU", frac=0.4),
+   [], dress={"ins": {"k": "coins", "x": 0.25, "y": 1.05, "z": -0.7, "s": 0.8}}, dof=6, focus=[1020.25, 1.05, -0.7])
+# 19 "can accomplish." - low angle rise: she stands in front of the hay, bicycle beside her, moonlight
 a, b = CUT[18], CUT[19]
-sh(19, HY, "moon", "cold", "MED", frame([H(HY, 0.35, -2.6, s=DS)], "MED", lift=-0.55, yaw=-8),
-   [A("dorothy", D(a, x=0.35, z=-2.6, expr="confident", facing=1, armL="rest", armR="hip"))], dress={"bike": {"x": 1.15, "z": -2.7, "ry": 0.15}}, dof=6)
+sh(19, HY, "moon", "cold", "MED", frame([H(HY, 0.3, -0.85, s=DS)], "MED", lift=-0.55, yaw=-8, dx=-0.06),
+   [A("dorothy", D(a, x=0.3, z=-0.85, expr="confident", facing=1, armL="rest", armR="hip"))], dress={"bike": {"x": 1.05, "z": -1.0, "ry": 0.15}}, dof=6)
 
 # ================= Paris (whip) =================
 CT = [A("tc0", K(0, x=1.6, z=-2.6, mode="sit", expr="grin", facing=-1, armL="rest", armR="rest")), A("tc1", K(0, x=2.2, z=-2.15, mode="sit", expr="smug", facing=-1, armL="rest", armR="rest"))]
@@ -176,22 +179,27 @@ sh(23, RM, "lodging", "day", "MCU", frame([H(RM, -0.4, -1.45, s=DS)], "MCU", yaw
 a, b = CUT[23], CUT[24]
 sh(24, RM, "lodging", "day", "MED", frame([H(RM, -0.5, -2.0, s=DS)], "MED", yaw=-4),
    [A("dshirt", D(a, x=-0.5, z=-2.0, expr="thoughtful", facing=-1, look=-0.4, armL="rest", armR="flex", holdR="pad"))], dof=8)
-# 25 "and let military policemen cut your hair." - MED: two MPs, one with scissors
+# 25 "and let military policemen cut your hair." - MED: two MPs flank her chair, one with scissors
+# fix 6b: all three heads are framed now (mp1 used to sit on the left edge, half out of frame)
 a, b = CUT[24], CUT[25]
-sh(25, RM, "lodging", "day", "MED", frame([H(RM, -1.3, -1.6, "sit", s=DS), H(RM, -0.7, -1.95)], "MED", yaw=6, frac=0.27),
+sh(25, RM, "lodging", "day", "MED", frame([H(RM, -1.3, -1.6, "sit", s=DS), H(RM, -0.88, -1.9), H(RM, -1.72, -1.95)], "MED", yaw=6, frac=0.27, H=3.9),
    [A("dshirt", D(a, x=-1.3, z=-1.6, mode="sit", expr="nervous", facing=1, look=0.3, armL="rest", armR="rest")),
-    A("mp0", K(a, x=-0.7, z=-1.95, expr="smug", facing=-1, armL="rest", armR="show", holdR="scissors")),
-    A("mp1", K(a, x=-1.95, z=-2.15, expr="stern", facing=1, cross=True), main=False)], dof=8)
-# 26 "cut your hair." - CU punch-in: snip, hair falls
+    A("mp0", K(a, x=-0.88, z=-1.9, expr="smug", facing=-1, armL="rest", armR="show", holdR="scissors")),
+    A("mp1", K(a, x=-1.72, z=-1.95, expr="stern", facing=1, cross=True), main=False)], dof=8)
+# 26 "cut your hair." - punch-in to a tight three-shot: mp0 snips over her head, hair falls, mp1 holds her still
+# fix 6b: was a CU of Dorothy with mp0 standing 0.3 m behind her, so his torso filled the right half of the frame, head cut off
 a, b = CUT[25], CUT[26]
-sh(26, RM, "lodging", "day", "CU", frame([H(RM, -1.3, -1.6, "sit", s=DS)], "CU", yaw=-5),
-   [A("dshirt", D(a, x=-1.3, z=-1.6, mode="sit", expr="frozen", facing=0, armL="rest", armR="rest"), D(a + 8, expr="worried")),
-    A("mp0", K(a, x=-0.85, z=-1.85, expr="smug", facing=-1, armL="rest", armR="raise", holdR="scissors"), main=False)],
-   dress={"hairfall": [a + 5, -1.22, 1.15, -1.45]}, dof=12)
-# 27 "You stain your face with shoe polish" - finger in the shoe polish (insert)
+sh(26, RM, "lodging", "day", "MED", frame([H(RM, -1.3, -1.6, "sit", s=DS), H(RM, -0.88, -1.9), H(RM, -1.72, -1.95)], "MED", yaw=-5, frac=0.25, H=3.5, dx=-0.03), amt=0.3,
+   actors=[A("dshirt", D(a, x=-1.3, z=-1.6, mode="sit", expr="frozen", facing=0, armL="rest", armR="rest"), D(a + 8, expr="worried")),
+           A("mp0", K(a, x=-0.88, z=-1.9, expr="smug", facing=-1, look=-0.4, armL="rest", armR="raise", holdR="scissors")),
+           A("mp1", K(a, x=-1.72, z=-1.95, expr="stern", facing=1, look=0.4, armL="rest", armR="reach"), main=False)],
+   dress={"hairfall": [a + 5, -1.24, 1.12, -1.45]}, dof=10)
+# 27 "You stain your face with shoe polish" - INSERT: finger dips into the tin of black shoe polish
+# fix 6b: the insert card now fills the frame (s 2.1, opaque painted background, see drawInsert "polish"), so the tin, the
+# label and the finger read on their own instead of floating in front of the washstand
 a, b = CUT[26], CUT[27]
-sh(27, RM, "lodging", "day", "ECU", frame([(960 - 0.4, 1.1, -1.4)], "ECU", frac=0.4),
-   [], dress={"ins": {"k": "polish", "x": -0.4, "y": 1.1, "z": -1.4, "s": 0.8, "f0": a, "f1": b}}, dof=6, focus=[959.6, 1.1, -1.4])
+sh(27, RM, "lodging", "day", "ECU", frame([(960 - 0.4, 1.1, -1.4)], "ECU", frac=0.5),
+   [], dress={"ins": {"k": "polish", "x": -0.4, "y": 1.1, "z": -1.4, "s": 2.1, "f0": a, "f1": b}}, dof=4, focus=[959.6, 1.1, -1.4])
 # 28 "scrape your cheeks raw" - CU punch-in: razor scraping her cheek
 a, b = CUT[27], CUT[28]
 sh(28, RM, "lodging", "day", "CU", frame([H(RM, -0.5, -1.9, s=DS)], "CU", yaw=4),
@@ -234,12 +242,20 @@ sh(34, TU, "candle", "golden", "WIDE", frame([H(TU, 0.0, -5.0)], "WIDE", yaw=0, 
 a, b = CUT[34], CUT[35]
 sh(35, NM, "somme", "ww1", "WIDE", frame([(720 + 0.0, 0.6, -8.0)], "WIDE", lift=2.6, yaw=-6), [], dof=0)
 # 36 "from the Germans," - MED punch-in: German helmets rise over the far parapet
+# fix 6b: the old camera sat 0.6 m below the parapet top (sandbags top y 1.33), so only the spike tips cleared it. Now the
+# camera is above the parapet (y 1.7) and looks down at the helmet line, the helmets are packed 0.75 m apart (sets_ww1.ts)
+# and rise 0.55 m (dress germans [f0, rise]) so domes, brims and the tops of the faces clear the sandbags.
 a, b = CUT[35], CUT[36]
-sh(36, NM, "somme", "ww1", "MED", frame([(720 - 0.2, 1.25, -16.7)], "MED", yaw=0), [], dress={"germans": a + 2}, dof=3, focus=[719.8, 1.25, -16.7])
-# 37 "in mud and shellfire." - CU push: boots sinking in mud
+sh(36, NM, "somme", "ww1", "MED", {"p": [720 - 0.05, 1.7, -16.7 + 6.6], "l": [720 - 0.05, 1.38, -16.7], "fov": 30}, [], amt=0.6,
+   dress={"germans": [a + 2, 0.55]}, dof=3, focus=[719.95, 1.4, -16.7])
+# 37 "in mud and shellfire." - low close shot: her puttee'd legs and boots sinking into the trench mud
+# fix 6b: was an ECU 1.6 m from a full-size card, framing her belly and legs from inside the body. Now a low camera 1.6 m
+# away pitched down at her boots: mud fills the bottom of the frame, boots sit just above the caption band, legs run up to
+# the hem of the tunic; a second Tommy's legs stand behind her. Nothing is closer than 1.2 m to the lens.
 a, b = CUT[36], CUT[37]
-sh(37, TD, "trenchDay", "ww1", "ECU", frame([(660 + 0.0, 0.35, -0.5)], "ECU", frac=0.42, lift=0.25),
-   [A("dsol", D(a, x=0.0, z=-0.5, y=-0.02, expr="worried", facing=0, armL="rest", armR="rest"), D(b, y=-0.16, tw=True), main=False)], dress={"day": True}, dof=10, focus=[660.0, 0.3, -0.5])
+sh(37, TD, "trenchDay", "ww1", "ECU", {"p": [660 + 0.06, 0.45, -0.5 + 1.55], "l": [660.0, 0.05, -0.5], "fov": 34},
+   [A("dsol", D(a, x=0.0, z=-0.5, y=-0.01, expr="worried", facing=0, armL="rest", armR="rest"), D(b, y=-0.06, tw=True), main=False),
+    A("t3", K(a, x=0.36, z=-1.7, expr="tired", facing=-1, armL="rest", armR="rest"), main=False)], dress={"day": True}, dof=8, focus=[660.0, 0.15, -0.5])
 # 38 "and shellfire." - MED shake: shell bursts, earth rains, she ducks
 a, b = CUT[37], CUT[38]
 sh(38, TD, "trenchDay", "ww1", "MED", frame([H(TD, 0.0, -1.7, s=DS)], "MED", yaw=5),
@@ -248,20 +264,23 @@ sh(38, TD, "trenchDay", "ww1", "MED", frame([H(TD, 0.0, -1.7, s=DS)], "MED", yaw
    dress={"day": True, "burst": [[a + 1, 2.2, -6.0], [a + 13, -2.6, -7.0]]}, dof=6)
 
 # ================= Breaking down: the dugout =================
-DUG = dict(x=-0.2, z=-1.5, mode="sit")
+DUG = dict(x=-0.2, z=-1.25, mode="sit")  # fix 6b: was z -1.5, inside the crate stool (z -1.7..-1.3) that hid her lower half; now just in front of it
 tremble = lambda a, n, k=3: [D(a + 2 * i, tilt=(k if i % 2 else -k)) for i in range(1, n)]
 # 39 "But after ten days," - MCU: shivering in a dugout
 a, b = CUT[38], CUT[39]
-sh(39, DG, "candle", "ww1", "MCU", frame([H(DG, -0.2, -1.5, "sit", s=DS)], "MCU", yaw=6),
+sh(39, DG, "candle", "ww1", "MCU", frame([H(DG, -0.2, -1.25, "sit", s=DS)], "MCU", yaw=6),
    [A("dsol", D(a, **DUG, expr="tired", facing=0, armL="fold", armR="fold"), *tremble(a, 14))], dof=12)
 # 40 "the chills turn into fainting fits." - CU: hands trembling (insert)
 a, b = CUT[39], CUT[40]
 sh(40, DG, "candle", "ww1", "ECU", frame([(780 - 0.2, 0.95, -1.0)], "ECU", frac=0.4),
    [], dress={"ins": {"k": "hands", "x": -0.2, "y": 0.95, "z": -1.0, "s": 0.8}}, dof=6, focus=[779.8, 0.95, -1.0])
 # 41 "fainting fits." - WIDE dutch: she collapses
+# fix 6b: she used to stand at (-0.2, -1.6), inside the crate stool, and fall out of the left edge of frame. She now stands in
+# the clear at (0.45, -0.9), in front of stool, table and bunk, and topples to screen-left (lean 76, pivot at her feet) inside the
+# frame; the camera is raised and pitched down so the floor where she lands sits above the caption band.
 a, b = CUT[40], CUT[41]
-sh(41, DG, "candle", "ww1", "WIDE", frame([H(DG, -0.2, -1.6, s=DS)], "WIDE", yaw=-6), roll=(0, -12),
-   actors=[A("dsol", D(a, x=-0.2, z=-1.6, expr="dazed", facing=0, armL="rest", armR="rest", lean=0), D(a + 4, lean=0), D(a + 16, lean=80, tw=True), D(a + 17, expr="crushed"))], dof=3)
+sh(41, DG, "candle", "ww1", "WIDE", frame([H(DG, 0.45, -0.9, s=DS), (780 + 0.45 - 1.25, 0.45, -0.9)], "WIDE", yaw=-6, frac=0.215, lift=1.6), roll=(0, -12),
+   actors=[A("dsol", D(a, x=0.45, z=-0.9, expr="dazed", facing=0, armL="rest", armR="rest", lean=0), D(a + 4, lean=0), D(a + 16, lean=76, tw=True), D(a + 17, expr="crushed"))], dof=3)
 # 42 "So you confess to a sergeant." - MED over-the-shoulder: she confesses, the sergeant listens
 a, b = CUT[41], CUT[42]
 sh(42, DG, "candle", "ww1", "MED", frame([H(DG, 0.7, -2.0)], "MED", yaw=-22, dx=0.08),
@@ -284,6 +303,10 @@ OX = [-2.9, -1.95, -1.0, 1.0, 1.95, 2.9]
 gens = lambda a, expr="stern": [A("gen%d" % i, K(a, x=x, z=-2.85, mode="sit", expr=expr if i % 2 else "suspicious", facing=(1 if x < 0 else -1), look=0.3 * (1 if x < 0 else -1), armL="rest", armR="rest"), main=False) for i, x in enumerate(GX)]
 offs = lambda a: [A("so%d" % i, K(a, x=x, z=-3.3, expr="cold" if i % 2 else "stern", facing=(1 if x < 0 else -1), cross=bool(i % 2), armL="rest", armR="rest"), main=False) for i, x in enumerate(OX)]
 DCH = dict(x=0.0, z=-0.95, mode="sit")
+# fix 6b: the witness chair used to stand at z -0.9 turned to the table, so its back sat between the camera and Dorothy (and
+# in front of the generals / the affidavit). sets_ww1.ts now puts it BEHIND her (centre z -1.2, back at z -1.4, facing the
+# camera); shots without her hide it with dress nochair so it never cuts into the generals, the officers or the insert.
+NOCH = {"nochair": True}
 # 45 "Six generals and twenty officers interrogate you." - WIDE: the long table, she is tiny in the chair
 a, b = CUT[44], CUT[45]
 sh(45, IR, "chateau", "ww1", "WIDE", frame([(900 + 0.0, 1.05, -2.4)], "WIDE", yaw=0, lift=0.4),
@@ -291,12 +314,12 @@ sh(45, IR, "chateau", "ww1", "WIDE", frame([(900 + 0.0, 1.05, -2.4)], "WIDE", ya
 # 46 "They keep asking if you're a 'camp follower'," - CU punch-in: a general leans in
 a, b = CUT[45], CUT[46]
 sh(46, IR, "chateau", "ww1", "CU", frame([H(IR, -0.5, -2.85, "sit")], "CU", yaw=4),
-   [A("gen2", K(a, x=-0.5, z=-2.85, mode="sit", expr="suspicious", facing=0, armL="rest", armR="rest", lean=0, scale=1.0), K(a + 18, lean=-7, tw=True), K(a + 20, armR="point"))], dof=14)
+   [A("gen2", K(a, x=-0.5, z=-2.85, mode="sit", expr="suspicious", facing=0, armL="rest", armR="rest", lean=0, scale=1.0), K(a + 18, lean=-7, tw=True), K(a + 20, armR="point"))], dress=NOCH, dof=14)
 # 47 "and you don't know" - MED static: officers whisper to each other
 a, b = CUT[46], CUT[47]
 sh(47, IR, "chateau", "ww1", "MED", frame([H(IR, -1.25, -3.3), H(IR, -0.75, -3.3)], "MED", yaw=-4),
    [A("so1", K(a, x=-1.25, z=-3.3, expr="smug", facing=1, look=0.5, tilt=9, armL="rest", armR="chin")),
-    A("so2", K(a, x=-0.75, z=-3.3, expr="suspicious", facing=-1, look=-0.4, tilt=-7, armL="rest", armR="rest"))], dof=8)
+    A("so2", K(a, x=-0.75, z=-3.3, expr="suspicious", facing=-1, look=-0.4, tilt=-7, armL="rest", armR="rest"))], dress=NOCH, dof=8)
 # 48 "it means prostitute." - MCU push: Dorothy blinks, confused
 a, b = CUT[47], CUT[48]
 sh(48, IR, "chateau", "ww1", "MCU", frame([H(IR, 0.0, -0.95, "sit", s=0.84)], "MCU", yaw=-5),
@@ -308,7 +331,7 @@ sh(49, IR, "chateau", "ww1", "WIDE", frame([(900 + 0.0, 0.9, -1.4)], "WIDE", lif
 # 50 "They make you swear never to write a word." - CU push: the pen signs the affidavit
 a, b = CUT[49], CUT[50]
 sh(50, IR, "chateau", "ww1", "ECU", frame([(900 + 0.2, 0.95, -1.5)], "ECU", frac=0.4),
-   [], dress={"ins": {"k": "affidavit", "x": 0.2, "y": 0.95, "z": -1.5, "s": 0.8, "f0": a, "f1": b}}, dof=6, focus=[900.2, 0.95, -1.5])
+   [], dress=dict(NOCH, ins={"k": "affidavit", "x": 0.2, "y": 0.95, "z": -1.5, "s": 0.8, "f0": a, "f1": b}), dof=6, focus=[900.2, 0.95, -1.5])
 
 # ================= Payoff (zoom-dissolves) =================
 # 51 "And the woman who fooled the entire British Army?" - her silhouette alone on the fire-step, like the first shot

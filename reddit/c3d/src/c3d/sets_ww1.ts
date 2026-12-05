@@ -283,15 +283,42 @@ export const drawInsert = (g: CanvasRenderingContext2D, k: string, t: number, f:
     g.beginPath(); g.roundRect(700, 430, 220, 80, 40); g.fill(); g.stroke();
     g.strokeStyle = "rgba(180,120,100,0.6)"; g.lineWidth = 6; g.beginPath(); g.arc(520, 600, 150, 3.6, 5.6); g.stroke();
     for (const [x, y, c] of [[460, 560, "#c98a4a"], [570, 610, "#b8b8c0"], [520, 500, "#c98a4a"]] as const) { g.fillStyle = c; g.strokeStyle = "#241726"; g.lineWidth = 8; g.beginPath(); g.ellipse(x, y, 52, 46, 0, 0, 7); g.fill(); g.stroke(); g.strokeStyle = "rgba(60,40,20,0.5)"; g.lineWidth = 5; g.beginPath(); g.ellipse(x, y, 34, 30, 0, 0, 7); g.stroke(); }
-  } else if (k === "polish") { // tin of black shoe polish, a finger dipping in (t 0..1)
-    g.fillStyle = "#c0282c"; g.strokeStyle = "#241726"; g.lineWidth = 10; g.beginPath(); g.ellipse(512, 700, 300, 120, 0, 0, 7); g.fill(); g.stroke();
-    g.fillStyle = "#1a1616"; g.beginPath(); g.ellipse(512, 680, 260, 96, 0, 0, 7); g.fill(); g.stroke();
-    g.fillStyle = "rgba(255,255,255,0.25)"; g.beginPath(); g.ellipse(440, 660, 90, 20, -0.2, 0, 7); g.fill();
-    txt("BLACK", 512, 820, 40, "#f4e6c0", "Montserrat, Arial, sans-serif", 900);
-    const fy = 300 + 330 * Math.sin(Math.PI * Math.min(1, t * 1.2));
-    g.fillStyle = "#e8dcc4"; g.beginPath(); g.roundRect(500, fy - 520, 220, 260, 30); g.fill(); g.stroke();
-    g.fillStyle = "#f2cfae"; g.beginPath(); g.roundRect(560, fy - 300, 100, 330, 50); g.fill(); g.stroke();
-    if (t > 0.4) { g.fillStyle = "#1a1616"; g.beginPath(); g.roundRect(562, fy - 30, 96, 60, 30); g.fill(); }
+  } else if (k === "polish") { // tin of black shoe polish, a finger dips in (t 0..1). Fix 6b: opaque painted background so the card
+    // can fill the frame (dress ins.s ~2.1); everything that must read sits in the centre strip x 300..724, y 130..894 that a
+    // 9:16 frame sees of the square card.
+    const sky = g.createLinearGradient(0, 0, 0, 330); sky.addColorStop(0, "#c9b48e"); sky.addColorStop(1, "#b9a27a"); g.fillStyle = sky; g.fillRect(0, 0, 1024, 330); // wallpaper
+    for (let x = 20; x < 1024; x += 96) for (let y = 30; y < 320; y += 110) { g.fillStyle = "#9a6a5a"; g.beginPath(); g.arc(x + ((y / 110) % 2) * 48, y, 9, 0, 7); g.fill(); }
+    g.fillStyle = "#6b4a2a"; g.fillRect(0, 330, 1024, 694); // washstand top (wood)
+    for (let y = 360; y < 1024; y += 70) { g.fillStyle = "rgba(60,36,18,0.45)"; g.fillRect(0, y, 1024, 5); }
+    for (let i = 0; i < 9; i++) { g.fillStyle = "rgba(140,100,60,0.25)"; g.fillRect((i * 173) % 1024, 380 + (i * 71) % 600, 160, 4); }
+    g.fillStyle = "#4a3018"; g.fillRect(0, 322, 1024, 14);
+    g.lineWidth = 10; g.strokeStyle = "#241726";
+    const cx = 512, top = 610, rx = 196, ry = 74, sideH = 92;
+    g.fillStyle = "rgba(0,0,0,0.3)"; g.beginPath(); g.ellipse(cx + 18, top + sideH + 18, rx + 10, ry, 0, 0, 7); g.fill(); // shadow
+    g.fillStyle = "#b8242a"; g.beginPath(); g.moveTo(cx - rx, top); g.lineTo(cx - rx, top + sideH); g.ellipse(cx, top + sideH, rx, ry, 0, Math.PI, 0, true); g.lineTo(cx + rx, top); g.closePath(); g.fill(); g.stroke(); // tin side
+    txt("SHOE POLISH", cx, top + sideH + 22, 40, "#f4e6c0", "Montserrat, Arial, sans-serif", 900);
+    g.fillStyle = "#d8343a"; g.beginPath(); g.ellipse(cx, top, rx, ry, 0, 0, 7); g.fill(); g.stroke(); // rim
+    g.fillStyle = "#141010"; g.beginPath(); g.ellipse(cx, top + 4, rx - 26, ry - 14, 0, 0, 7); g.fill(); // the black polish
+    g.fillStyle = "rgba(255,255,255,0.22)"; g.beginPath(); g.ellipse(cx - 60, top - 14, 70, 14, -0.15, 0, 7); g.fill();
+    // lid leaning behind the tin, label up
+    g.fillStyle = "#c0282c"; g.beginPath(); g.ellipse(395, 470, 118, 104, -0.25, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = "#e9c46a"; g.beginPath(); g.ellipse(395, 470, 80, 70, -0.25, 0, 7); g.fill();
+    txt("BLACK", 395, 470, 34, "#241726", "Montserrat, Arial, sans-serif", 900);
+    // hand from the top right: cream shirt sleeve, fist, index finger pointing down into the polish
+    const dip = Math.sin(Math.PI * Math.min(1, t * 1.25)), fy = 250 + 225 * dip; // fist centre y; fingertip = fy + 208
+    const fx = 548;
+    g.fillStyle = "#efe6d2"; g.beginPath(); g.moveTo(fx + 30, fy - 40); g.lineTo(fx + 150, fy - 60); g.lineTo(fx + 250, fy - 420); g.lineTo(fx + 110, fy - 440); g.closePath(); g.fill(); g.stroke(); // sleeve
+    g.fillStyle = "#d9cdb4"; g.beginPath(); g.moveTo(fx + 22, fy - 34); g.lineTo(fx + 156, fy - 58); g.lineTo(fx + 166, fy - 96); g.lineTo(fx + 36, fy - 76); g.closePath(); g.fill(); g.stroke(); // cuff
+    const sk = "#f2cfae";
+    g.fillStyle = sk; g.beginPath(); g.roundRect(fx - 52, fy + 40, 44, 168, 22); g.fill(); g.stroke(); // index finger
+    if (t > 0.42) { g.fillStyle = "#141010"; g.beginPath(); g.roundRect(fx - 50, fy + 150, 40, 56, 20); g.fill(); } // polish on the fingertip
+    g.fillStyle = sk; g.beginPath(); g.ellipse(fx + 36, fy + 10, 92, 78, -0.2, 0, 7); g.fill(); g.stroke(); // fist
+    g.lineWidth = 6; for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(fx + 4 + i * 30, fy + 50); g.lineTo(fx + 14 + i * 30, fy + 82); g.stroke(); } // knuckles
+    g.lineWidth = 10; g.fillStyle = sk; g.beginPath(); g.roundRect(fx - 46, fy - 34, 74, 40, 20); g.fill(); g.stroke(); // thumb
+    if (fy + 208 > top) { // fingertip below the rim line: redraw the front lip over it so the finger goes INTO the tin
+      g.lineWidth = 26; g.strokeStyle = "#d8343a"; g.beginPath(); g.ellipse(cx, top, rx - 13, ry - 7, 0, 0.15, Math.PI - 0.15); g.stroke();
+      g.lineWidth = 10; g.strokeStyle = "#241726"; g.beginPath(); g.ellipse(cx, top, rx, ry, 0, 0.1, Math.PI - 0.1); g.stroke();
+    }
   } else if (k === "stamp") { // rubber stamp slams onto a forged pass at t ~ 0.5
     paper(g, 170, 330, 680, 560, "#efe6cc"); txt("LAISSEZ-PASSER", 510, 420, 54); txt("Pte. DENIS SMITH", 510, 500, 42, "#1e2a5a", "'Permanent Marker', Georgia, serif");
     for (let i = 0; i < 6; i++) { g.fillStyle = "rgba(90,74,58,0.45)"; g.fillRect(230, 570 + i * 44, 520 - (i % 2) * 120, 6); }
@@ -327,7 +354,7 @@ export type WW1H = {
   trench: { night: THREE.Mesh; day: THREE.Mesh; flare: THREE.Mesh; burst: Puff[] }; nml: { helmets: THREE.Group; smoke: Puff[] };
   glows: THREE.Mesh[]; road: { fr: THREE.Group; so: THREE.Group; skyF: THREE.Mesh; skyS: THREE.Mesh; smoke: Puff[] };
   bus: THREE.Group; door: THREE.Group; rain: THREE.Mesh[]; rainT: THREE.Texture[];
-  bike: THREE.Group; ins: Flat; hair: Flat; bundle: THREE.Group;
+  bike: THREE.Group; ins: Flat; hair: Flat; bundle: THREE.Group; irChair: THREE.Group;
 };
 
 export const buildWW1 = (sets: THREE.Group[], kit: Kit, SX: number[], root: THREE.Object3D): WW1H => {
@@ -364,7 +391,8 @@ export const buildWW1 = (sets: THREE.Group[], kit: Kit, SX: number[], root: THRE
   for (const [x, z, h] of [[-5, -6, 2.2], [3.6, -9.5, 1.6], [-2, -12.5, 2.6], [8, -8, 1.8]] as const) stump(p, X + x, z, h);
   box(p, 34, 1.1, 0.8, lam({ map: rep(sandbags("ww1SBG", "#8a8a6a"), 12, 0.6) }), X, 0.55, -16.4); sandbagRow(p, X - 17, X + 17, 1.2, -16.2, "#8a8a6a");
   const helmets = new THREE.Group(); p.add(helmets);
-  for (let i = 0; i < 7; i++) { const hx = X - 4.2 + i * 1.35 + 0.3 * Math.sin(i * 3), hg = new THREE.Group(); hg.position.set(hx, 0, -16.7); helmets.add(hg);
+  // helmet line packed 0.75 m apart (fix 6b) so a vertical MED sees three of them; `germans: f0 | [f0, rise]`
+  for (let i = 0; i < 7; i++) { const hx = X - 2.25 + i * 0.75 + 0.08 * Math.sin(i * 3), hg = new THREE.Group(); hg.position.set(hx, 0, -16.7); helmets.add(hg);
     const dome = ball(hg, 0.17, col("#5a5e52"), 0, 0, 0); dome.scale.set(1, 0.85, 1.05); box(hg, 0.36, 0.03, 0.1, "#4a4e44", 0, -0.08, 0.14, { cast: false });
     put(hg, new THREE.ConeGeometry(0.035, 0.16, 6), col("#8a8e80"), 0, 0.2, 0); ball(hg, 0.14, col("#e0ac82"), 0, -0.2, 0.06); } // pickelhaube (cloth-covered) + face below the rim
   sandbagRow(p, X - 10, X + 10, 0.13, 1.2); // our own parapet edge, foreground
@@ -409,7 +437,10 @@ export const buildWW1 = (sets: THREE.Group[], kit: Kit, SX: number[], root: THRE
   box(p, 6.4, 0.12, 0.04, "#5a3e24", X, 0.5, -1.76, { cast: false });
   for (let i = 0; i < 9; i++) box(p, 0.22, 0.01, 0.3, "#efe6cc", X - 2.8 + i * 0.7, 0.585, -2.1 + 0.08 * Math.sin(i), { ry: 0.2 * Math.sin(i * 3), cast: false });
   cyl(p, 0.05, 0.06, 0.08, "#2a2430", X - 1.0, 0.62, -2.3); cyl(p, 0.05, 0.06, 0.08, "#2a2430", X + 1.4, 0.62, -2.3);
-  chair(p, X + 0.0, -0.9, "#5a3e24", Math.PI); // the witness chair
+  // the witness chair (fix 6b, h04 stills round 1): it stood at z -0.9 turned to the table, so its back hid Dorothy from every
+  // camera on the +z side. Now it faces the camera with its back BEHIND her (seat centre z -1.2, back z -1.4); dress
+  // `nochair: true` hides it for shots without her (general CU, officers, affidavit insert).
+  const irChair = chair(p, X + 0.0, -1.2, "#5a3e24", 0);
   // ======== 16 room ========
   p = sets[16]; X = SX[16];
   shell(p, X, 6, -2.8, 2.4, 2.8, texLam(wallpaper(), 6, 2.8), texLam(planksHD(), 3, 3, "#b88a5a"), "#6a4a2a");
@@ -535,7 +566,7 @@ export const buildWW1 = (sets: THREE.Group[], kit: Kit, SX: number[], root: THRE
   const hair = new Flat(root, 256, 256, 0.3, 0.3, true); hair.draw("h", (_p, g) => { g.strokeStyle = "#6b4528"; g.lineWidth = 7; g.lineCap = "round"; for (let i = 0; i < 9; i++) { g.beginPath(); const x = 40 + i * 22; g.moveTo(x, 30 + (i % 3) * 30); g.quadraticCurveTo(x + 20, 120, x - 6, 200 - (i % 2) * 30); g.stroke(); } });
   const bundle = new THREE.Group(); bundle.visible = false; root.add(bundle);
   { const b = ball(bundle, 0.2, col("#f0ebe0"), 0, 0.14, 0); b.scale.set(1.4, 0.7, 1); box(bundle, 0.1, 0.06, 0.32, "#8a7a4a", 0.2, 0.17, 0.08, { ry: 0.5 }); box(bundle, 0.04, 0.3, 0.06, "#c9b48a", 0, 0.14, 0, { cast: false }); }
-  return { trench: { night, day: dayS, flare, burst }, nml: { helmets, smoke }, glows, road: { fr, so, skyF, skyS, smoke: rsmoke }, bus, door, rain: rainM, rainT, bike, ins, hair, bundle };
+  return { trench: { night, day: dayS, flare, burst }, nml: { helmets, smoke }, glows, road: { fr, so, skyF, skyS, smoke: rsmoke }, bus, door, rain: rainM, rainT, bike, ins, hair, bundle, irChair };
 };
 
 type Dress = Record<string, unknown>;
@@ -556,10 +587,13 @@ export const updateWW1 = (h: WW1H, si: number, f: number, cam: THREE.Camera, d: 
     });
   }
   if (si === 12) {
-    const g0 = d.germans as number | undefined; const up = g0 === undefined ? 0 : ss((f - g0) / 6);
-    h.nml.helmets.children.forEach((c, i) => { c.position.y = 1.0 + 0.32 * up * (0.8 + 0.2 * Math.sin(i * 2)) + 0.01 * Math.sin(f / 6 + i); });
+    const gd = d.germans as number | [number, number] | undefined;
+    const g0 = Array.isArray(gd) ? gd[0] : gd, rise = Array.isArray(gd) ? gd[1] : 0.32;
+    const up = g0 === undefined ? 0 : ss((f - g0) / 6);
+    h.nml.helmets.children.forEach((c, i) => { c.position.y = 1.0 + rise * up * (0.8 + 0.2 * Math.sin(i * 2)) + 0.01 * Math.sin(f / 6 + i); });
     drift(h.nml.smoke, f, cam, true, 0.35);
   }
+  if (si === 15) h.irChair.visible = !d.nochair;
   if (si === 18) {
     const so = !!d.somme; h.road.fr.visible = !so; h.road.so.visible = so; h.road.skyF.visible = !so; h.road.skyS.visible = so;
     drift(h.road.smoke, f, cam, !!d.front || so, 0.45);

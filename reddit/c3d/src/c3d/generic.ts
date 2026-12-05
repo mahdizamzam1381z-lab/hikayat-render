@@ -18,8 +18,10 @@ import { CARD_K } from "./cardshade";
 import { buildBedroom, buildCabin, cabinNight, partyRedress, setWeddingBanner, coffeeBox, drawSlide, glowCard, BedroomH, CabinH, PartyH } from "./sets3";
 import { LINDA, VANESSA, PYRRHUS, hoplite, roman } from "./people";
 import { buildField, fieldUpdate, buildCoast, coastUpdate, Elephant, elephUpdate, FieldH, CoastH, ElephSpec } from "./sets_hist";
+import { buildWW1, updateWW1, WW1_INDEX, WW1H } from "./sets_ww1";
+import { DOROTHY, DOROTHY_SOL, DOROTHY_KHAKI, DOROTHY_SHIRT, DOROTHY_OLD, tommy, tommyCap, MEDIC, OFFICER_WW1, SERGEANT, DUNN, MP, gendarme, EDITOR, general, newsboy, londoner } from "./people";
 
-export const SET_INDEX: Record<string, number> = { party: 0, kitchen: 1, night: 2, car: 3, apt: 4, bakery: 5, driveway: 6, bedroom: 7, cabin: 8, field: 9, coast: 10 };
+export const SET_INDEX: Record<string, number> = { party: 0, kitchen: 1, night: 2, car: 3, apt: 4, bakery: 5, driveway: 6, bedroom: 7, cabin: 8, field: 9, coast: 10, ...WW1_INDEX };
 
 // ---------- arm presets (elbow e, hand h in head-heights from the shoulder, x outward) ----------
 export const ARMS: Record<string, ArmSpec> = {
@@ -119,12 +121,12 @@ export class World2 extends World {
   curSet = 0; envMax = 1; curDress: Record<string, unknown> | null = null;
   bedH!: BedroomH; cabH!: CabinH; partyH!: PartyH; clock: THREE.Mesh | null = null; logoMeshes: THREE.Mesh[] = []; lbMat!: THREE.Material; coffeeMat!: THREE.Material;
   drvCar: THREE.Group | null = null; xmas = new THREE.Group();
-  fieldH!: FieldH; coastH!: CoastH; elephs: Elephant[] = [];
+  fieldH!: FieldH; coastH!: CoastH; elephs: Elephant[] = []; ww1!: WW1H;
   slide!: THREE.Group; slideCv = document.createElement("canvas"); slideTex!: THREE.CanvasTexture; slideN = -1;
 
   constructor(kit: Kit) {
     super(kit);
-    for (let i = 4; i < 11; i++) { const g = new THREE.Group(); this.sets.push(g); this.root.add(g); }
+    for (let i = 4; i < 23; i++) { const g = new THREE.Group(); this.sets.push(g); this.root.add(g); }
     this.partyH = partyRedress(this.sets[0], kit, new Set(this.guests.flatMap((g) => [g.mesh, g.blob]))); // before the story-1 party boxes are added to set 0
     this.buildApt(this.sets[4], kit);
     this.buildBakery(this.sets[5], kit);
@@ -133,6 +135,7 @@ export class World2 extends World {
     this.cabH = buildCabin(this.sets[8], kit, SET_X[8]);
     this.fieldH = buildField(this.sets[9], kit, SET_X[9]);
     this.coastH = buildCoast(this.sets[10], kit, SET_X[10]);
+    this.ww1 = buildWW1(this.sets, kit, SET_X, this.root); // WWI pack: sets 11..22 (h04_lawrence)
     for (let i = 0; i < 3; i++) this.elephs.push(new Elephant(this.root));
     this.redressHandles();
     const A = this.root;
@@ -140,6 +143,16 @@ export class World2 extends World {
       sam: new Actor(A, SAM, 7), priya: new Actor(A, PRIYA, 8), kapoor: new Actor(A, KAPOOR, 9), walter: new Actor(A, WALTER, 4), linda: new Actor(A, LINDA, 10), vanessa: new Actor(A, VANESSA, 11), pyrrhus: new Actor(A, PYRRHUS, 21) };
     for (let i = 0; i < 12; i++) this.cast["h" + i] = new Actor(A, hoplite(i), 30 + i); // history pack: Epirote hoplites h0..h11
     for (let i = 0; i < 6; i++) this.cast["r" + i] = new Actor(A, roman(i), 50 + i);   // Roman legionaries r0..r5
+    // WWI pack (h04_lawrence, 2026-12-05): Dorothy in five looks, Tommies t0..t7 (+ caps tc0/tc1), medic, officer, sergeant,
+    // sapper Tom Dunn, MPs mp0/mp1, gendarmes ge0/ge1, editor, generals gen0..gen5 + staff officers so0..so5, newsboys nb0/nb1, Londoners ld0..ld3
+    Object.assign(this.cast, { dorothy: new Actor(A, DOROTHY, 61), dsol: new Actor(A, DOROTHY_SOL, 61), dkhaki: new Actor(A, DOROTHY_KHAKI, 61), dshirt: new Actor(A, DOROTHY_SHIRT, 61), dshirt2: new Actor(A, { ...DOROTHY_SHIRT, hairStyle: "short" }, 61),
+      dold: new Actor(A, DOROTHY_OLD, 61), medic: new Actor(A, MEDIC, 62), officer: new Actor(A, OFFICER_WW1, 63), sergeant: new Actor(A, SERGEANT, 64), dunn: new Actor(A, DUNN, 65),
+      mp0: new Actor(A, MP, 66), mp1: new Actor(A, { ...MP, moustache: undefined, skin: "#e0ac82" }, 67), ge0: new Actor(A, gendarme(0), 68), ge1: new Actor(A, gendarme(1), 69), editor: new Actor(A, EDITOR, 70) });
+    for (let i = 0; i < 8; i++) this.cast["t" + i] = new Actor(A, tommy(i), 71 + i);
+    for (let i = 0; i < 2; i++) this.cast["tc" + i] = new Actor(A, tommyCap(i), 71 + i);
+    for (let i = 0; i < 6; i++) { this.cast["gen" + i] = new Actor(A, general(i), 80 + i); this.cast["so" + i] = new Actor(A, general(i + 3, true), 86 + i); }
+    for (let i = 0; i < 2; i++) this.cast["nb" + i] = new Actor(A, newsboy(i), 92 + i);
+    for (let i = 0; i < 4; i++) this.cast["ld" + i] = new Actor(A, londoner(i), 94 + i);
     this.guests.forEach((g, i) => (this.cast["g" + i] = g));
     // phone + laptop with live screens
     this.phoneCv.width = 540; this.phoneCv.height = 1080; this.phoneTex = new THREE.CanvasTexture(this.phoneCv); this.phoneTex.colorSpace = THREE.SRGBColorSpace; this.phoneTex.anisotropy = 8;
@@ -367,6 +380,7 @@ export class World2 extends World {
     if (si === 9) fieldUpdate(this.fieldH, f, cam, dd.smoke !== false, (dd.ranks as number) ?? 0);
     if (si === 10) coastUpdate(this.coastH, f);
     elephUpdate(this.elephs, dd.eleph as ElephSpec[] | undefined, f, cam, cx);
+    updateWW1(this.ww1, si, f, cam, dd, cx); // WWI pack set animation + generic dress props (bike, insert card, hair, bundle)
     if ((S.dress as Record<string, unknown> | undefined)?.bare) { // branding cut-outs: characters only on flat green
       const keep = new Set<THREE.Object3D>(); for (const a of Object.values(this.cast)) { keep.add((a as any).mesh); }
       for (const st of this.sets) for (const c of st.children) if (!keep.has(c) && !(c as THREE.Light).isLight) c.visible = false;
@@ -409,7 +423,7 @@ export class World2 extends World {
       const ax = a.x ?? 0, az = a.z ?? 0, bx = b.x ?? ax, bz = b.z ?? az;
       x = lerp(ax, bx, e); z = lerp(az, bz, e);
       const dist = Math.hypot(bx - ax, bz - az) * e;
-      walking = t > 0 && t < 1; phase = dist / 1.3;
+      walking = t > 0 && t < 1 && !b.ride; phase = dist / 1.3;
       const right = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion);
       dirX = (bx - ax) * right.x + (bz - az) * right.z;
     }
@@ -439,13 +453,16 @@ export class World2 extends World {
       return { ...target, e, h: [h[0] + idle[0], h[1] + idle[1]], hold: hp as Hold | undefined };
     };
     const talkW = spec.talk?.some(([a, b]) => f >= a && f <= b) ? Math.min(1, Math.pow(STORY.env[f] ?? 0, 0.8)) : 0;
-    const lean = cur.lean ?? 0;
+    let lean = cur.lean ?? 0, tiltK = cur.tilt ?? 0, yK = cur.y ?? 0;
+    if (nxt && nxt.tw && i + 1 < st.length) { // tween lean / tilt toward the next key (collapse, slump)
+      const t = ss((f - st[i].f) / Math.max(1, st[i + 1].f - st[i].f)); lean = lerp(lean, st[i + 1].lean ?? lean, t); tiltK = lerp(tiltK, st[i + 1].tilt ?? tiltK, t); yK = lerp(yK, st[i + 1].y ?? yK, t);
+    }
     const o: FrontOpts = {
       mode: walking ? "stroll" : (cur.mode ?? "stand"), phase, expr: (cur.expr ?? "soft") as Expr,
       facing: walking ? (dirX > 0 ? 1 : -1) : (cur.facing ?? 0), look, blink: lidAt(f, seed, swaps), talk: talkW,
-      headTilt: (cur.tilt ?? 0) + 1.3 * Math.sin(f / 31 + seed * 0.9), armL: arm("armL", "holdL"), armR: arm("armR", "holdR"), cross: cur.cross,
+      headTilt: tiltK + 1.3 * Math.sin(f / 31 + seed * 0.9), armL: arm("armL", "holdL"), armR: arm("armR", "holdR"), cross: cur.cross,
     };
-    A.pose(cam, this.sun, { x: cx + x, y: cur.y ?? 0, z, scale: cur.scale ?? 1, blob: spec.blob ?? (cur.mode !== "sit"), sy, lean }, o);
+    A.pose(cam, this.sun, { x: cx + x, y: yK, z, scale: cur.scale ?? 1, blob: spec.blob ?? (cur.mode !== "sit"), sy, lean }, o);
   }
 
   prop(pr: PropSpec, f: number, cam: THREE.PerspectiveCamera, cx: number) {

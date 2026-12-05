@@ -12,7 +12,7 @@ export const SHOTS: { id: number; a: number; b: number; light: Light; set: numbe
   { id: 4, a: 719, b: 789, light: "night", set: 2 },  // Nora alone at night, table for two
   { id: 5, a: 789, b: 888, light: "car", set: 3 },    // car insert: hotel receipt under the seat
 ];
-export const SET_X = [0, 60, 120, 180, 240, 300, 360, 420, 480, 540, 600]; // 9 = field, 10 = coast (history pack) // 6 = driveway (story 2), 7 = bedroom, 8 = lake cabin (story 3)
+export const SET_X = [0, 60, 120, 180, 240, 300, 360, 420, 480, 540, 600, 660, 720, 780, 840, 900, 960, 1020, 1080, 1140, 1200, 1260, 1320]; // 11..22 = WWI pack (h04_lawrence, sets_ww1.ts) // 9 = field, 10 = coast (history pack) // 6 = driveway (story 2), 7 = bedroom, 8 = lake cabin (story 3)
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -108,5 +108,8 @@ export const flashAt = (f: number) => {
 
 const NIGHT: GradeParams = { ky: [0, 0.075, 0.22, 0.5, 0.76, 0.9, 1], sat: [1.0, 1.05, 1.0], tintS: [0.035, -0.006], tintM: [0.012, 0], tintH: [-0.006, 0.004], vig: [0.32, 0.32] };
 const MEMORY: GradeParams = { ...GRADES.golden, sat: [0.92, 1.0, 1.05], tintS: [0.012, 0.012], tintM: [-0.012, 0.014], vig: [0.3, 0.36] };
-export const GRADE_BY_NAME: Record<string, GradeParams> = { day: GRADES.day, golden: GRADES.golden, memory: MEMORY, night: NIGHT };
+// WWI pack (2026-12-05): ww1 = muted khaki/mud day (sat down, warm shadows); cold = blue night / rain (loop open + close)
+const WW1: GradeParams = { ky: [0, 0.09, 0.26, 0.56, 0.8, 0.93, 1], sat: [0.82, 0.86, 0.9], tintS: [0.012, 0.01], tintM: [-0.006, 0.008], tintH: [-0.01, 0.006], vig: [0.26, 0.38] };
+const COLD: GradeParams = { ky: [0, 0.08, 0.22, 0.5, 0.76, 0.9, 1], sat: [0.95, 0.95, 0.92], tintS: [0.045, -0.012], tintM: [0.018, -0.004], tintH: [-0.004, 0.002], vig: [0.34, 0.32] };
+export const GRADE_BY_NAME: Record<string, GradeParams> = { day: GRADES.day, golden: GRADES.golden, memory: MEMORY, night: NIGHT, ww1: WW1, cold: COLD };
 export const GRADE_OF: Record<number, GradeParams> = { 0: GRADES.day, 1: GRADES.day, 2: GRADES.day, 3: MEMORY, 4: NIGHT, 5: GRADES.day };

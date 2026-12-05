@@ -11,6 +11,7 @@ import ep02_story3 from "../../story/ep02_story3.json";
 import s00_test from "../../story/s00_test.json"; // Short3D vertical engine test (2026-12-04)
 import s01_style from "../../story/s01_style.json"; // Short3D Squire-pace style test, silent (2026-12-04)
 import h03_pyrrhus10 from "../../story/h03_pyrrhus10.json"; // history Short: Pyrrhus, first 10 s (2026-12-04)
+import h04_lawrence from "../../story/h04_lawrence.json"; // history Short: Dorothy Lawrence 1915, full 73 s (2026-12-05)
 import type { ArmSpec, Expr, Hold } from "./toon";
 
 export type V3 = [number, number, number];
@@ -19,6 +20,8 @@ export type ActorKey = {
   f: number; x?: number; z?: number; y?: number; walk?: boolean; expr?: Expr; facing?: -1 | 0 | 1; look?: number; tilt?: number;
   armL?: string | ArmSpec | null; armR?: string | ArmSpec | null; holdL?: Hold | null; holdR?: Hold | null; cross?: boolean;
   mode?: "stand" | "sit"; lean?: number; scale?: number; hide?: boolean; take?: number;
+  /** WWI pack: ride = keep mode (sit on a bicycle) while a walk key moves the actor; tw = tween lean/tilt from the previous key */
+  ride?: boolean; tw?: boolean;
 };
 export type ActorSpec = { who: string; keys: ActorKey[]; talk?: [number, number][]; blob?: boolean };
 export type ScreenRow = { f: number; t: string; s: string };
@@ -35,11 +38,13 @@ export type Story = {
   phrases: { w: [string, number, number][] }[]; env: number[];
   /** whip-pan cuts: [cut frame, direction +1 right / -1 left]; horizontal motion blur peaks on the cut */
   whips?: [number, number][];
+  /** zoom-dissolves (WWI pack): [cut frame, half-length in frames]; the picture scales up into the cut and settles after it (pair with a dip) */
+  zooms?: [number, number][];
 };
 // story is chosen by the input prop {"story":"story2"|"story3"} (default story1, so story 1 renders exactly as before).
 // Each story JSON names its own voice in public/: story1 voice.wav (= voice_story1.wav), story2 voice_story2.wav, story3 voice_story3.wav
 // ep02 (2026-12-04): {"story":"ep02_story1"|"ep02_story2"|"ep02_story3"}, voices public/voice_ep02_storyN.wav
-const STORIES: Record<string, unknown> = { story1, story2, story3, lineup, ep02_story1, ep02_story2, ep02_story3, s00_test, s01_style, h03_pyrrhus10 };
+const STORIES: Record<string, unknown> = { story1, story2, story3, lineup, ep02_story1, ep02_story2, ep02_story3, s00_test, s01_style, h03_pyrrhus10, h04_lawrence };
 const KEY = String((getInputProps() as { story?: string }).story ?? "story1");
 export const STORY = (STORIES[KEY] ?? story1) as unknown as Story;
 export const shotOf = (f: number): Shot | null => {

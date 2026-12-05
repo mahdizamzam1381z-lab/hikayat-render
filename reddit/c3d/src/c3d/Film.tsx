@@ -45,6 +45,12 @@ const whipAt = (f: number): number => {
   for (const [c] of STORY.whips ?? []) { const d = Math.abs(f + 0.5 - c); if (d < 4.5) w = Math.max(w, 1 - d / 4.5); }
   return w;
 };
+/** zoom-dissolve scale around a cut: grows into the cut, settles after it */
+const zoomAt = (f: number): number => {
+  let z = 1;
+  for (const [c, n] of STORY.zooms ?? []) { const d = f + 0.5 - c; if (Math.abs(d) < n) z = Math.max(z, 1 + 0.16 * ss(1 - Math.abs(d) / n)); }
+  return z;
+};
 const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 
 const useKit = () => {
@@ -107,6 +113,7 @@ export const Film: React.FC = () => {
   const fl = flashAt(f);
   const [dp, dc] = dipAt(f);
   const wb = whipAt(f);
+  const zm = zoomAt(f);
   return (
     <AbsoluteFill style={{ background: "#20202a" }}>
       {wb > 0 && (
@@ -114,7 +121,7 @@ export const Film: React.FC = () => {
           <filter id={`whip${f}`} x="-10%" y="0%" width="120%" height="100%"><feGaussianBlur stdDeviation={`${(wb * wb * 0.06 * width).toFixed(1)} 0`} edgeMode="duplicate" /></filter>
         </svg>
       )}
-      <AbsoluteFill style={wb > 0 ? { filter: `url(#whip${f})` } : undefined}>
+      <AbsoluteFill style={{ ...(wb > 0 ? { filter: `url(#whip${f})` } : {}), ...(zm > 1 ? { transform: `scale(${zm.toFixed(4)})` } : {}) }}>
       {kit ? (
         <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, stencil: false, preserveDrawingBuffer: true, toneMappingExposure: 1.0 }}
           camera={{ fov: 35, near: 0.05, far: 600 }}>

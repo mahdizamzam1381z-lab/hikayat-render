@@ -146,3 +146,35 @@ export const roman = (v = 0): Outfit => ({
   jacket: "#b8322e", pants: "#5a3a2a", boots: "#4a3020", hat: "helm_roman", crest: v % 2 ? "#1f1a1a" : "#a3242c",
   skin: ["#e0ac82", "#d9a27a", "#f0c8a6"][v % 3], shield: "scutum", shieldCol: "#a8282c", emblem: "#f0d27a", spear: true,
 });
+
+// ---------- WWI pack (2026-12-05, h04_lawrence: Dorothy Lawrence 1915) ----------
+// British khaki service dress, Brodie steel helmet, puttees, pale webbing; French gendarmes in dark-blue kepis; red-capped
+// military police; staff officers with red collar tabs + red cap bands. Fixed designs from now on.
+const KHAKI = "#8a7a4a", KHAKI_D = "#6f6338", PUTTEE = "#7a6c42", WEB = "#c2b48a";
+const tommyBase: Outfit = { jacket: KHAKI, pants: KHAKI_D, boots: "#3a2a20", hat: "brodie", cap: "#6f6c48", puttees: PUTTEE, belt: WEB, buttons: "#c9a24a" };
+/** Dorothy Lawrence, civilian 1915: navy-blue ankle-length skirt, cream blouse jacket, brown hair pinned up in a bun */
+export const DOROTHY: Outfit = { jacket: "#e8dcc4", dress: "#2f3d5c", pants: "#2f3d5c", boots: "#3a2a24", hat: "hair", hair: "#6b4528", hairStyle: "bun", skin: "#f6d8bc", buttons: "#8a6a4a" };
+/** Dorothy as "Private Denis Smith": khaki, Brodie helmet, puttees (slight build: no webbing) */
+export const DOROTHY_SOL: Outfit = { ...tommyBase, belt: null, skin: "#efcfb0" };
+/** Dorothy in khaki, helmet off: cropped brown hair (after the cut) */
+export const DOROTHY_KHAKI: Outfit = { ...DOROTHY_SOL, hat: "hair", hair: "#6b4528", hairStyle: "short" };
+/** Dorothy dressing in the lodging room: cream shirt over khaki trousers, hair still up */
+export const DOROTHY_SHIRT: Outfit = { jacket: "#efe6d2", pants: KHAKI_D, boots: "#3a2a24", hat: "hair", hair: "#6b4528", hairStyle: "bun", skin: "#f6d8bc", buttons: "#c9b48a" };
+/** Dorothy in 1925: grey institution dress, greying bun */
+export const DOROTHY_OLD: Outfit = { jacket: "#9a9aa4", dress: "#7c7c88", pants: "#7c7c88", boots: "#3a3434", hat: "hair", hair: "#8a7a6a", hairStyle: "bun", skin: "#ecd2bc" };
+export const tommy = (v = 0, extra: Partial<Outfit> = {}): Outfit => ({ ...tommyBase, skin: ["#f0c8a6", "#e0ac82", "#f5d2b0", "#d9a27a"][v % 4], moustache: v % 3 === 1 ? "#5a3a26" : undefined, rifle: v % 2 === 0, ...extra });
+/** off-duty Tommy (Paris): soft khaki peaked cap, no webbing */
+export const tommyCap = (v = 0): Outfit => ({ ...tommy(v), hat: "peaked", cap: KHAKI, capBand: KHAKI_D, belt: null, rifle: false });
+export const MEDIC: Outfit = { ...tommyBase, armband: true, belt: null, skin: "#f0c8a6", moustache: "#6a4a2a" };
+export const OFFICER_WW1: Outfit = { jacket: "#9a8656", pants: "#b8a77a", boots: "#4a2e1e", hat: "peaked", cap: "#9a8656", capBand: "#7a6a40", belt: "#6b3f24", buttons: "#d9b25a", moustache: "#4a3020", skin: "#f0c8a6", puttees: "#4a2e1e" };
+export const SERGEANT: Outfit = { ...tommyBase, hat: "peaked", cap: KHAKI, capBand: KHAKI_D, moustache: "#3a2a20", build: "stout", skin: "#e8b48e" };
+export const DUNN: Outfit = { ...tommyBase, skin: "#e9b98e", moustache: "#7a4a2a", belt: WEB, rifle: false };
+export const MP: Outfit = { ...tommyBase, hat: "peaked", cap: "#c0282c", capBand: KHAKI_D, belt: "#ece6d4", armband: false, skin: "#f0c8a6", moustache: "#3a2a20" };
+export const gendarme = (v = 0): Outfit => ({ jacket: "#2a3350", pants: "#1f2538", boots: "#1a1414", hat: "kepi", cap: "#1d2033", capBand: "#c9ccd2", belt: "#e9e4d6", buttons: "#d9dde0", moustache: v ? "#2a201c" : "#6a4a2a", skin: v ? "#e0ac82" : "#f0c8a6", build: v ? "stout" : "adult" });
+export const EDITOR: Outfit = { jacket: "#4a3a3a", inner: "#f4efe4", style: "blazer", pants: "#3a3434", boots: "#2a1a1a", hat: "hair", hair: "#cfcfd6", hairStyle: "bald", moustache: "#cfcfd6", glasses: true, skin: "#f0c8a6", build: "stout" };
+/** general / staff officer v: red tabs + red cap band; caps off at the table (grey or bald), heavy moustaches */
+export const general = (v = 0, cap = false): Outfit => ({ ...OFFICER_WW1, tabs: "#c0282c", capBand: "#c0282c", hat: cap ? "peaked" : "hair", hair: ["#d6d6dc", "#9a9aa4", "#5a4a3a", "#cfcfd6", "#3a2a20", "#b8b0a0"][v % 6],
+  hairStyle: v % 3 === 0 ? "bald" : "short", moustache: ["#e6e6ea", "#8a8a94", "#4a3020", "#dcdce2", "#2a201c", "#a8a090"][v % 6], skin: ["#f0c8a6", "#f5d2b0", "#e9b98e", "#f6d6bc"][v % 4], build: v % 2 ? "adult" : "stout" });
+export const newsboy = (v = 0): Outfit => ({ jacket: v ? "#6a5a4a" : "#4a5a6a", pants: "#3a3434", boots: "#2a1a1a", hat: "cap", cap: v ? "#4a4038" : "#5a5248", build: "kid", skin: v ? "#f0c8a6" : "#e9b98e" });
+export const londoner = (v = 0): Outfit => v % 2 ? { jacket: "#5a4a5a", dress: "#4a3a4a", pants: "#4a3a4a", boots: "#2a1a1a", hat: "bonnet", skin: "#f5d2b0" }
+  : { jacket: "#2e2a36", pants: "#3a3434", boots: "#1a1414", hat: "tophat", moustache: "#4a3020", skin: "#f0c8a6" };

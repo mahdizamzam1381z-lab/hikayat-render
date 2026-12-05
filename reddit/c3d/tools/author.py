@@ -11,7 +11,10 @@ import json, math, re, wave, struct
 import numpy as np
 
 FPS = 30
-SET_X = {"party": 0, "kitchen": 60, "night": 120, "car": 180, "apt": 240, "bakery": 300, "driveway": 360, "bedroom": 420, "cabin": 480, "field": 540, "coast": 600}
+SET_X = {"party": 0, "kitchen": 60, "night": 120, "car": 180, "apt": 240, "bakery": 300, "driveway": 360, "bedroom": 420, "cabin": 480, "field": 540, "coast": 600,
+         # WWI pack (h04_lawrence, src/c3d/sets_ww1.ts): two names may share one set (light/dress differ)
+         "trench_night": 660, "trench_day": 660, "no_mans_land": 720, "dugout": 780, "tunnel": 840, "interrogation": 900, "room": 960,
+         "haystack_night": 1020, "french_road": 1080, "somme_road": 1080, "paris_cafe": 1140, "london_street": 1200, "news_office": 1260, "asylum": 1320}
 HEAD = {"stand": 1.44, "sit": 0.86, "kid": 1.07}
 LEAD = 2  # reactions land 2 f before their word
 
@@ -68,6 +71,7 @@ def envelope(wav_path, frames):
     if not np.any(a):
         return [0.0] * frames  # silent track (no-voice Shorts)
     hop = sr / FPS
+    a = np.concatenate([a, np.zeros(max(0, int(frames * hop) + 1 - len(a)), np.float32)])  # story may run past the end of the voice
     rms = np.array([np.sqrt(np.mean(a[int(i * hop):int((i + 1) * hop)] ** 2) + 1e-9) for i in range(frames)])
     ref = np.percentile(rms[rms > np.percentile(rms, 40)], 90)
     e = np.clip((rms / ref - 0.08) / 0.92, 0, 1)
@@ -155,6 +159,14 @@ def move(k, kind="creep", amt=1.0):
         p = p + np.array([0, 0.18 * amt, 0])
     elif kind == "snap":
         p = p + f * d * 0.35 * amt; fov = fov * 0.9
+    elif kind == "punch":  # punch-in: fast push + lens tighten (use with a short shot; eased keys make it land hard)
+        p = p + f * d * 0.22 * amt; fov = fov * 0.88
+    elif kind == "static":  # locked-off: a barely visible creep so the frame never freezes
+        p = p + f * d * 0.012 * amt
+    elif kind == "drift":  # handheld-ish sideways drift + slight push
+        p = p + r * 0.12 * amt + f * d * 0.03 * amt; l = l + r * 0.06 * amt
+    elif kind in ("dutch", "shake"):  # camera roll / kicks are added by the caller; the move itself is a small push
+        p = p + f * d * 0.06 * amt
     return {"p": [round(float(x), 4) for x in p], "l": [round(float(x), 4) for x in l], "fov": round(fov, 2)}
 
 

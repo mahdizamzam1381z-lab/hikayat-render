@@ -16,9 +16,10 @@ import { drawPhone, drawLaptop, screenKey } from "./screens";
 import { TONE, CHAR } from "./shade";
 import { CARD_K } from "./cardshade";
 import { buildBedroom, buildCabin, cabinNight, partyRedress, setWeddingBanner, coffeeBox, drawSlide, glowCard, BedroomH, CabinH, PartyH } from "./sets3";
-import { LINDA, VANESSA } from "./people";
+import { LINDA, VANESSA, PYRRHUS, hoplite, roman } from "./people";
+import { buildField, fieldUpdate, buildCoast, coastUpdate, Elephant, elephUpdate, FieldH, CoastH, ElephSpec } from "./sets_hist";
 
-export const SET_INDEX: Record<string, number> = { party: 0, kitchen: 1, night: 2, car: 3, apt: 4, bakery: 5, driveway: 6, bedroom: 7, cabin: 8 };
+export const SET_INDEX: Record<string, number> = { party: 0, kitchen: 1, night: 2, car: 3, apt: 4, bakery: 5, driveway: 6, bedroom: 7, cabin: 8, field: 9, coast: 10 };
 
 // ---------- arm presets (elbow e, hand h in head-heights from the shoulder, x outward) ----------
 export const ARMS: Record<string, ArmSpec> = {
@@ -65,6 +66,9 @@ LP.bedNight = { dir: [-0.2, 0.6, 0.75], lit: [0.48, 0.52, 0.8], shade: [0.05, 0.
 LP.garage = { dir: [-0.2, 0.9, 0.4], lit: [0.92, 0.9, 0.82], shade: [0.16, 0.17, 0.26], lift: [0.03, 0.04, 0.09], lambert: 0.4, term: 0.2, sat: 0.9, charTint: [0.9, 0.9, 0.9], charShade: 0.78, gain: 0.82, bounce: [0, 0, 0] };
 // story 3 (2026-12-04): soft morning bedroom, cool hospital white
 LP.morning = { dir: [0.55, 0.6, 0.6], lit: [1.45, 1.32, 1.12], shade: [0.4, 0.38, 0.52], lift: [0.05, 0.05, 0.1], lambert: 0.35, term: 0.18, sat: 1.0, charTint: [1, 0.95, 0.9], charShade: 0.85, gain: 1.0, bounce: [0.02, 0.01, 0] };
+// history pack (2026-12-04): low warm battlefield dusk, bright Mediterranean morning
+LP.dusk = { dir: [0.75, 0.32, 0.45], lit: [1.7, 1.18, 0.72], shade: [0.3, 0.22, 0.38], lift: [0.06, 0.04, 0.09], lambert: 0.4, term: 0.15, sat: 1.04, charTint: [1, 0.86, 0.72], charShade: 0.8, gain: 1.0, bounce: [0.05, 0.02, 0] };
+LP.seaday = { dir: [-0.5, 0.75, 0.5], lit: [1.6, 1.52, 1.36], shade: [0.42, 0.44, 0.58], lift: [0.05, 0.06, 0.11], lambert: 0.35, term: 0.2, sat: 1.08, charTint: [1, 0.97, 0.92], charShade: 0.87, gain: 1.04, bounce: [0.02, 0.02, 0] };
 LP.hospital = { dir: [0.2, 0.9, 0.5], lit: [1.38, 1.42, 1.44], shade: [0.42, 0.46, 0.54], lift: [0.05, 0.06, 0.1], lambert: 0.32, term: 0.2, sat: 0.9, charTint: [0.97, 0.98, 1.0], charShade: 0.86, gain: 0.98, bounce: [0, 0, 0] };
 
 // ---------- painted textures for the new sets ----------
@@ -115,21 +119,27 @@ export class World2 extends World {
   curSet = 0; envMax = 1; curDress: Record<string, unknown> | null = null;
   bedH!: BedroomH; cabH!: CabinH; partyH!: PartyH; clock: THREE.Mesh | null = null; logoMeshes: THREE.Mesh[] = []; lbMat!: THREE.Material; coffeeMat!: THREE.Material;
   drvCar: THREE.Group | null = null; xmas = new THREE.Group();
+  fieldH!: FieldH; coastH!: CoastH; elephs: Elephant[] = [];
   slide!: THREE.Group; slideCv = document.createElement("canvas"); slideTex!: THREE.CanvasTexture; slideN = -1;
 
   constructor(kit: Kit) {
     super(kit);
-    for (let i = 4; i < 9; i++) { const g = new THREE.Group(); this.sets.push(g); this.root.add(g); }
+    for (let i = 4; i < 11; i++) { const g = new THREE.Group(); this.sets.push(g); this.root.add(g); }
     this.partyH = partyRedress(this.sets[0], kit, new Set(this.guests.flatMap((g) => [g.mesh, g.blob]))); // before the story-1 party boxes are added to set 0
     this.buildApt(this.sets[4], kit);
     this.buildBakery(this.sets[5], kit);
     this.buildDriveway(this.sets[6], kit);
     this.bedH = buildBedroom(this.sets[7], kit, SET_X[7]);
     this.cabH = buildCabin(this.sets[8], kit, SET_X[8]);
+    this.fieldH = buildField(this.sets[9], kit, SET_X[9]);
+    this.coastH = buildCoast(this.sets[10], kit, SET_X[10]);
+    for (let i = 0; i < 3; i++) this.elephs.push(new Elephant(this.root));
     this.redressHandles();
     const A = this.root;
     this.cast = { nora: this.nora, derek: this.derek, tessa: this.tessa, baby: this.baby,
-      sam: new Actor(A, SAM, 7), priya: new Actor(A, PRIYA, 8), kapoor: new Actor(A, KAPOOR, 9), walter: new Actor(A, WALTER, 4), linda: new Actor(A, LINDA, 10), vanessa: new Actor(A, VANESSA, 11) };
+      sam: new Actor(A, SAM, 7), priya: new Actor(A, PRIYA, 8), kapoor: new Actor(A, KAPOOR, 9), walter: new Actor(A, WALTER, 4), linda: new Actor(A, LINDA, 10), vanessa: new Actor(A, VANESSA, 11), pyrrhus: new Actor(A, PYRRHUS, 21) };
+    for (let i = 0; i < 12; i++) this.cast["h" + i] = new Actor(A, hoplite(i), 30 + i); // history pack: Epirote hoplites h0..h11
+    for (let i = 0; i < 6; i++) this.cast["r" + i] = new Actor(A, roman(i), 50 + i);   // Roman legionaries r0..r5
     this.guests.forEach((g, i) => (this.cast["g" + i] = g));
     // phone + laptop with live screens
     this.phoneCv.width = 540; this.phoneCv.height = 1080; this.phoneTex = new THREE.CanvasTexture(this.phoneCv); this.phoneTex.colorSpace = THREE.SRGBColorSpace; this.phoneTex.anisotropy = 8;
@@ -353,6 +363,10 @@ export class World2 extends World {
     for (const a of S.actors) this.act(a, f, cam, cx);
     for (const pr of S.props ?? []) this.prop(pr, f, cam, cx);
     this.dress(S.dress ?? {}, f);
+    const dd = (S.dress ?? {}) as Record<string, unknown>;
+    if (si === 9) fieldUpdate(this.fieldH, f, cam, dd.smoke !== false, (dd.ranks as number) ?? 0);
+    if (si === 10) coastUpdate(this.coastH, f);
+    elephUpdate(this.elephs, dd.eleph as ElephSpec[] | undefined, f, cam, cx);
     if ((S.dress as Record<string, unknown> | undefined)?.bare) { // branding cut-outs: characters only on flat green
       const keep = new Set<THREE.Object3D>(); for (const a of Object.values(this.cast)) { keep.add((a as any).mesh); }
       for (const st of this.sets) for (const c of st.children) if (!keep.has(c) && !(c as THREE.Light).isLight) c.visible = false;

@@ -1,0 +1,25 @@
+{"fps":30,"voice":"../reddit/episodes/shorts/h03_pyrrhus10/voice/voice_paced.wav","out_wav":"../reddit/episodes/shorts/h03_pyrrhus10/voice/../sfx_h03_pyrrhus10.wav","out_csv":"../reddit/episodes/shorts/h03_pyrrhus10/voice/../sfx_h03_pyrrhus10_cues.csv","duck_bed_db":5,"duck_cue_db":1.5,
+"beds":[
+ {"a":0,"b":58,"s":"raw:h_cheer","rms":-31,"src":1.0,"fi":0.05,"fo":0.5,"note":"phalanx victory roar"},
+ {"a":0,"b":58,"s":"raw:h_men_yell_swords","rms":-38,"src":2.0,"fi":0.05,"fo":0.4,"note":"battle still raging nearby"},
+ {"a":32,"b":58,"s":"raw:h_crowd_fight_out","rms":-36,"src":1.5,"fi":0.1,"fo":0.3,"note":"Romans breaking and running"},
+ {"a":58,"b":198,"s":"raw:h_crowd_fight_out","rms":-46,"src":6.0,"lp":900,"fi":0.3,"fo":0.4,"note":"distant aftermath, muffled (dread)"},
+ {"a":200,"b":300,"s":"raw:h_surf","rms":-33,"src":3.0,"fi":0.15,"fo":0.4,"note":"Italian beach surf"}
+],
+"cues":[
+ {"f":0,"s":"raw:h_war_horn","src":0.18,"dur":2.2,"peak":-11,"fo":0.9,"note":"victory horn"},
+ {"f":6,"s":"raw:h_sword_clash","src":0.0,"dur":0.9,"peak":-15,"fo":0.3,"note":"sword raised"},
+ {"f":32,"s":"raw:h_whoosh","src":0.0,"dur":0.49,"peak":-17,"lead":0.2,"note":"cut to fleeing Romans"},
+ {"f":58,"s":"raw:h_whoosh_deep","src":0.1,"dur":1.0,"peak":-12,"lead":0.25,"fo":0.4,"note":"whip-pan right"},
+ {"f":66,"s":"raw:h_heartbeat","src":0.0,"dur":3.4,"peak":-11,"fo":0.4,"lp":1200,"note":"heartbeat on 'terrified' through the punch-in"},
+ {"f":76,"s":"raw:h_whoosh","src":0.0,"dur":0.49,"peak":-20,"lead":0.2,"note":"punch-in"},
+ {"f":96,"s":"raw:h_whoosh","src":0.0,"dur":0.49,"peak":-21,"lead":0.2,"note":"cut over shoulder"},
+ {"f":141,"s":"raw:h_whoosh","src":0.0,"dur":0.49,"peak":-18,"lead":0.2,"note":"cut to high wide"},
+ {"f":171,"s":"raw:h_whoosh_deep","src":0.1,"dur":1.0,"peak":-12,"lead":0.25,"fo":0.4,"note":"whip-pan left"},
+ {"f":172,"s":"raw:h_war_drum","src":0.0,"dur":0.7,"peak":-11,"fo":0.4,"note":"drum boom on 'army' (alone)"},
+ {"f":200,"s":"raw:h_whoosh_deep","src":0.1,"dur":1.2,"peak":-13,"lead":0.3,"fo":0.5,"note":"white flash to the coast"},
+ {"f":204,"s":"raw:h_war_horn","src":0.18,"dur":2.0,"peak":-24,"lp":2500,"fo":0.8,"note":"distant fleet horn"},
+ {"f":240,"s":"raw:h_whoosh","src":0.0,"dur":0.49,"peak":-19,"lead":0.2,"note":"cut to elephant"},
+ {"f":250,"s":"raw:h_elephant_angry","src":0.65,"dur":2.6,"peak":-7,"fo":0.6,"note":"war elephant trumpets"},
+ {"f":282,"s":"raw:h_elephant","src":0.05,"dur":0.6,"peak":-16,"fo":0.3,"note":"second elephant growl"}
+]}

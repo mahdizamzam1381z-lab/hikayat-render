@@ -23,7 +23,9 @@ _cache = {}
 def load(name):
     if name in _cache: return _cache[name]
     lib, fn = name.split(':')
-    x, sr = sf.read(os.path.join(LIBS[lib], fn + '.wav'), always_2d=True)
+    fp = os.path.join(LIBS[lib], fn + '.wav')
+    if not os.path.exists(fp): fp = fp[:-4] + '.flac'  # the library is stored as FLAC
+    x, sr = sf.read(fp, always_2d=True)
     if sr != SR:
         raise SystemExit(f'{name}: expected {SR} Hz, got {sr}')
     if x.shape[1] == 1: x = np.repeat(x, 2, 1)

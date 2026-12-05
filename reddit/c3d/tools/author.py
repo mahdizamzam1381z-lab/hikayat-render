@@ -11,7 +11,7 @@ import json, math, re, wave, struct
 import numpy as np
 
 FPS = 30
-SET_X = {"party": 0, "kitchen": 60, "night": 120, "car": 180, "apt": 240, "bakery": 300, "driveway": 360, "bedroom": 420, "cabin": 480}
+SET_X = {"party": 0, "kitchen": 60, "night": 120, "car": 180, "apt": 240, "bakery": 300, "driveway": 360, "bedroom": 420, "cabin": 480, "field": 540, "coast": 600}
 HEAD = {"stand": 1.44, "sit": 0.86, "kid": 1.07}
 LEAD = 2  # reactions land 2 f before their word
 

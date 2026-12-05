@@ -131,3 +131,18 @@ export const drawHand = (p: Pen, pinch: number) => {
   p.stroke([[cx - 40, cy - 40], [cx + 10, cy - 50]], 6, "#e5b896");
   void INK;
 };
+
+// ---------- history pack (2026-12-04, Squire-style Shorts; first story: Pyrrhus of Epirus) ----------
+// PYRRHUS: bronze muscle cuirass, crimson cape, Thracian helmet with a tall white crest, dark beard. Fixed design from now on.
+export const PYRRHUS: Outfit = { jacket: "#d4a24a", pants: "#7a2a2a", boots: "#6b4a2a", hat: "helm_greek", crest: "#f4efe4", cape: "#a3242c", beard: "#5a3a26", skin: "#e9b98e", armor: true };
+/** Epirote hoplite v: bronze cuirass, coloured crest, round shield with a star, spear */
+export const hoplite = (v = 0): Outfit => ({
+  jacket: ["#c9963f", "#bf8a3a", "#d1a04c"][v % 3], pants: "#6a3a2a", boots: "#5a3b2a", hat: "helm_greek", crest: ["#2a2430", "#a3242c", "#f4efe4"][v % 3],
+  skin: ["#e9b98e", "#d9a27a", "#c98b5e", "#f0c8a6"][v % 4], shield: "round", shieldCol: ["#2f4f8a", "#7a2230", "#2f6a4a"][v % 3], emblem: "#f0d27a", spear: true, armor: true,
+  beard: v % 2 ? "#2a201c" : undefined,
+});
+/** Roman legionary v (Republic, 3rd c. BC): red tunic, bronze Montefortino helmet with a short plume, oval-topped scutum, spear */
+export const roman = (v = 0): Outfit => ({
+  jacket: "#b8322e", pants: "#5a3a2a", boots: "#4a3020", hat: "helm_roman", crest: v % 2 ? "#1f1a1a" : "#a3242c",
+  skin: ["#e0ac82", "#d9a27a", "#f0c8a6"][v % 3], shield: "scutum", shieldCol: "#a8282c", emblem: "#f0d27a", spear: true,
+});

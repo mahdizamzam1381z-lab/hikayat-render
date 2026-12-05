@@ -12,7 +12,7 @@ export const SHOTS: { id: number; a: number; b: number; light: Light; set: numbe
   { id: 4, a: 719, b: 789, light: "night", set: 2 },  // Nora alone at night, table for two
   { id: 5, a: 789, b: 888, light: "car", set: 3 },    // car insert: hotel receipt under the seat
 ];
-export const SET_X = [0, 60, 120, 180, 240, 300, 360, 420, 480]; // 6 = driveway (story 2), 7 = bedroom, 8 = lake cabin (story 3)
+export const SET_X = [0, 60, 120, 180, 240, 300, 360, 420, 480, 540, 600]; // 9 = field, 10 = coast (history pack) // 6 = driveway (story 2), 7 = bedroom, 8 = lake cabin (story 3)
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));

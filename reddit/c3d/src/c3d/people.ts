@@ -178,3 +178,6 @@ export const general = (v = 0, cap = false): Outfit => ({ ...OFFICER_WW1, tabs: 
 export const newsboy = (v = 0): Outfit => ({ jacket: v ? "#6a5a4a" : "#4a5a6a", pants: "#3a3434", boots: "#2a1a1a", hat: "cap", cap: v ? "#4a4038" : "#5a5248", build: "kid", skin: v ? "#f0c8a6" : "#e9b98e" });
 export const londoner = (v = 0): Outfit => v % 2 ? { jacket: "#5a4a5a", dress: "#4a3a4a", pants: "#4a3a4a", boots: "#2a1a1a", hat: "bonnet", skin: "#f5d2b0" }
   : { jacket: "#2e2a36", pants: "#3a3434", boots: "#1a1414", hat: "tophat", moustache: "#4a3020", skin: "#f0c8a6" };
+
+/** Channel mascot "Chrono Tales" host (owner 2026-12-05): same toon style, own face: curly ginger hair, short beard, round glasses, teal blazer */
+export const MASCOT: Outfit = { jacket: "#2f6a74", inner: "#f2e6d0", style: "blazer", pants: "#3a3f52", boots: "#4a2e1e", hat: "hair", hair: "#b4532a", hairStyle: "curly", beard: "#8a3f22", glasses: true, skin: "#f1c7a0", buttons: "#d9b25a" };

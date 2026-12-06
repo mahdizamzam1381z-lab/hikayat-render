@@ -1,7 +1,9 @@
 // node tools/stills.mjs <outdir> <f1,f2,...> [scale]  -- one browser, many stills; browser errors are printed
 import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
 import path from "path"; import fs from "fs";
-const [outdir, list, scale = "0.5"] = process.argv.slice(2);
+const [outdir, list, scale0 = "0.5"] = process.argv.slice(2);
+const qf = `story/qa_frames_${process.env.STORY}.json`;
+const scale = (fs.existsSync(qf) && JSON.parse(fs.readFileSync(qf, "utf8")).scale) || scale0;
 fs.mkdirSync(outdir, { recursive: true });
 const serveUrl = path.resolve("out/bundle");
 const inputProps = { noaudio: true, story: process.env.STORY || "story1" };

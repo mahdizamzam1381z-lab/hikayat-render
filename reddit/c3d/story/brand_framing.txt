@@ -1,0 +1,8 @@
+# framing 1080x1920 vertical Short3D
+   s01 f2     mascot:(486,789) h482
+   s01 f15    mascot:(486,788) h485
+   s01 f28    mascot:(485,787) h488
+   s02 f32    mascot:(68,652) h227 !EDGE
+   s02 f60    mascot:(486,650) h228
+   s02 f88    mascot:(909,648) h229 !RIGHT15
+FLAGS 2

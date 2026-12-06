@@ -14,7 +14,10 @@ FPS = 30
 SET_X = {"party": 0, "kitchen": 60, "night": 120, "car": 180, "apt": 240, "bakery": 300, "driveway": 360, "bedroom": 420, "cabin": 480, "field": 540, "coast": 600,
          # WWI pack (h04_lawrence, src/c3d/sets_ww1.ts): two names may share one set (light/dress differ)
          "trench_night": 660, "trench_day": 660, "no_mans_land": 720, "dugout": 780, "tunnel": 840, "interrogation": 900, "room": 960,
-         "haystack_night": 1020, "french_road": 1080, "somme_road": 1080, "paris_cafe": 1140, "london_street": 1200, "news_office": 1260, "asylum": 1320}
+         "haystack_night": 1020, "french_road": 1080, "somme_road": 1080, "paris_cafe": 1140, "london_street": 1200, "news_office": 1260, "asylum": 1320,
+         # WWII pack (h05_pilecki, src/c3d/sets_ww2.ts)
+         "camp": 1380, "camp_night": 1380, "barracks": 1440, "warsaw": 1500, "warsaw_ruins": 1500, "warsaw_night": 1500, "cellar": 1560,
+         "bakery_in": 1620, "forest": 1680, "forest_dawn": 1680, "safehouse": 1740, "prison": 1800, "court": 1860}
 HEAD = {"stand": 1.44, "sit": 0.86, "kid": 1.07}
 LEAD = 2  # reactions land 2 f before their word
 

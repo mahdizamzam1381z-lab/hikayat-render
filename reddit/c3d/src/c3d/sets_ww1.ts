@@ -265,7 +265,10 @@ const hand = (g: CanvasRenderingContext2D, x: number, y: number, ang: number, cu
   for (let i = 0; i < 4; i++) { g.beginPath(); g.roundRect(-62 + i * 34, -60 + Math.abs(i - 1.5) * 10, 28, 90, 14); g.fill(); g.stroke(); }
   g.beginPath(); g.roundRect(60, 20, 70, 30, 15); g.fill(); g.stroke(); g.restore();
 };
+/** WWII pack hook: inserts whose key starts with "w2_" are drawn by sets_ww2.ts (set at build time, avoids an import cycle) */
+export const INSERT_EXT: { fn?: (g: CanvasRenderingContext2D, k: string, t: number, f: number) => void } = {};
 export const drawInsert = (g: CanvasRenderingContext2D, k: string, t: number, f: number) => {
+  if (k.startsWith("w2_") && INSERT_EXT.fn) return INSERT_EXT.fn(g, k, t, f);
   g.clearRect(0, 0, 1024, 1024); g.lineJoin = "round";
   const txt = (s: string, x: number, y: number, size: number, c = "#241726", font = "Georgia, serif", w = 800) => { g.fillStyle = c; g.font = `${w} ${size}px ${font}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(s, x, y); };
   if (k === "paybook") { // Army Book 64 open in a gloved hand: name page

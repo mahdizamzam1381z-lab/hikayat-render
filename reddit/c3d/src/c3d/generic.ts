@@ -19,9 +19,11 @@ import { buildBedroom, buildCabin, cabinNight, partyRedress, setWeddingBanner, c
 import { LINDA, VANESSA, PYRRHUS, hoplite, roman } from "./people";
 import { buildField, fieldUpdate, buildCoast, coastUpdate, Elephant, elephUpdate, FieldH, CoastH, ElephSpec } from "./sets_hist";
 import { buildWW1, updateWW1, WW1_INDEX, WW1H } from "./sets_ww1";
+import { buildWW2, updateWW2, WW2_INDEX, WW2H } from "./sets_ww2";
+import { CARD_TIP, PIL_CIV, PIL_PRIS, PIL_SUIT, prisoner, guard, GESTAPO, underground, warsawer, SERAF, secpol, judge, MARIA } from "./people";
 import { DOROTHY, MASCOT, DOROTHY_SOL, DOROTHY_KHAKI, DOROTHY_SHIRT, DOROTHY_OLD, tommy, tommyCap, MEDIC, OFFICER_WW1, SERGEANT, DUNN, MP, gendarme, EDITOR, general, newsboy, londoner } from "./people";
 
-export const SET_INDEX: Record<string, number> = { party: 0, kitchen: 1, night: 2, car: 3, apt: 4, bakery: 5, driveway: 6, bedroom: 7, cabin: 8, field: 9, coast: 10, ...WW1_INDEX };
+export const SET_INDEX: Record<string, number> = { party: 0, kitchen: 1, night: 2, car: 3, apt: 4, bakery: 5, driveway: 6, bedroom: 7, cabin: 8, field: 9, coast: 10, ...WW1_INDEX, ...WW2_INDEX };
 
 // ---------- arm presets (elbow e, hand h in head-heights from the shoulder, x outward) ----------
 export const ARMS: Record<string, ArmSpec> = {
@@ -121,12 +123,12 @@ export class World2 extends World {
   curSet = 0; envMax = 1; curDress: Record<string, unknown> | null = null;
   bedH!: BedroomH; cabH!: CabinH; partyH!: PartyH; clock: THREE.Mesh | null = null; logoMeshes: THREE.Mesh[] = []; lbMat!: THREE.Material; coffeeMat!: THREE.Material;
   drvCar: THREE.Group | null = null; xmas = new THREE.Group();
-  fieldH!: FieldH; coastH!: CoastH; elephs: Elephant[] = []; ww1!: WW1H;
+  fieldH!: FieldH; coastH!: CoastH; elephs: Elephant[] = []; ww1!: WW1H; ww2!: WW2H;
   slide!: THREE.Group; slideCv = document.createElement("canvas"); slideTex!: THREE.CanvasTexture; slideN = -1;
 
   constructor(kit: Kit) {
     super(kit);
-    for (let i = 4; i < 23; i++) { const g = new THREE.Group(); this.sets.push(g); this.root.add(g); }
+    for (let i = 4; i < 32; i++) { const g = new THREE.Group(); this.sets.push(g); this.root.add(g); }
     this.partyH = partyRedress(this.sets[0], kit, new Set(this.guests.flatMap((g) => [g.mesh, g.blob]))); // before the story-1 party boxes are added to set 0
     this.buildApt(this.sets[4], kit);
     this.buildBakery(this.sets[5], kit);
@@ -136,6 +138,7 @@ export class World2 extends World {
     this.fieldH = buildField(this.sets[9], kit, SET_X[9]);
     this.coastH = buildCoast(this.sets[10], kit, SET_X[10]);
     this.ww1 = buildWW1(this.sets, kit, SET_X, this.root); // WWI pack: sets 11..22 (h04_lawrence)
+    this.ww2 = buildWW2(this.sets, kit, SET_X); // WWII pack: sets 23..31 (h05_pilecki)
     for (let i = 0; i < 3; i++) this.elephs.push(new Elephant(this.root));
     this.redressHandles();
     const A = this.root;
@@ -153,6 +156,13 @@ export class World2 extends World {
     for (let i = 0; i < 6; i++) { this.cast["gen" + i] = new Actor(A, general(i), 80 + i); this.cast["so" + i] = new Actor(A, general(i + 3, true), 86 + i); }
     for (let i = 0; i < 2; i++) this.cast["nb" + i] = new Actor(A, newsboy(i), 92 + i);
     for (let i = 0; i < 4; i++) this.cast["ld" + i] = new Actor(A, londoner(i), 94 + i);
+    // WWII pack (h05_pilecki, 2026-12-06): Pilecki x3 looks, prisoners pr0..pr13, guards gd0..gd5, camp Gestapo man, underground ug0..ug2,
+    // Warsaw civilians wc0..wc3, the real Serafinski, security police sp0..sp2, judges jd0..jd2, Maria
+    Object.assign(this.cast, { pciv: new Actor(A, PIL_CIV, 101), ppris: new Actor(A, PIL_PRIS, 101), psuit: new Actor(A, PIL_SUIT, 101), gestapo: new Actor(A, GESTAPO, 102), seraf: new Actor(A, SERAF, 103), maria: new Actor(A, MARIA, 104) });
+    for (let i = 0; i < 14; i++) this.cast["pr" + i] = new Actor(A, prisoner(i), 110 + i);
+    for (let i = 0; i < 6; i++) this.cast["gd" + i] = new Actor(A, guard(i), 130 + i);
+    for (let i = 0; i < 3; i++) { this.cast["ug" + i] = new Actor(A, underground(i), 140 + i); this.cast["sp" + i] = new Actor(A, secpol(i), 145 + i); this.cast["jd" + i] = new Actor(A, judge(i), 150 + i); }
+    for (let i = 0; i < 4; i++) this.cast["wc" + i] = new Actor(A, warsawer(i), 155 + i);
     this.guests.forEach((g, i) => (this.cast["g" + i] = g));
     // phone + laptop with live screens
     this.phoneCv.width = 540; this.phoneCv.height = 1080; this.phoneTex = new THREE.CanvasTexture(this.phoneCv); this.phoneTex.colorSpace = THREE.SRGBColorSpace; this.phoneTex.anisotropy = 8;
@@ -356,11 +366,14 @@ export class World2 extends World {
     const c = camFrom(S.cams, f, STORY.kicks);
     cam.position.set(...c.p); cam.fov = c.fov; cam.up.set(0, 1, 0);
     const tgt = new THREE.Vector3(...c.l); cam.lookAt(tgt); cam.rotateZ((c.roll * Math.PI) / 180);
-    cam.near = 0.025; cam.far = 80; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    const big = si >= 23; // WWII pack: aerial cameras over 90 m sets
+    cam.near = big ? 0.05 : 0.025; cam.far = big ? 220 : 80; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    CARD_TIP.on = !!(STORY as unknown as { tipCards?: boolean }).tipCards;
     const L = LP[S.light] ?? LP.party, cx = SET_X[si];
     const dir = new THREE.Vector3(...L.dir).normalize();
     this.sun.target.position.set(cx, 0.8, 0); this.sun.position.copy(this.sun.target.position).addScaledVector(dir, 20);
-    const sc = this.sun.shadow.camera; sc.left = sc.bottom = -7; sc.right = sc.top = 7; sc.near = 1; sc.far = 45; sc.updateProjectionMatrix();
+    const sc = this.sun.shadow.camera, ext = big && [23, 25, 28, 29].includes(si) ? 34 : 7; sc.left = sc.bottom = -ext; sc.right = sc.top = ext; sc.near = 1; sc.far = big ? 120 : 45; sc.updateProjectionMatrix();
+    if (big) { this.sun.target.position.set(cx + (c.l[0] - cx) * 0.8, 0.8, c.l[2] * 0.8); this.sun.position.copy(this.sun.target.position).addScaledVector(dir, 50); }
     this.sun.shadow.bias = -0.0004; this.sun.shadow.normalBias = 0.02;
     TONE.uLitCol.value.set(...L.lit); TONE.uShadeCol.value.set(...L.shade); TONE.uShadeLift.value.set(...L.lift);
     TONE.uLambert.value = L.lambert; TONE.uSideK.value = 0.86; TONE.uTerm.value = L.term; TONE.uBounce.value.set(...L.bounce); TONE.uSat.value = L.sat;
@@ -380,6 +393,7 @@ export class World2 extends World {
     if (si === 9) fieldUpdate(this.fieldH, f, cam, dd.smoke !== false, (dd.ranks as number) ?? 0);
     if (si === 10) coastUpdate(this.coastH, f);
     elephUpdate(this.elephs, dd.eleph as ElephSpec[] | undefined, f, cam, cx);
+    if (si >= 23) updateWW2(this.ww2, si, f, cam, dd, cx);
     updateWW1(this.ww1, si, f, cam, dd, cx); // WWI pack set animation + generic dress props (bike, insert card, hair, bundle)
     if ((S.dress as Record<string, unknown> | undefined)?.bare) { // branding cut-outs: characters only on flat green
       const keep = new Set<THREE.Object3D>(); for (const a of Object.values(this.cast)) { keep.add((a as any).mesh); }

@@ -61,6 +61,17 @@ const transAt = (f: number): Trans | null => {
   };
   return look(STORY.slides, "slide") ?? look(STORY.xfades, "xfade");
 };
+/** WWII pack (h05): whip-tilt into a hard cut. Before the cut (n frames) the outgoing picture accelerates DOWN (camera tilts up)
+ *  with growing vertical blur; the first 3 frames after the cut settle with a small residual drift + blur (rival pRn f425-437). */
+const tiltAt = (f: number, h: number): { y: number; b: number } => {
+  for (const [c, n] of STORY.tilts ?? []) {
+    if (f >= c - n && f < c) { const q = (f - (c - n) + 1) / n, e = q * q * q; return { y: 0.42 * h * e, b: 0.055 * h * q * q }; }
+    if (f >= c && f < c + 3) { const k = 1 - (f - c + 1) / 4; return { y: -0.05 * h * k, b: 0.02 * h * k }; }
+  }
+  return { y: 0, b: 0 };
+};
+/** light leak (remotion-rules item 2) over [frame, length] windows: warm film-burn glow, screen blend, rises and fades */
+const leakAt = (f: number): number => { for (const [a, n] of STORY.leaks ?? []) if (f >= a && f < a + n) return Math.sin(Math.PI * (f - a + 0.5) / n); return 0; };
 const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 
 const useKit = () => {
@@ -145,7 +156,8 @@ export const Film: React.FC = () => {
   const foB = tr ? Math.max(f, tr.c) : undefined;
   let stA: React.CSSProperties = {}, stB: React.CSSProperties = {}, blur = 0;
   if (tr?.kind === "slide") { // content right-to-left: A pushed off to the left, B enters from the right edge
-    blur = 0.045 * width * Math.sin(Math.PI * tr.p);
+    // h05: stronger motion blur (peak 7 % of the width) + a trailing smear copy (see the filter below), only on the 6 slide frames
+    blur = 0.07 * width * Math.sin(Math.PI * tr.p);
     stA = { transform: `translateX(${(-tr.p * width).toFixed(1)}px)` };
     stB = { transform: `translateX(${((1 - tr.p) * width).toFixed(1)}px)` };
   } else if (tr?.kind === "xfade") { // zoom-dissolve: A zooms in through the blend, B fades in on top while settling from 115 %
@@ -153,15 +165,20 @@ export const Film: React.FC = () => {
     stB = { transform: `scale(${(1.15 - 0.15 * tr.p).toFixed(4)})`, opacity: Number(tr.q.toFixed(3)) };
   }
   const fid = (k: string) => `tb${k}${f}`;
+  const tl = tiltAt(f, height), lk = leakAt(f);
   return (
     <AbsoluteFill style={{ background: "#20202a", overflow: "hidden" }}>
-      {(wb > 0 || blur > 0.5) && (
+      {(wb > 0 || blur > 0.5 || tl.b > 0.5) && (
         <svg width="0" height="0" style={{ position: "absolute" }}>
           {wb > 0 && <filter id={`whip${f}`} x="-10%" y="0%" width="120%" height="100%"><feGaussianBlur stdDeviation={`${(wb * wb * 0.06 * width).toFixed(1)} 0`} edgeMode="duplicate" /></filter>}
-          {blur > 0.5 && <filter id={fid("s")} x="-10%" y="0%" width="120%" height="100%"><feGaussianBlur stdDeviation={`${blur.toFixed(1)} 0`} edgeMode="duplicate" /></filter>}
+          {blur > 0.5 && <filter id={fid("s")} x="-10%" y="0%" width="120%" height="100%"><feGaussianBlur in="SourceGraphic" stdDeviation={`${blur.toFixed(1)} 0`} edgeMode="duplicate" result="bl" />
+            <feOffset in="bl" dx={(-1.3 * blur).toFixed(1)} dy="0" result="sm" /><feComponentTransfer in="sm" result="sm2"><feFuncA type="linear" slope="0.55" /></feComponentTransfer>
+            <feMerge><feMergeNode in="bl" /><feMergeNode in="sm2" /></feMerge></filter>}
+          {tl.b > 0.5 && <filter id={fid("t")} x="0%" y="-10%" width="100%" height="120%"><feGaussianBlur stdDeviation={`0 ${tl.b.toFixed(1)}`} edgeMode="duplicate" /></filter>}
         </svg>
       )}
-      <AbsoluteFill key="A" style={{ ...(wb > 0 ? { filter: `url(#whip${f})` } : {}), ...(zm > 1 ? { transform: `scale(${zm.toFixed(4)})` } : {}) }}>
+      <AbsoluteFill key="A" style={{ ...(wb > 0 ? { filter: `url(#whip${f})` } : tl.b > 0.5 ? { filter: `url(#${fid("t")})` } : {}),
+        ...(zm > 1 ? { transform: `scale(${zm.toFixed(4)})` } : tl.y ? { transform: `translateY(${tl.y.toFixed(1)}px) scale(${(1 + Math.abs(tl.y) / height * 0.25).toFixed(4)})` } : {}) }}>
         <AbsoluteFill style={{ ...stA, ...(blur > 0.5 ? { filter: `url(#${fid("s")})` } : {}) }}>
           {kit ? <Scene kit={kit} fo={foA} width={width} height={height} /> : null}
         </AbsoluteFill>
@@ -172,6 +189,9 @@ export const Film: React.FC = () => {
         </AbsoluteFill>
       ) : null}
       {fl > 0 && <AbsoluteFill style={{ background: "#fff8ea", opacity: fl }} />}
+      {lk > 0.01 && <AbsoluteFill style={{ mixBlendMode: "screen", opacity: Number((0.9 * lk).toFixed(3)),
+        background: `radial-gradient(ellipse 70% 45% at ${(18 + 30 * lk).toFixed(1)}% ${(30 - 10 * lk).toFixed(1)}%, rgba(255,170,80,0.95), rgba(255,120,60,0.35) 45%, rgba(0,0,0,0) 75%),` +
+          `radial-gradient(ellipse 55% 60% at ${(95 - 20 * lk).toFixed(1)}% 78%, rgba(255,215,150,0.8), rgba(255,140,90,0.25) 50%, rgba(0,0,0,0) 80%)` }} />}
       {dp > 0 && <AbsoluteFill style={{ background: dc, opacity: dp }} />}
       {(getInputProps() as { nocap?: boolean }).nocap ? null : <Captions />}
       {(getInputProps() as { noaudio?: boolean }).noaudio ? null : <Audio src={staticFile(STORY.voice)} />}

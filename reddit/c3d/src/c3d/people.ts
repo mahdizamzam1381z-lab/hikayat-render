@@ -41,6 +41,9 @@ const tier = (d: number): [number, number, number] =>
 
 const sun = new THREE.Vector3(), right = new THREE.Vector3(), tmp = new THREE.Vector3();
 
+/** WWII pack: tip actor cards toward high cameras (set per frame from the story's `tipCards`) */
+export const CARD_TIP = { on: false };
+
 export class Actor {
   mesh: THREE.Mesh; mat: THREE.MeshLambertMaterial; blob: THREE.Mesh;
   cv = document.createElement("canvas"); tex: THREE.CanvasTexture; key = "";
@@ -85,7 +88,12 @@ export class Actor {
     }
     this.mesh.visible = true;
     this.mesh.position.set(at.x, y, at.z);
-    this.mesh.rotation.set(0, Math.atan2(cam.position.x - at.x, cam.position.z - at.z), ((at.lean ?? 0) * Math.PI) / 180, "YXZ");
+    // WWII pack (h05, 2026-12-06): under a high / overhead camera a vertical card reads as a squashed sliver, so when the story asks
+    // for it (CARD_TIP.on) the card tips back toward the lens about its feet: 0 below 20 deg elevation, ~0.85 of the excess above.
+    let tip = 0;
+    if (CARD_TIP.on) { const hy = y + 1.0 * sc, dh = Math.hypot(cam.position.x - at.x, cam.position.z - at.z), el = Math.atan2(cam.position.y - hy, dh);
+      tip = -Math.min(1.25, Math.max(0, el - 0.35) * 0.85); }
+    this.mesh.rotation.set(tip, Math.atan2(cam.position.x - at.x, cam.position.z - at.z), ((at.lean ?? 0) * Math.PI) / 180, "YXZ");
     this.mesh.scale.set(mirror ? -sc : sc, sc * (at.sy ?? 1), sc);
     this.blob.visible = at.blob !== false;
     this.blob.position.set(at.x, y + 0.004, at.z);
@@ -181,3 +189,35 @@ export const londoner = (v = 0): Outfit => v % 2 ? { jacket: "#5a4a5a", dress: "
 
 /** Channel mascot "Chrono Tales" host (owner 2026-12-05): same toon style, own face: curly ginger hair, short beard, round glasses, teal blazer */
 export const MASCOT: Outfit = { jacket: "#2f6a74", inner: "#f2e6d0", style: "blazer", pants: "#3a3f52", boots: "#4a2e1e", hat: "hair", hair: "#b4532a", hairStyle: "curly", beard: "#8a3f22", glasses: true, skin: "#f1c7a0", buttons: "#d9b25a" };
+
+// ---------- WWII pack (2026-12-06, h05_pilecki: Witold Pilecki, Auschwitz 1940-43, Poland 1947-48) ----------
+// Camp uniform = blue-grey vertical stripes + number patch (red triangle). Guards and camp police: plain grey uniforms and
+// peaked caps with NO insignia of any kind (owner rule). Fixed designs from now on.
+const STRIPE = "#3e4c6e", TICK = "#d4cfbd";
+/** Witold Pilecki, 1940 civilian (Warsaw): brown jacket, cream shirt, short dark hair, moustache */
+export const PIL_CIV: Outfit = { jacket: "#5a4636", inner: "#ece4d2", style: "blazer", pants: "#3e3832", boots: "#2a1e18", hat: "hair", hair: "#3e2c20", hairStyle: "short", moustache: "#3e2c20", skin: "#efc8a4" };
+/** Pilecki as prisoner 4859 (registered as Tomasz Serafinski): striped camp uniform with the number patch, cropped hair */
+export const PIL_PRIS: Outfit = { jacket: TICK, stripes: STRIPE, patch: "4859", pants: "#b9b4a2", boots: "#2a2420", hat: "hair", hair: "#3e2c20", hairStyle: "short", moustache: "#3e2c20", skin: "#e9c09c" };
+/** Pilecki 1947-48: grey suit */
+export const PIL_SUIT: Outfit = { jacket: "#5d6068", inner: "#eeeae0", style: "blazer", pants: "#4a4c52", boots: "#1e1a1a", hat: "hair", hair: "#3e2c20", hairStyle: "short", moustache: "#3e2c20", skin: "#e9c09c" };
+export const prisoner = (v = 0): Outfit => ({ jacket: TICK, stripes: STRIPE, pants: "#b9b4a2", boots: "#2a2420", hat: "hair", hair: ["#2a201a", "#5a4632", "#8a7a6a", "#3a2a20"][v % 4],
+  hairStyle: v % 3 === 2 ? "bald" : "short", skin: ["#efc8a4", "#e0ac82", "#f2d0b0", "#d9a27a"][v % 4], moustache: v % 4 === 1 ? "#4a3a2a" : undefined, build: v % 5 === 3 ? "stout" : "adult" });
+/** camp guard v: plain grey uniform, grey peaked cap, dark belt, no insignia */
+export const guard = (v = 0): Outfit => ({ jacket: "#646860", pants: "#575b53", boots: "#1a1a1a", hat: "peaked", cap: "#5c6058", capBand: "#3c403a", belt: "#2a2a26", buttons: "#9a9a90",
+  skin: ["#f0c8a6", "#e8b48e", "#f5d2b0"][v % 3], rifle: v % 2 === 0, build: v % 3 === 1 ? "stout" : "adult" });
+/** camp political-department man ("the Gestapo"): long dark coat, dark peaked cap, no insignia */
+export const GESTAPO: Outfit = { jacket: "#34363b", inner: "#d8d6d0", style: "blazer", pants: "#2c2e32", boots: "#141414", hat: "peaked", cap: "#2c2e33", capBand: "#1c1d20", buttons: "#7a7a80", skin: "#f2d2b6", build: "adult" };
+/** Polish underground men 1940: civilian coats, flat caps */
+export const underground = (v = 0): Outfit => ({ jacket: ["#4a4438", "#3a3e46", "#5a4a3a"][v % 3], pants: "#2e2c2a", boots: "#1e1a18", hat: v % 2 ? "cap" : "hair", cap: "#3a3632", hair: "#5a4a3a", hairStyle: "short",
+  moustache: v % 3 === 0 ? "#5a4a3a" : undefined, skin: ["#efc8a4", "#e8b48e", "#f2d0b0"][v % 3] });
+/** Warsaw civilians 1940 */
+export const warsawer = (v = 0): Outfit => v % 2 ? { jacket: ["#6a4a4a", "#4a5a6a"][v % 4 === 1 ? 0 : 1], dress: "#3e3440", pants: "#3e3440", boots: "#1e1a1a", hat: "hair", hair: "#6a4a30", hairStyle: "bun", skin: "#f5d2b0" }
+  : { jacket: ["#3e3a34", "#4e4a40"][v % 4 === 0 ? 0 : 1], pants: "#2e2c2a", boots: "#1e1a18", hat: "cap", cap: "#3a3632", skin: "#f0c8a6", moustache: v % 4 === 0 ? "#4a3a2a" : undefined };
+/** the real Tomasz Serafinski (safe-house owner near Bochnia, 1943): country gentleman's jacket, illustrative look */
+export const SERAF: Outfit = { jacket: "#6a5a44", inner: "#efe6d2", style: "blazer", pants: "#4a4034", boots: "#2a1e18", hat: "hair", hair: "#6a5a48", hairStyle: "short", moustache: "#6a5a48", skin: "#efc8a4", build: "stout" };
+/** communist security police 1947 (plain dark coats + caps, no insignia) */
+export const secpol = (v = 0): Outfit => ({ jacket: ["#2e3238", "#33302c", "#2a2e2a"][v % 3], pants: "#24262a", boots: "#121212", hat: "cap", cap: "#24262a", skin: ["#f0c8a6", "#e8b48e", "#f5d2b0"][v % 3], moustache: v === 1 ? "#2a201a" : undefined });
+/** 1948 military court: plain olive uniforms, no insignia */
+export const judge = (v = 0): Outfit => ({ jacket: "#5a5c40", pants: "#4a4c34", boots: "#1e1a14", hat: "hair", hair: ["#c8c8cc", "#4a3a2a", "#8a8a90"][v % 3], hairStyle: v === 1 ? "short" : "bald", belt: "#3a2a1e", buttons: "#b8a060", skin: ["#f0c8a6", "#f5d2b0", "#e8b48e"][v % 3], moustache: v === 2 ? "#8a8a90" : undefined, build: v === 0 ? "stout" : "adult" });
+/** Maria Pilecka at the 1948 trial: dark coat-dress, hair up */
+export const MARIA: Outfit = { jacket: "#4a4250", dress: "#3a3440", pants: "#3a3440", boots: "#1e1a1a", hat: "hair", hair: "#5a3a28", hairStyle: "bun", skin: "#f4d4b8" };

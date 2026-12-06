@@ -12,7 +12,7 @@ export const SHOTS: { id: number; a: number; b: number; light: Light; set: numbe
   { id: 4, a: 719, b: 789, light: "night", set: 2 },  // Nora alone at night, table for two
   { id: 5, a: 789, b: 888, light: "car", set: 3 },    // car insert: hotel receipt under the seat
 ];
-export const SET_X = [0, 60, 120, 180, 240, 300, 360, 420, 480, 540, 600, 660, 720, 780, 840, 900, 960, 1020, 1080, 1140, 1200, 1260, 1320]; // 11..22 = WWI pack (h04_lawrence, sets_ww1.ts) // 9 = field, 10 = coast (history pack) // 6 = driveway (story 2), 7 = bedroom, 8 = lake cabin (story 3)
+export const SET_X = [0, 60, 120, 180, 240, 300, 360, 420, 480, 540, 600, 660, 720, 780, 840, 900, 960, 1020, 1080, 1140, 1200, 1260, 1320, 1380, 1440, 1500, 1560, 1620, 1680, 1740, 1800, 1860]; // 23..31 = WWII pack (h05_pilecki, sets_ww2.ts) // 11..22 = WWI pack (h04_lawrence, sets_ww1.ts) // 9 = field, 10 = coast (history pack) // 6 = driveway (story 2), 7 = bedroom, 8 = lake cabin (story 3)
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -111,5 +111,14 @@ const MEMORY: GradeParams = { ...GRADES.golden, sat: [0.92, 1.0, 1.05], tintS: [
 // WWI pack (2026-12-05): ww1 = muted khaki/mud day (sat down, warm shadows); cold = blue night / rain (loop open + close)
 const WW1: GradeParams = { ky: [0, 0.09, 0.26, 0.56, 0.8, 0.93, 1], sat: [0.82, 0.86, 0.9], tintS: [0.012, 0.01], tintM: [-0.006, 0.008], tintH: [-0.01, 0.006], vig: [0.26, 0.38] };
 const COLD: GradeParams = { ky: [0, 0.08, 0.22, 0.5, 0.76, 0.9, 1], sat: [0.95, 0.95, 0.92], tintS: [0.045, -0.012], tintM: [0.018, -0.004], tintH: [-0.004, 0.002], vig: [0.34, 0.32] };
-export const GRADE_BY_NAME: Record<string, GradeParams> = { day: GRADES.day, golden: GRADES.golden, memory: MEMORY, night: NIGHT, ww1: WW1, cold: COLD };
+// WWII pack (h05_pilecki, 2026-12-06): per-scene colour grades (remotion-rules item 3: extend GRADE_BY_NAME, no second pass)
+// camp = drained grey-green, warm-less; amber = cellar / bakery fire; dawn = soft rose; bulb = sickly prison yellow-green; court = faded sepia; warsaw = muted brown-grey
+const CAMP: GradeParams = { ky: [0, 0.085, 0.25, 0.54, 0.79, 0.92, 1], sat: [0.7, 0.74, 0.8], tintS: [-0.004, 0.012], tintM: [-0.008, 0.004], tintH: [-0.004, 0.002], vig: [0.32, 0.34] };
+const AMBER: GradeParams = { ky: [0, 0.08, 0.24, 0.53, 0.79, 0.92, 1], sat: [0.95, 1.02, 1.0], tintS: [0.02, -0.012], tintM: [-0.016, 0.01], tintH: [-0.012, 0.008], vig: [0.36, 0.3] };
+const DAWN: GradeParams = { ky: [0, 0.1, 0.27, 0.56, 0.8, 0.93, 1], sat: [0.92, 0.96, 0.98], tintS: [0.03, -0.004], tintM: [-0.004, 0.01], tintH: [-0.016, 0.012], vig: [0.26, 0.38] };
+const BULB: GradeParams = { ky: [0, 0.07, 0.22, 0.5, 0.77, 0.91, 1], sat: [0.66, 0.7, 0.76], tintS: [0.004, 0.018], tintM: [-0.012, 0.012], tintH: [-0.012, 0.004], vig: [0.42, 0.26] };
+const COURT: GradeParams = { ky: [0, 0.09, 0.26, 0.55, 0.8, 0.93, 1], sat: [0.72, 0.76, 0.8], tintS: [0.008, 0.006], tintM: [-0.014, 0.012], tintH: [-0.014, 0.012], vig: [0.3, 0.34] };
+const WARSAW: GradeParams = { ky: [0, 0.09, 0.26, 0.55, 0.8, 0.93, 1], sat: [0.8, 0.84, 0.88], tintS: [0.006, 0.008], tintM: [-0.01, 0.008], tintH: [-0.008, 0.006], vig: [0.28, 0.36] };
+export const GRADE_BY_NAME: Record<string, GradeParams> = { day: GRADES.day, golden: GRADES.golden, memory: MEMORY, night: NIGHT, ww1: WW1, cold: COLD,
+  camp: CAMP, amber: AMBER, dawn: DAWN, bulb: BULB, court: COURT, warsaw: WARSAW };
 export const GRADE_OF: Record<number, GradeParams> = { 0: GRADES.day, 1: GRADES.day, 2: GRADES.day, 3: MEMORY, 4: NIGHT, 5: GRADES.day };

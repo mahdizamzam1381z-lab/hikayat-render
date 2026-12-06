@@ -7,23 +7,35 @@ import { AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig } from "remot
 import { loadFont } from "@remotion/fonts";
 import { PHRASES } from "./words";
 import { makeGroups, CAP, Word } from "./capgroups";
+import { STORY } from "./story";
 
 loadFont({ family: "MontserratCap", url: staticFile("Montserrat.ttf"), weight: "100 900" });
 
 const VerticalCaptions: React.FC<{ width: number; height: number }> = ({ width, height }) => {
   const f = useCurrentFrame();
   const groups = useMemo(() => makeGroups(PHRASES.flatMap((p) => p.w as Word[]), width), [width]);
-  const g = groups.find((q) => f >= q.a - 1 && f < q.end);
+  // round 2 (rival measurement): the line is laid out for the whole group and each word appears in place when it is spoken,
+  // popping 118 % -> 100 % over 4 frames. Loop: the script's first word is revealed in the last 6 frames so the caption bridges to frame 0.
+  let g = groups.find((q) => f >= q.a - 1 && f < q.end);
+  let shown = (w: Word) => f >= w[1] - 1;
+  if (STORY.vertical_loop !== false && groups.length && f >= STORY.frames - 6) { g = groups[0]; shown = (w: Word) => w === groups[0].w[0]; }
   if (!g) return null;
-  const t = Math.min(1, Math.max(0, (f - (g.a - 1)) / 4));
-  const pop = 1.18 - 0.18 * (1 - Math.pow(1 - t, 3)); // 118 % -> 100 % in 4 frames, ease-out
   const k = width / 1080; // sizes are authored for 1080 wide
+  const loopStart = STORY.frames - 6;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <div style={{ position: "absolute", left: Math.round(width * 0.46), top: Math.round(height * 0.69), transform: `translate(-50%, -50%) scale(${pop.toFixed(4)})`,
+      <div style={{ position: "absolute", left: Math.round(width * 0.46), top: Math.round(height * 0.69), transform: "translate(-50%, -50%)",
         fontFamily: "MontserratCap, Montserrat, sans-serif", fontWeight: 900, fontSize: Math.round(g.px * k), lineHeight: 1.0, letterSpacing: CAP.letter * k,
         whiteSpace: "nowrap", color: "#FFFFFF", WebkitTextStroke: `${Math.round(CAP.stroke * k)}px #141018`, paintOrder: "stroke fill",
-        textShadow: `0 ${Math.round(7 * k)}px ${Math.round(12 * k)}px rgba(0,0,0,0.55)` }}>{g.text}</div>
+        textShadow: `0 ${Math.round(7 * k)}px ${Math.round(12 * k)}px rgba(0,0,0,0.55)` }}>
+        {g.w.map((w, i) => {
+          const on = shown(w);
+          const a0 = f >= loopStart && g === groups[0] && f >= STORY.frames - 6 ? loopStart : w[1] - 1;
+          const t = Math.min(1, Math.max(0, (f - a0) / 4));
+          const pop = 1.18 - 0.18 * (1 - Math.pow(1 - t, 3));
+          return <span key={i} style={{ display: "inline-block", visibility: on ? "visible" : "hidden", transform: `scale(${on ? pop.toFixed(4) : 1})`, transformOrigin: "50% 60%" }}>{(i ? "\u00A0" : "") + w[0].toUpperCase()}</span>;
+        })}
+      </div>
     </AbsoluteFill>
   );
 };

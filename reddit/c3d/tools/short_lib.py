@@ -27,13 +27,19 @@ class Short:
         return o
 
     def shot(self, id_, a, b, set_, light, grade, size, k0, mv="creep", amt=1.0, actors=(), props=None, dress=None, crowd=False,
-             dof=10, focus=None, lin=None, whip_in=0, whip_out=0, roll=(0, 0)):
+             dof=10, focus=None, lin=None, whip_in=0, whip_out=0, roll=(0, 0), punch=(), drift=None):
         """whip_in / whip_out = +1 (swing right) / -1 (swing left): camera yaws ~30 deg in the 4 frames next to the cut;
         pair whip_out on shot i with whip_in (same sign) on shot i+1 and pass the cut frame to write(whips=...)."""
         k1 = move(k0, mv, amt)
+        if drift:  # round 2: slow sideways / vertical camera drift (metres over the shot) on top of the move, like the rival's push-ins
+            k1 = {"p": [round(k1["p"][0] + drift[0], 4), round(k1["p"][1] + drift[1], 4), k1["p"][2]],
+                  "l": [round(k1["l"][0] + drift[0], 4), round(k1["l"][1] + drift[1], 4), k1["l"][2]], "fov": k1["fov"]}
         lin = (mv == "creep") if lin is None else lin
+        cams = cams_whip(a, b, k0, k1, lin, whip_in, whip_out, roll=roll)
+        for c, z in punch:  # round 2: punch-in CUT on the same setup (rival x1.10-1.31): the lens tightens by z between frame c-1 and c
+            cams = punch_cut(cams, int(c), z)
         o = {"id": id_, "a": int(a), "b": int(b), "set": set_, "light": light, "grade": grade, "size": author.vsize(size),
-             "cams": cams_whip(a, b, k0, k1, lin, whip_in, whip_out, roll=roll), "actors": list(actors)}
+             "cams": cams, "actors": list(actors)}
         if props: o["props"] = props
         if dress: o["dress"] = dress
         if crowd: o["crowd"] = True
@@ -41,7 +47,7 @@ class Short:
         fc = focus or k0["l"]
         self.DOF.append({"f": int(a), "c": dof, "at": fc}); self.DOF.append({"f": int(b) - 1, "c": dof, "at": fc})
 
-    def write(self, kicks=(), dips=(), whips=(), voice="voice.wav", zooms=()):
+    def write(self, kicks=(), dips=(), whips=(), voice="voice.wav", zooms=(), slides=(), xfades=()):
         S = self.SHOTS
         for i in range(len(S) - 1):
             assert S[i]["b"] == S[i + 1]["a"], (S[i]["id"], S[i]["b"], S[i + 1]["a"])
@@ -52,6 +58,8 @@ class Short:
         story = {"fps": 30, "frames": self.FR, "voice": voice, "legacyEnd": 0, "vertical": True, "shots": S,
                  "dof": self.DOF, "dips": list(dips), "kicks": list(kicks), "phrases": self.W.phrases(), "env": env, "whips": [list(x) for x in whips]}
         if zooms: story["zooms"] = [list(x) for x in zooms]
+        if slides: story["slides"] = [list(x) for x in slides]
+        if xfades: story["xfades"] = [list(x) for x in xfades]
         out = os.path.join(ROOT, "story", self.key + ".json")
         json.dump(story, open(out, "w"), separators=(",", ":"))
         flags = qa_framing(story, os.path.join(ROOT, "story", self.key + "_framing.txt"))
@@ -99,3 +107,24 @@ def cams_whip(a, b, k0, k1, lin, wi, wo, n=4, deg=30, roll=(0, 0)):
             t = (k["f"] - a) / max(1, b - a); r = roll[0] + (roll[1] - roll[0]) * t
             if r: k["roll"] = round(r, 2)
     return ks
+
+
+def punch_cut(ks, c, z):
+    """camera keys with a same-setup punch-in cut at frame c: frame c-1 keeps the old framing, from frame c on the fov is
+    narrowed so the picture is z times bigger (tan(fov'/2) = tan(fov/2) / z); the rest of the move continues unchanged"""
+    import math
+    from author import cam_at
+    def tight(k):
+        return dict(k, fov=round(math.degrees(2 * math.atan(math.tan(math.radians(k["fov"] / 2)) / z)), 3))
+    before = [k for k in ks if k["f"] < c - 1]
+    after = [tight(k) for k in ks if k["f"] > c]
+    k_1 = dict(cam_at(ks, c - 1)); k_c = tight(dict(cam_at(ks, c)))
+    nxt = next((k for k in ks if k["f"] > c), None)
+    o1 = {"f": c - 1, "p": [round(v, 4) for v in k_1["p"]], "l": [round(v, 4) for v in k_1["l"]], "fov": round(k_1["fov"], 3)}
+    oc = {"f": c, "p": [round(v, 4) for v in k_c["p"]], "l": [round(v, 4) for v in k_c["l"]], "fov": k_c["fov"], "lin": True}
+    if nxt is not None and nxt.get("lin"):
+        pass
+    rolls = [k.get("roll") for k in ks if k.get("roll")]
+    if rolls:
+        o1["roll"] = oc["roll"] = rolls[0]
+    return before + [o1, oc] + after

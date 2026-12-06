@@ -9,7 +9,7 @@ const ADV: Record<string, number> = {
   S: 657, T: 654, U: 784, V: 786, W: 1206, X: 762, Y: 710, Z: 687, "0": 692, "1": 418, "2": 608, "3": 614, "4": 712, "5": 619, "6": 661, "7": 645,
   "8": 678, "9": 661, " ": 300, ".": 304, ",": 304, "?": 606, "!": 314, "'": 254, '"': 489, "-": 390, ":": 304, ";": 304, "\u2019": 304, "\u201C": 594, "\u201D": 594, "\u2026": 922,
 };
-export const CAP = { size: 96, letter: 1, maxW: 0.78, minSize: 64, stroke: 14 };
+export const CAP = { size: 96, letter: 1, maxW: 0.78, minSize: 58, stroke: 14 }; // round 2: minSize 64 -> 58 so a 3-word group can replace a weak-word split (PAD YOUR SHOULDERS,);
 /** text width in px at font size `size` (letter-spacing CAP.letter px per glyph, stroke adds half its width each side) */
 export const textW = (t: string, size: number) => {
   let u = 0; for (const ch of t) u += ADV[ch] ?? 700;
@@ -41,7 +41,7 @@ export const makeGroups = (words: Word[], width: number): Group[] => {
       let c = k === 2 ? 0 : k === 3 ? 1.1 : k === 1 ? 1.4 : 4;
       if (k === 4 && wpx > maxPx) continue; // 4 words only when they fit at full size
       if (wpx > maxPx) c += 0.8 * (wpx / maxPx - 1) * 4; // prefer groups that need no shrinking
-      if (i < n && WEAK.has(bare(seg[k - 1][0]))) c += 2.5; // a weak word hanging at the end of a group (not at the run end)
+      if (i < n && WEAK.has(bare(seg[k - 1][0]))) c += 6; // round 2: was 2.5, which tied with a clean split (HIDDEN IN / THEIR LAUNDRY) // a weak word hanging at the end of a group (not at the run end)
       if (k === 1 && WEAK.has(bare(seg[0][0]))) c += 2; // a lone weak word
       if (i < n && r[i][1] - seg[0][1] < 6) c += 6; // would flash for under 6 f before the next group (e.g. a 0-length word)
       if (best[i - k] + c < best[i]) { best[i] = best[i - k] + c; from[i] = i - k; }

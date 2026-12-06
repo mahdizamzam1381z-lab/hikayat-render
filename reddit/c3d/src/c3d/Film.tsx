@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Audio, continueRender, delayRender, getInputProps, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
-import { useThree } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { EffectComposer } from "@react-three/postprocessing";
 import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode } from "postprocessing";
 import { InkPass, noInkFallback } from "./ink";
@@ -51,6 +51,16 @@ const zoomAt = (f: number): number => {
   for (const [c, n] of STORY.zooms ?? []) { const d = f + 0.5 - c; if (Math.abs(d) < n) z = Math.max(z, 1 + 0.16 * ss(1 - Math.abs(d) / n)); }
   return z;
 };
+/** round 2 (h04): two-render transitions. Window = n frames centred on the cut (c - n/2 .. c + n/2 - 1).
+ *  i = frame index inside the window, p = eased progress (smootherstep of (i + 0.5) / n), q = linear progress. */
+type Trans = { kind: "slide" | "xfade"; c: number; n: number; p: number; q: number };
+const transAt = (f: number): Trans | null => {
+  const look = (list: [number, number][] | undefined, kind: Trans["kind"]): Trans | null => {
+    for (const [c, n] of list ?? []) { const a = c - Math.floor(n / 2); if (f >= a && f < a + n) { const q = (f - a + 0.5) / n; return { kind, c, n, p: ss(q), q }; } }
+    return null;
+  };
+  return look(STORY.slides, "slide") ?? look(STORY.xfades, "xfade");
+};
 const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 
 const useKit = () => {
@@ -60,8 +70,9 @@ const useKit = () => {
   return kit;
 };
 
-const Inner: React.FC<{ kit: Kit }> = ({ kit }) => {
-  const f = useCurrentFrame();
+const Inner: React.FC<{ kit: Kit; fo?: number }> = ({ kit, fo }) => {
+  const cf = useCurrentFrame();
+  const f = fo ?? cf;
   const { camera, scene, gl } = useThree();
   const world = useMemo(() => new World(kit), [kit]);
   const on = useMemo(toggles, []);
@@ -88,16 +99,22 @@ const Inner: React.FC<{ kit: Kit }> = ({ kit }) => {
   ), [fx, on]);
   fx.ink.debug = on.inkdebug;
   const cam = camera as THREE.PerspectiveCamera;
-  const target = world.update(f, cam, scene);
-  noInkFallback(world.root);
-  const S = shotOf(f);
-  const d = S ? dofStory(f) : dofAt(f);
-  cam.getWorldDirection(fwd);
-  if (d.focus) fpt.set(...d.focus); else fpt.copy(target);
-  fx.lens.focus = Math.max(0.3, fpt.sub(cam.position).dot(fwd));
-  fx.lens.cInf = d.cInf;
-  const g = S ? GRADE_BY_NAME[S.grade] ?? GRADE_OF[0] : GRADE_OF[shotAt(f).id];
-  fx.grade.set(g);
+  // round 2: the per-frame world update runs in a priority-0 frame callback, i.e. right before THIS canvas's composer
+  // (priority 1) draws. With two canvases on screen (slide / dissolve windows) each one sets the shared light/tone uniforms
+  // for its own shot just before its own draw. With one canvas the result is identical to updating during render.
+  const step = () => {
+    const target = world.update(f, cam, scene);
+    noInkFallback(world.root);
+    const S = shotOf(f);
+    const d = S ? dofStory(f) : dofAt(f);
+    cam.getWorldDirection(fwd);
+    if (d.focus) fpt.set(...d.focus); else fpt.copy(target);
+    fx.lens.focus = Math.max(0.3, fpt.sub(cam.position).dot(fwd));
+    fx.lens.cInf = d.cInf;
+    const g = S ? GRADE_BY_NAME[S.grade] ?? GRADE_OF[0] : GRADE_OF[shotAt(f).id];
+    fx.grade.set(g);
+  };
+  useFrame(step, 0);
   return (
     <>
       <primitive object={world.root} dispose={null} />
@@ -105,6 +122,13 @@ const Inner: React.FC<{ kit: Kit }> = ({ kit }) => {
     </>
   );
 };
+
+const Scene: React.FC<{ kit: Kit; fo?: number; width: number; height: number }> = ({ kit, fo, width, height }) => (
+  <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, stencil: false, preserveDrawingBuffer: true, toneMappingExposure: 1.0 }}
+    camera={{ fov: 35, near: 0.05, far: 600 }}>
+    <Inner kit={kit} fo={fo} />
+  </ThreeCanvas>
+);
 
 export const Film: React.FC = () => {
   const f = useCurrentFrame();
@@ -114,21 +138,39 @@ export const Film: React.FC = () => {
   const [dp, dc] = dipAt(f);
   const wb = whipAt(f);
   const zm = zoomAt(f);
+  const tr = transAt(f);
+  // layer A = the main canvas (always mounted, same tree position); during a window it shows the outgoing shot (held on its
+  // last frame after the cut) and layer B (mounted only inside the window) shows the incoming shot (held on its first frame before the cut)
+  const foA = tr && f >= tr.c ? tr.c - 1 : undefined;
+  const foB = tr ? Math.max(f, tr.c) : undefined;
+  let stA: React.CSSProperties = {}, stB: React.CSSProperties = {}, blur = 0;
+  if (tr?.kind === "slide") { // content right-to-left: A pushed off to the left, B enters from the right edge
+    blur = 0.045 * width * Math.sin(Math.PI * tr.p);
+    stA = { transform: `translateX(${(-tr.p * width).toFixed(1)}px)` };
+    stB = { transform: `translateX(${((1 - tr.p) * width).toFixed(1)}px)` };
+  } else if (tr?.kind === "xfade") { // zoom-dissolve: A zooms in through the blend, B fades in on top while settling from 115 %
+    stA = { transform: `scale(${(1 + 0.35 * tr.p).toFixed(4)})` };
+    stB = { transform: `scale(${(1.15 - 0.15 * tr.p).toFixed(4)})`, opacity: Number(tr.q.toFixed(3)) };
+  }
+  const fid = (k: string) => `tb${k}${f}`;
   return (
-    <AbsoluteFill style={{ background: "#20202a" }}>
-      {wb > 0 && (
+    <AbsoluteFill style={{ background: "#20202a", overflow: "hidden" }}>
+      {(wb > 0 || blur > 0.5) && (
         <svg width="0" height="0" style={{ position: "absolute" }}>
-          <filter id={`whip${f}`} x="-10%" y="0%" width="120%" height="100%"><feGaussianBlur stdDeviation={`${(wb * wb * 0.06 * width).toFixed(1)} 0`} edgeMode="duplicate" /></filter>
+          {wb > 0 && <filter id={`whip${f}`} x="-10%" y="0%" width="120%" height="100%"><feGaussianBlur stdDeviation={`${(wb * wb * 0.06 * width).toFixed(1)} 0`} edgeMode="duplicate" /></filter>}
+          {blur > 0.5 && <filter id={fid("s")} x="-10%" y="0%" width="120%" height="100%"><feGaussianBlur stdDeviation={`${blur.toFixed(1)} 0`} edgeMode="duplicate" /></filter>}
         </svg>
       )}
-      <AbsoluteFill style={{ ...(wb > 0 ? { filter: `url(#whip${f})` } : {}), ...(zm > 1 ? { transform: `scale(${zm.toFixed(4)})` } : {}) }}>
-      {kit ? (
-        <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, stencil: false, preserveDrawingBuffer: true, toneMappingExposure: 1.0 }}
-          camera={{ fov: 35, near: 0.05, far: 600 }}>
-          <Inner kit={kit} />
-        </ThreeCanvas>
-      ) : null}
+      <AbsoluteFill key="A" style={{ ...(wb > 0 ? { filter: `url(#whip${f})` } : {}), ...(zm > 1 ? { transform: `scale(${zm.toFixed(4)})` } : {}) }}>
+        <AbsoluteFill style={{ ...stA, ...(blur > 0.5 ? { filter: `url(#${fid("s")})` } : {}) }}>
+          {kit ? <Scene kit={kit} fo={foA} width={width} height={height} /> : null}
+        </AbsoluteFill>
       </AbsoluteFill>
+      {tr && kit ? (
+        <AbsoluteFill key="B" style={{ ...stB, ...(blur > 0.5 ? { filter: `url(#${fid("s")})` } : {}) }}>
+          <Scene kit={kit} fo={foB} width={width} height={height} />
+        </AbsoluteFill>
+      ) : null}
       {fl > 0 && <AbsoluteFill style={{ background: "#fff8ea", opacity: fl }} />}
       {dp > 0 && <AbsoluteFill style={{ background: dc, opacity: dp }} />}
       {(getInputProps() as { nocap?: boolean }).nocap ? null : <Captions />}

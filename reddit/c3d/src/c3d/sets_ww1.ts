@@ -593,7 +593,7 @@ export const updateWW1 = (h: WW1H, si: number, f: number, cam: THREE.Camera, d: 
     h.nml.helmets.children.forEach((c, i) => { c.position.y = 1.0 + rise * up * (0.8 + 0.2 * Math.sin(i * 2)) + 0.01 * Math.sin(f / 6 + i); });
     drift(h.nml.smoke, f, cam, true, 0.35);
   }
-  if (si === 15) h.irChair.visible = !d.nochair;
+  if (si === 15) h.irChair.visible = false; // round 2 (owner 2026-12-05 16:00): no witness chair at all, Dorothy STANDS before the table
   if (si === 18) {
     const so = !!d.somme; h.road.fr.visible = !so; h.road.so.visible = so; h.road.skyF.visible = !so; h.road.skyS.visible = so;
     drift(h.road.smoke, f, cam, !!d.front || so, 0.45);

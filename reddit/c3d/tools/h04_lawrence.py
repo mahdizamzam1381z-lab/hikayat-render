@@ -19,15 +19,67 @@ ZOOM_IN = {r["n"] for r in SL if r["transition"] == "zoom-dissolve"}      # 8 15
 MOVE = {"push": "push", "punch-in": "punch", "pull": "pull", "static": "static", "rise": "rise", "truck": "truckR", "drift": "drift", "shake": "shake", "dutch": "dutch"}
 
 
+# ---------------- round 2 (2026-12-06): camera angles + moves matched to the rival (ref/squire/motion_analysis.md) ----------------
+# Round 1 cameras were almost all frontal (yaw within +-8 deg) at eye level, which reads as a flat stage. The rival films its 3D
+# sets from 3/4 angles, low hero angles on faces and high establishing angles. ANG orbits each shot's camera around its own look
+# point: (extra yaw in degrees, positive = camera swings to +x; extra camera height in metres, negative = low angle looking up).
+ANG = {1: (14, 0), 2: (-14, -0.22), 4: (10, -0.12), 5: (-6, 0), 6: (16, -0.18), 7: (-14, 0), 8: (-16, 0.9), 9: (-14, 0.15),
+       10: (12, -0.15), 11: (0, -0.15), 12: (16, 0), 14: (-14, 0), 15: (-6, 0), 16: (-12, -0.12), 17: (14, 0), 19: (-10, 0),
+       20: (-12, 0.8), 21: (-14, 0), 23: (-16, -0.15), 24: (20, 0), 25: (-6, 0), 28: (-14, 0), 29: (14, -0.3), 32: (-16, -0.22),
+       33: (14, 0), 35: (-6, 0), 38: (-18, 0), 39: (14, 0), 43: (-10, -0.15), 44: (16, 0), 45: (22, 1.0), 46: (14, -0.2),
+       47: (-18, 0), 48: (14, 0.25), 49: (14, 0), 51: (14, 0), 52: (12, -0.3)}
+# push-in speed by tension (rival median 6.3 %/s, p90 15.7 %/s): image scale grows by RATE * seconds over the shot
+RATE = {"H": 0.09, "T": 0.09, "M": 0.065, "C": 0.05}
+DRIFT = [(0.0, 1.0), (-1.0, 0.0), (0.0, 1.0), (1.0, 0.0)]  # push-ins also drift slowly (tilt up / sideways), ~5 % of frame width per second
+PUNCH = {}  # n -> [(frame, zoom)], filled below once the word timings are known
+
+
+def orbit(k, dyaw, dlift):
+    px, py, pz = k["p"]; lx, ly, lz = k["l"]; a = math.radians(dyaw)
+    rx, rz = px - lx, pz - lz
+    return {"p": [round(lx + rx * math.cos(a) + rz * math.sin(a), 4), round(py + dlift, 4), round(lz - rx * math.sin(a) + rz * math.cos(a), 4)], "l": k["l"], "fov": k["fov"]}
+
+
 def sh(n, set_, light, grade, size, k0, actors=(), amt=1.0, **kw):
-    """one shot-list row n (1-based): times, set and camera move come from the shot list; whips paired automatically"""
+    """one shot-list row n (1-based): times, set and camera move come from the shot list. Round 2: whips are 2D slides drawn by
+    Film.tsx (no in-camera yaw), each shot's camera is orbited by ANG, push-ins are paced by tension and drift slowly."""
     r = SL[n - 1]
     assert r["set"] == set_, (n, r["set"], set_)
     a, b = CUT[n - 1], CUT[n]
-    kw.setdefault("whip_in", 1 if n in WHIP_IN else 0)
-    kw.setdefault("whip_out", 1 if (n + 1) in WHIP_IN else 0)
-    shot("s%02d" % n, a, b, set_, light, grade, size, k0, MOVE[r["camera"]], amt, list(actors), **kw)
+    kw.setdefault("whip_in", 0)
+    kw.setdefault("whip_out", 0)
+    if n in ANG:
+        k0 = orbit(k0, *ANG[n])
+    mv = MOVE[r["camera"]]
+    if mv == "push" and amt == 1.0:
+        dur = (b - a) / 30
+        amt = (1 - 1 / (1 + RATE[r["tension"]] * dur)) / 0.12
+        dist = math.dist(k0["p"], k0["l"])
+        dx, dy = DRIFT[n % 4]
+        kw.setdefault("drift", (round(dx * 0.018 * dist * dur, 4), round(dy * 0.018 * dist * dur, 4)))
+    if n in PUNCH:
+        kw.setdefault("punch", PUNCH[n])
+    shot("s%02d" % n, a, b, set_, light, grade, size, k0, mv, amt, list(actors), **kw)
     return a, b
+
+
+def word_at(word, after):
+    """first frame of `word` (prefix match, case-insensitive) spoken at or after frame `after`"""
+    import re
+    key = re.sub(r"[^\w']", "", word.lower())
+    for ws in S.W.shots:
+        for w in ws:
+            if w[1] >= after and re.sub(r"[^\w']", "", w[0].lower()).startswith(key):
+                return w[1]
+    raise KeyError(word)
+
+
+# same-setup punch-in cuts on stressed words (rival: 12 of 136 transitions, x1.10-1.31)
+for n, wd, z in [(9, "refuses", 1.18), (17, "ordinary", 1.15), (23, "corset", 1.2), (45, "interrogate", 1.25), (48, "prostitute", 1.3),
+                 (50, "word", 1.2), (52, "asylum", 1.2)]:
+    c = word_at(wd, CUT[n - 1])
+    assert CUT[n - 1] + 8 <= c <= CUT[n] - 8, (n, wd, CUT[n - 1], c, CUT[n])
+    PUNCH[n] = [(c, z)]
 
 
 def D(a, **k):  # Dorothy keys helper
@@ -58,9 +110,9 @@ sh(4, TN, "trenchNight", "cold", "CU", frame([H(TN, 0.1, -2.85, y=0.45, s=DS)], 
    [A("dsol", D(a, **DOR1, expr="dazed", facing=0, armL="rest", armR="rest", tilt=7), D(a + 10, tilt=-8, tw=True), D(b, tilt=6, tw=True))], dof=16, focus=[660.1, 1.2, -9.0])
 # 5 "and a medic opens your uniform," - MCU: she slumps on the step, a medic kneels and reaches for her tunic buttons
 a, b = CUT[4], CUT[5]
-sh(5, TN, "trenchNight", "cold", "MCU", frame([H(TN, 0.2, -2.85, "sit", s=DS), H(TN, 0.68, -2.4, "sit")], "MCU", yaw=-8),
+sh(5, TN, "trenchNight", "cold", "MCU", frame([H(TN, 0.2, -2.85, "sit", s=DS), H(TN, 0.68, -2.4, "sit")], "MCU", yaw=-8, dx=-0.025, H=3.1),
    [A("dsol", D(a, x=0.2, z=-2.85, mode="sit", expr="dazed", facing=1, look=0.3, armL="rest", armR="rest", tilt=8), D(S.w(1, "opens"), expr="panic", tilt=2)),
-    A("medic", K(a, x=0.68, z=-2.4, mode="sit", expr="worried", facing=-1, look=-0.5, armL="rest", armR="rest"), K(a + 14, armR="reach"))], dof=10)
+    A("medic", K(a, x=0.68, z=-2.4, mode="sit", expr="worried", facing=-1, look=-0.5, armL="rest", armR="rest"), K(a + 14, armR="reach"))], dof=10, drift=(0, 0.06))
 # 6 (whip in) "every man who helped you" - two Tommies who helped her freeze in alarm
 a, b = CUT[5], CUT[6]
 sh(6, TN, "trenchNight", "cold", "MED", frame([H(TN, -0.3, -1.8), H(TN, 0.3, -1.9)], "MED", yaw=6),
@@ -112,7 +164,7 @@ sh(12, FRD, "sunset", "golden", "MED", frame([H(FRD, -0.45, -2.05, "sit", y=0.35
    dress={"bike": {"x": -0.85, "z": -2.0, "x1": -0.35, "f0": a, "f1": a + 14}}, dof=6)
 # 13 "arrest you" - CU punch-in: her wrist grabbed, the bicycle falls
 a, b = CUT[12], CUT[13]
-sh(13, FRD, "sunset", "golden", "CU", frame([(1080 - 0.3, 1.25, -2.0)], "CU", yaw=6, dx=0.04),  # fix 6b: dx 0.04 clears the EDGE flag on Dorothy
+sh(13, FRD, "sunset", "golden", "CU", frame([(1080 - 0.3, 1.25, -2.0)], "CU", yaw=6, dx=0.1),  # fix 6b: dx 0.04 clears the EDGE flag on Dorothy
    [A("dorothy", D(a, x=-0.52, z=-2.05, expr="shock", facing=1, armL="rest", armR="reach"), D(a + 6, tilt=6)),
     A("ge0", K(a, x=-0.08, z=-1.95, expr="stern", facing=-1, armL="rest", armR="reach"), main=False)],
    dress={"bike": {"x": -0.75, "z": -2.25, "fall": a + 2}}, dof=8)
@@ -281,10 +333,12 @@ sh(40, DG, "candle", "ww1", "ECU", frame([(780 - 0.2, 0.95, -1.0)], "ECU", frac=
 a, b = CUT[40], CUT[41]
 sh(41, DG, "candle", "ww1", "WIDE", frame([H(DG, 0.45, -0.9, s=DS), (780 + 0.45 - 1.25, 0.45, -0.9)], "WIDE", yaw=-6, frac=0.215, lift=1.6), roll=(0, -12),
    actors=[A("dsol", D(a, x=0.45, z=-0.9, expr="dazed", facing=0, armL="rest", armR="rest", lean=0), D(a + 4, lean=0), D(a + 16, lean=76, tw=True), D(a + 17, expr="crushed"))], dof=3)
-# 42 "So you confess to a sergeant." - MED over-the-shoulder: she confesses, the sergeant listens
+# 42 "So you confess to a sergeant." - MED two-shot from a 3/4 angle: she (sitting on the crate) confesses, the sergeant listens
+# round 2: was an over-the-shoulder with Dorothy as a foreground card cut by the left edge of the frame (owner saw her clipped);
+# both heads are now framed (cards have no back view, so a true over-the-shoulder cannot be drawn).
 a, b = CUT[41], CUT[42]
-sh(42, DG, "candle", "ww1", "MED", frame([H(DG, 0.7, -2.0)], "MED", yaw=-22, dx=0.08),
-   [A("dkhaki", D(a, x=-0.45, z=-0.95, mode="sit", expr="sad", facing=1, look=0.5, armL="rest", armR="rest"), main=False),
+sh(42, DG, "candle", "ww1", "MED", frame([H(DG, -0.45, -0.95, "sit", s=DS), H(DG, 0.7, -2.0)], "MED", yaw=-15, frac=0.3),
+   [A("dkhaki", D(a, x=-0.45, z=-0.95, mode="sit", expr="sad", facing=1, look=0.5, armL="rest", armR="rest")),
     A("sergeant", K(a, x=0.7, z=-2.0, expr="neutral", facing=-1, look=-0.4, armL="hip", armR="rest"), K(a + 30, expr="thoughtful"))], dof=10)
 # 43 "Instead of a hero, the army sees a spy." - CU punch-in: shock turns to suspicion
 a, b = CUT[42], CUT[43]
@@ -302,11 +356,11 @@ GX = [-2.5, -1.5, -0.5, 0.5, 1.5, 2.5]
 OX = [-2.9, -1.95, -1.0, 1.0, 1.95, 2.9]
 gens = lambda a, expr="stern": [A("gen%d" % i, K(a, x=x, z=-2.85, mode="sit", expr=expr if i % 2 else "suspicious", facing=(1 if x < 0 else -1), look=0.3 * (1 if x < 0 else -1), armL="rest", armR="rest"), main=False) for i, x in enumerate(GX)]
 offs = lambda a: [A("so%d" % i, K(a, x=x, z=-3.3, expr="cold" if i % 2 else "stern", facing=(1 if x < 0 else -1), cross=bool(i % 2), armL="rest", armR="rest"), main=False) for i, x in enumerate(OX)]
-DCH = dict(x=0.0, z=-0.95, mode="sit")
+DCH = dict(x=0.0, z=-0.95)  # round 2 (owner 2026-12-05 16:00): the chair is gone, Dorothy STANDS before the table
 # fix 6b: the witness chair used to stand at z -0.9 turned to the table, so its back sat between the camera and Dorothy (and
 # in front of the generals / the affidavit). sets_ww1.ts now puts it BEHIND her (centre z -1.2, back at z -1.4, facing the
 # camera); shots without her hide it with dress nochair so it never cuts into the generals, the officers or the insert.
-NOCH = {"nochair": True}
+NOCH = {}  # round 2: the chair is hidden in every shot (sets_ww1.ts), so no per-shot dress is needed
 # 45 "Six generals and twenty officers interrogate you." - WIDE: the long table, she is tiny in the chair
 a, b = CUT[44], CUT[45]
 sh(45, IR, "chateau", "ww1", "WIDE", frame([(900 + 0.0, 1.05, -2.4)], "WIDE", yaw=0, lift=0.4),
@@ -322,9 +376,9 @@ sh(47, IR, "chateau", "ww1", "MED", frame([H(IR, -1.25, -3.3), H(IR, -0.75, -3.3
     A("so2", K(a, x=-0.75, z=-3.3, expr="suspicious", facing=-1, look=-0.4, tilt=-7, armL="rest", armR="rest"))], dress=NOCH, dof=8)
 # 48 "it means prostitute." - MCU push: Dorothy blinks, confused
 a, b = CUT[47], CUT[48]
-sh(48, IR, "chateau", "ww1", "MCU", frame([H(IR, 0.0, -0.95, "sit", s=0.84)], "MCU", yaw=-5),
+sh(48, IR, "chateau", "ww1", "MCU", frame([H(IR, 0.0, -0.95, s=0.84)], "MCU", yaw=-5),
    [A("dkhaki", D(a, **DCH, scale=0.84, expr="dazed", facing=0, look=-0.4, armL="rest", armR="rest"), D(a + 16, look=0.4), D(a + 30, expr="nervous", look=0))], dof=12)
-# 49 "So I often appeared to be telling lies." - high WIDE pull: she shrinks in the chair
+# 49 "So I often appeared to be telling lies." - high WIDE pull: she shrinks, standing alone before the table
 a, b = CUT[48], CUT[49]
 sh(49, IR, "chateau", "ww1", "WIDE", frame([(900 + 0.0, 0.9, -1.4)], "WIDE", lift=3.0, yaw=8), amt=1.4,
    actors=gens(a, "cold") + [A("dkhaki", D(a, **DCH, scale=0.84, expr="sad", facing=0, armL="rest", armR="rest", tilt=0, y=0), D(b, tilt=-10, y=-0.06, tw=True), main=False)], dof=2)
@@ -348,11 +402,10 @@ sh(53, AS, "rain", "cold", "MCU", frame([H(AS, 14.0, -2.6, s=DS)], "MCU", yaw=0)
    actors=[A("dold", D(a, x=14.0, z=-2.6, expr="sad", facing=0, look=0.2, armL="rest", armR="rest"), D(a + 30, look=-0.1))], dof=8)
 
 # ---------------- transitions ----------------
-DIP = "#0b0d16"
-zooms, dips = [], []
-for n in sorted(ZOOM_IN):
-    c = CUT[n - 1]; zooms.append([c, 7]); dips.append([c - 7, c, c + 7, DIP, 0.82])
-whips = [[CUT[n - 1], 1] for n in sorted(WHIP_IN)]
+# round 2: whip-slides and zoom-dissolves are real two-picture transitions drawn by Film.tsx (story keys slides / xfades), 6 frames
+# at 30 fps centred on the cut (rival 12 / 11 frames at 60 fps). No dark dips any more (the rival's dissolves do not dip).
+slides = [[CUT[n - 1], 6] for n in sorted(WHIP_IN)]
+xfades = [[CUT[n - 1], 6] for n in sorted(ZOOM_IN)]
 kicks = [[SLAM, 0.016], [CUT[12] + 9, 0.012], [STAMP, 0.016], [CUT[37] + 1, 0.02], [CUT[37] + 13, 0.018], [CUT[40] + 16, 0.014]]
-st = S.write(kicks=kicks, dips=dips, whips=whips, voice="voice_h04_lawrence.wav", zooms=zooms)
-print("cuts", CUT[:5], "...", CUT[-3:], "whips", whips, "zooms", zooms)
+st = S.write(kicks=kicks, dips=[], whips=[], voice="voice_h04_lawrence.wav", slides=slides, xfades=xfades)
+print("cuts", CUT[:5], "...", CUT[-3:], "slides", slides, "xfades", xfades, "punch", PUNCH)

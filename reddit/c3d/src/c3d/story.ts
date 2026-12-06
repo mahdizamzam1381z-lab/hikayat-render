@@ -41,6 +41,13 @@ export type Story = {
   whips?: [number, number][];
   /** zoom-dissolves (WWI pack): [cut frame, half-length in frames]; the picture scales up into the cut and settles after it (pair with a dip) */
   zooms?: [number, number][];
+  /** round 2 (h04, 2026-12-06), rival-measured 2D transitions drawn from TWO scene renders during the window:
+   *  slides = whip-slide [cut frame, window frames]: new shot enters from the right, old pushed off left, horizontal blur, ease-in-out;
+   *  xfades = zoom-dissolve [cut frame, window frames]: real cross-fade while the outgoing picture zooms in and the incoming settles. */
+  slides?: [number, number][];
+  /** vertical captions: set false to switch off the loop caption (first word in the last 6 frames) */
+  vertical_loop?: boolean;
+  xfades?: [number, number][];
 };
 // story is chosen by the input prop {"story":"story2"|"story3"} (default story1, so story 1 renders exactly as before).
 // Each story JSON names its own voice in public/: story1 voice.wav (= voice_story1.wav), story2 voice_story2.wav, story3 voice_story3.wav

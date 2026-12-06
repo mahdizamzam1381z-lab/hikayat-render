@@ -32,8 +32,8 @@ const VerticalCaptions: React.FC<{ width: number; height: number }> = ({ width, 
           const on = shown(w);
           const a0 = f >= loopStart && g === groups[0] && f >= STORY.frames - 6 ? loopStart : w[1] - 1;
           const t = Math.min(1, Math.max(0, (f - a0) / 4));
-          const pop = 1.18 - 0.18 * (1 - Math.pow(1 - t, 3));
-          return <span key={i} style={{ display: "inline-block", visibility: on ? "visible" : "hidden", transform: `scale(${on ? pop.toFixed(4) : 1})`, transformOrigin: "50% 60%", marginLeft: i ? "0.3em" : 0 }}>{w[0].toUpperCase()}</span>;
+          const pop = 1.12 - 0.12 * (1 - Math.pow(1 - t, 3)); // after h04 round 2: 1.18 + 0.3em gap let a popping word touch its neighbour (TENYEARS) for ~2 f
+          return <span key={i} style={{ display: "inline-block", visibility: on ? "visible" : "hidden", transform: `scale(${on ? pop.toFixed(4) : 1})`, transformOrigin: "50% 60%", marginLeft: i ? "0.42em" : 0 }}>{w[0].toUpperCase()}</span>;
         })}
       </div>
     </AbsoluteFill>

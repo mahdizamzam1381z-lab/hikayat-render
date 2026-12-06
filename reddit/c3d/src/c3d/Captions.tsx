@@ -33,7 +33,7 @@ const VerticalCaptions: React.FC<{ width: number; height: number }> = ({ width, 
           const a0 = f >= loopStart && g === groups[0] && f >= STORY.frames - 6 ? loopStart : w[1] - 1;
           const t = Math.min(1, Math.max(0, (f - a0) / 4));
           const pop = 1.18 - 0.18 * (1 - Math.pow(1 - t, 3));
-          return <span key={i} style={{ display: "inline-block", visibility: on ? "visible" : "hidden", transform: `scale(${on ? pop.toFixed(4) : 1})`, transformOrigin: "50% 60%" }}>{(i ? "\u00A0" : "") + w[0].toUpperCase()}</span>;
+          return <span key={i} style={{ display: "inline-block", visibility: on ? "visible" : "hidden", transform: `scale(${on ? pop.toFixed(4) : 1})`, transformOrigin: "50% 60%", marginLeft: i ? "0.3em" : 0 }}>{w[0].toUpperCase()}</span>;
         })}
       </div>
     </AbsoluteFill>

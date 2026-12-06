@@ -26,7 +26,7 @@ MOVE = {"push": "push", "punch-in": "punch", "pull": "pull", "static": "static",
 ANG = {1: (14, 0), 2: (-14, -0.22), 4: (10, -0.12), 5: (-6, 0), 6: (16, -0.18), 7: (-14, 0), 8: (-16, 0.9), 9: (-14, 0.15),
        10: (12, -0.15), 11: (0, -0.15), 12: (16, 0), 14: (-14, 0), 15: (-6, 0), 16: (-12, -0.12), 17: (14, 0), 19: (-10, 0),
        20: (-12, 0.8), 21: (-14, 0), 23: (-16, -0.15), 24: (20, 0), 25: (-6, 0), 28: (-14, 0), 29: (14, -0.3), 32: (-16, -0.22),
-       33: (14, 0), 35: (-6, 0), 38: (-18, 0), 39: (14, 0), 43: (-10, -0.15), 44: (16, 0), 45: (22, 1.0), 46: (14, -0.2),
+       33: (14, 0), 35: (-6, 0), 38: (-18, 0), 39: (14, 0), 43: (-10, -0.15), 44: (16, 0), 45: (22, 1.0), 46: (14, 0.12),
        47: (-18, 0), 48: (14, 0.25), 49: (14, 0), 51: (14, 0), 52: (12, -0.3)}
 # push-in speed by tension (rival median 6.3 %/s, p90 15.7 %/s): image scale grows by RATE * seconds over the shot
 RATE = {"H": 0.09, "T": 0.09, "M": 0.065, "C": 0.05}
@@ -75,7 +75,7 @@ def word_at(word, after):
 
 
 # same-setup punch-in cuts on stressed words (rival: 12 of 136 transitions, x1.10-1.31)
-for n, wd, z in [(9, "refuses", 1.18), (17, "ordinary", 1.15), (23, "corset", 1.2), (45, "interrogate", 1.25), (48, "prostitute", 1.3),
+for n, wd, z in [(9, "refuses", 1.18), (17, "ordinary", 1.15), (23, "corset", 1.2), (45, "interrogate", 1.12), (48, "prostitute", 1.3),
                  (50, "word", 1.2), (52, "asylum", 1.2)]:
     c = word_at(wd, CUT[n - 1])
     assert CUT[n - 1] + 8 <= c <= CUT[n] - 8, (n, wd, CUT[n - 1], c, CUT[n])
@@ -363,7 +363,7 @@ DCH = dict(x=0.0, z=-0.95)  # round 2 (owner 2026-12-05 16:00): the chair is gon
 NOCH = {}  # round 2: the chair is hidden in every shot (sets_ww1.ts), so no per-shot dress is needed
 # 45 "Six generals and twenty officers interrogate you." - WIDE: the long table, she is tiny in the chair
 a, b = CUT[44], CUT[45]
-sh(45, IR, "chateau", "ww1", "WIDE", frame([(900 + 0.0, 1.05, -2.4)], "WIDE", yaw=0, lift=0.4),
+sh(45, IR, "chateau", "ww1", "WIDE", frame([(900 - 0.45, 1.05, -2.4)], "WIDE", yaw=0, lift=0.4),
    gens(a) + offs(a) + [A("dkhaki", D(a, **DCH, scale=0.84, expr="nervous", facing=0, armL="rest", armR="rest"), main=False)], dof=2)
 # 46 "They keep asking if you're a 'camp follower'," - CU punch-in: a general leans in
 a, b = CUT[45], CUT[46]

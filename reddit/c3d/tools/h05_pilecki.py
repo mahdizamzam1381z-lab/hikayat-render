@@ -11,7 +11,7 @@ import json, math, os, re
 from short_lib import Short, K, punch_cut, ROOT
 from author import key, SET_X
 
-FR = 2222  # 74.067 s; voice_h05_pilecki.wav is padded to exactly this length
+FR = 2233  # 74.433 s (re-paced 2026-12-06 07:45: gaps capped 0.15 s); voice_h05_pilecki.wav is padded to exactly this length
 S = Short("h05_pilecki", FR)
 A = S.A
 DS = 1.0
@@ -247,7 +247,7 @@ shot(15, a, b, WAR, "warsaw", "warsaw", [(a, orb(WAR, (0, 0.5, -3), 42, 14, 62, 
 a, b = T(16)
 shot(16, a, b, WAR, "warsaw", "warsaw", [(a, orb(WAR, (0.4, 1.5, -4.8), 4.4, -6, -14, 36, up=0.2)), (b, orb(WAR, (0.4, 1.5, -4.8), 3.6, -2, -16, 36, up=0.2))],
      [P("pciv", a, 0.4, -4.8, expr="stern", facing=0, armL="rest", armR="rest")] + [A("wc%d" % i, K(a, x=x0, z=z0, expr="panic", facing=0, armL="rest", armR="rest"), K(b, x=x1, walk=True), main=False)
-                                                                                for i, (x0, x1, z0) in enumerate([(-2.5, 3.5, -3.9), (3.2, -2.8, -3.4), (-3.0, 2.0, -5.3)])],
+                                                                                for i, (x0, x1, z0) in enumerate([(-2.6, 3.4, -5.7), (3.4, -2.6, -5.5), (-3.2, 2.4, -5.9)])],
      dress={"trucks": True}, dof=10, label="LOW -14")
 # 17 "you let them take you." - HIGH angle 65 deg: two guards take his arms and walk him to the lorry; crane up/back
 a, b = T(17)
@@ -264,7 +264,7 @@ COL = lambda a, b, z0, z1: [A("pr%d" % i, K(a, x=-1.0 + (i % 3) * 1.0, z=z0 + (i
 a, b = T(18)
 m = a + (b - a) * 2 // 5
 shot(18, a, b, CAMP, *DAY, [(a, orb(CAMP, (0, 2.6, 10), 7.5, 0, -14, 40)), (m, orb(CAMP, (0, 2.4, 9.5), 8.0, 0, -6, 40)), (b, orb(CAMP, (0, 0, 6), 22, 0, 70, 40))],
-     COL(a, b, 13.5, 4.0) + [A("pciv", K(a, x=0.0, z=14.7, expr="stern", facing=0, armL="rest", armR="rest"), K(b, z=5.2, walk=True), main=False),
+     COL(a, b, 11.0, 2.0) + [A("pciv", K(a, x=0.0, z=12.2, expr="stern", facing=0, armL="rest", armR="rest"), K(b, z=3.2, walk=True), main=False),
                              A("gd2", K(a, x=2.3, z=10.8, expr="stern", facing=-1, armL="rest", armR="rest"), main=False)], dof=0, label="LOW -14 -> crane up -> HIGH 70")
 
 # ======================= the camp =======================
@@ -308,15 +308,15 @@ def cells(a, centers, who_first="ppris"):
 
 # 24 "Cells of five men" - TOP-DOWN (84 deg) over five men sitting in a ring in the aisle, slow rotation
 a, b = T(24)
-shot(24, a, b, BAR, "barrack", "cold", [(a, orb(BAR, (0, 0.4, -2.8), 3.6, 0, 84, 36)), (b, orb(BAR, (0, 0.4, -2.8), 3.3, 12, 84, 36))],
+shot(24, a, b, BAR, "barrack", "cold", [(a, orb(BAR, (0, 0.4, -2.8), 5.6, 0, 84, 36)), (b, orb(BAR, (0, 0.4, -2.8), 5.0, 12, 84, 36))],
      cells(a, [(0, -2.8)]), dof=0, label="TOP 84")
 # 25 "grow into a secret army," - crane UP (pull-out ~50 %/s) over the roofless block: three rings of five
 a, b = T(25)
-shot(25, a, b, BAR, "barrack", "cold", [(a, orb(BAR, (0, 0.4, -2.8), 3.5, 12, 84, 36)), (b, orb(BAR, (0, 0.4, -5.4), 11.5, 16, 78, 40))],
+shot(25, a, b, BAR, "barrack", "cold", [(a, orb(BAR, (0, 0.4, -2.8), 5.0, 12, 84, 36)), (b, orb(BAR, (0, 0.4, -5.4), 12.5, 16, 78, 40))],
      cells(a, [(0, -2.8), (0, -5.5), (0, -8.2)]), dof=0, label="TOP 84 -> 78 crane up")
 # 26 "inside the wire." - LOW angle at the fence: barbed wire in the foreground, a tower and its beam above; push
 a, b = T(26)
-shot(26, a, b, CAMPN, *NIGHT, [(a, orb(CAMPN, (29.6, 3.0, -20.5), 4.4, -80, -18, 38)), (b, orb(CAMPN, (29.6, 3.3, -20.5), 3.8, -76, -24, 38))], [], dress={"night": True}, dof=6, label="LOW -20")
+shot(26, a, b, CAMPN, *NIGHT, [(a, orb(CAMPN, (29.0, 3.2, -19.0), 8.0, -62, -14, 40)), (b, orb(CAMPN, (29.0, 3.4, -19.0), 6.8, -58, -18, 40))], [], dress={"night": True}, dof=1, label="LOW -14")
 
 # ======================= reports, radio =======================
 # 27 "Released prisoners smuggle your reports" - eye-level insert: a folded report slides into a coat seam
@@ -365,11 +365,11 @@ shot(35, a, b, BAK, "oven", "amber", [(a, orb(BAK, (0.6, 1.35, -1.9), 4.6, 20, 5
       P("pr5", a, 1.6, -1.95, main=False, expr="nervous", facing=-1, armL="rest", armR="carry", holdR="loaf")], dof=8, label="eye 3/4")
 # 36 "outside the fence." - HIGH 58 deg outside: the bakery door in front, the double fence + tower behind it; crane down
 a, b = T(36)
-shot(36, a, b, CAMPN, *NIGHT, [(a, orb(CAMPN, (37.0, 1.0, -3.0), 20, 35, 60, 38)), (b, orb(CAMPN, (37.0, 1.0, -3.0), 15, 30, 52, 38))], [], dress={"night": True}, dof=0, label="HIGH 60 -> 52")
+shot(36, a, b, CAMPN, *NIGHT, [(a, orb(CAMPN, (38.0, 1.0, -3.0), 24, 60, 48, 40)), (b, orb(CAMPN, (38.0, 1.0, -3.0), 20, 56, 42, 40))], [], dress={"night": True}, dof=0, label="HIGH 60 -> 52")
 # 37 "You force a metal door," - LOW: he throws his shoulder into the iron door, it bursts open (kick)
 a, b = T(37)
 DOOR = a + 10
-shot(37, a, b, BAK, "oven", "amber", [(a, orb(BAK, (2.75, 1.35, -1.0), 3.0, -30, -12, 36, up=0.15)), (b, orb(BAK, (2.75, 1.35, -1.0), 2.6, -26, -14, 36, up=0.15))],
+shot(37, a, b, BAK, "oven", "amber", [(a, orb(BAK, (2.55, 1.35, -1.1), 4.0, -32, -12, 36, up=0.13)), (b, orb(BAK, (2.55, 1.35, -1.1), 3.5, -28, -14, 36, up=0.13))],
      [A("ppris", K(a, x=2.7, z=-1.0, expr="stern", facing=1, armL="reach", armR="reach", lean=-6), K(DOOR, x=3.0, expr="panic", lean=-12, tw=True))], dress={"door": [DOOR, DOOR + 6]}, dof=10, label="LOW -12")
 # 38 "cut the telephone line," - eye-level insert: pliers bite through the wire at the pole
 a, b = T(38)
@@ -401,8 +401,8 @@ shot(42, a, b, SAFE, "dawn", "dawn", [(a, orb(SAFE, (0, 1.5, -4), 36, 25, 55, 40
      [A("ppris", K(a, x=0.2, z=9.0, expr="tired", facing=0, armL="rest", armR="rest"), K(b, z=2.0, walk=True), main=False)], dof=0, label="AERIAL 55 -> 40")
 # 43 "Its owner?" - eye-level: the door opens, a man stands in the warm doorway
 a, b = T(43)
-shot(43, a, b, SAFE, "dawn", "dawn", [(a, orb(SAFE, (0.35, 1.6, -2.3), 5.2, 22, 4, 36, up=0.12)), (b, orb(SAFE, (0.35, 1.6, -2.3), 4.6, 18, 4, 36, up=0.12))],
-     [P("ppris", a, 0.75, -1.5, y=0.25, expr="tired", facing=-1, look=-0.4, armL="rest", armR="rest"), A("seraf", K(a, x=0.0, z=-2.85, y=0.25, expr="neutral", facing=0, armL="rest", armR="rest"), K(a + 10, expr="suspicious"))],
+shot(43, a, b, SAFE, "dawn", "dawn", [(a, orb(SAFE, (0.5, 1.6, -2.2), 5.2, -16, 4, 36, up=0.12)), (b, orb(SAFE, (0.5, 1.6, -2.2), 4.6, -12, 4, 36, up=0.12))],
+     [P("ppris", a, 1.25, -1.35, y=0.25, expr="tired", facing=-1, look=-0.4, armL="rest", armR="rest"), A("seraf", K(a, x=0.0, z=-2.85, y=0.25, expr="neutral", facing=0, armL="rest", armR="rest"), K(a + 10, expr="suspicious"))],
      dress={"door": [a, a + 10]}, dof=8, label="eye")
 # 44 "The real Tomasz Serafinski." - LOW CU on the owner, punch-in on the name
 a, b = T(44)
@@ -422,7 +422,7 @@ shot(46, a, b, WAR, "campNight", "cold", [(a, orb(WAR, (0.9, 1.3, -3.6), 5.6, 16
 a, b = T(47)
 shot(47, a, b, WAR, "campNight", "cold", [(a, orb(WAR, (1.2, 0, -4.2), 12, 0, 80, 38)), (b, orb(WAR, (1.2, 0, -4.2), 7.5, 6, 76, 38))],
      [P("psuit", a, 1.2, -4.4, expr="worried", facing=0, armL="rest", armR="rest", main=False)] +
-     [A("sp%d" % i, K(a, x=x0, z=z0, expr="cold", facing=0, armL="rest", armR="rest"), K(b, x=x1, z=z1, walk=True), main=False) for i, (x0, z0, x1, z1) in enumerate([(-1.6, -2.2, 0.4, -3.8), (3.6, -2.4, 2.0, -3.9), (1.2, -1.0, 1.2, -3.4)])],
+     [A("sp%d" % i, K(a, x=x0, z=z0, expr="cold", facing=0, armL="rest", armR="rest"), K(b, x=x1, z=z1, walk=True), main=False) for i, (x0, z0, x1, z1) in enumerate([(-0.6, -4.9, 0.4, -4.2), (3.0, -5.0, 2.0, -4.3), (1.2, -5.8, 1.2, -5.0)])],
      dress={"night": True, "car": [0, 1]}, dof=0, label="TOP 80 -> 76 crane down")
 # 48 "arrest you." - eye-level insert: handcuffs click shut
 a, b = T(48)

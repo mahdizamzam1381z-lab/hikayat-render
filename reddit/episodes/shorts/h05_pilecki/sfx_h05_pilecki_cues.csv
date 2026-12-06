@@ -1,0 +1,234 @@
+kind,frame_a,frame_b,sec_a,sec_b,sample,src_offset_s,level_dbfs,note
+bed,0,264,0.00,8.80,raw:w_wind_night,3,rms -27,open wind over the camp
+bed,0,264,0.00,8.80,raw:w_march,2,rms -37,distant shuffling columns
+bed,0,264,0.00,8.80,raw:steps_gravel,1,rms -36,boots on gravel
+bed,264,433,8.80,14.43,raw:bedroom_night_tone,6,rms -33,cellar room tone
+bed,264,433,8.80,14.43,raw:w_drip,8,rms -36,water drips
+bed,264,433,8.80,14.43,raw:w_clock,7,rms -38,clock
+bed,433,457,14.43,15.23,raw:w_wind_night,9,rms -27,open wind over the camp
+bed,433,457,14.43,15.23,raw:w_march,8,rms -37,distant shuffling columns
+bed,433,457,14.43,15.23,raw:steps_gravel,7,rms -36,boots on gravel
+bed,457,564,15.23,18.80,raw:bedroom_night_tone,3,rms -33,cellar room tone
+bed,457,564,15.23,18.80,raw:w_drip,5,rms -36,water drips
+bed,457,564,15.23,18.80,raw:w_clock,4,rms -38,clock
+bed,564,665,18.80,22.17,raw:p_truck,16,rms -28,lorry engines idling
+bed,564,665,18.80,22.17,raw:w_murmur_men,10,rms -33,voices in the street
+bed,564,665,18.80,22.17,raw:steps_gravel,8,rms -33,running feet
+bed,665,740,22.17,24.67,raw:w_wind_night,3,rms -27,open wind over the camp
+bed,665,740,22.17,24.67,raw:w_march,2,rms -37,distant shuffling columns
+bed,665,740,22.17,24.67,raw:steps_gravel,1,rms -36,boots on gravel
+bed,740,796,24.67,26.53,raw:w_wind_night,30,rms -33,wind outside the block
+bed,740,796,24.67,26.53,raw:w_murmur_men,25,rms -38,muffled voices
+bed,740,796,24.67,26.53,raw:kitchen_tone,6,rms -38,room tone
+bed,796,812,26.53,27.07,raw:w_wind_night,14,rms -27,night wind
+bed,796,812,26.53,27.07,raw:crickets_yard,7,rms -31,crickets
+bed,796,812,26.53,27.07,raw:w_owl_crickets,9,rms -34,owl far off
+bed,812,946,27.07,31.53,raw:w_wind_night,30,rms -32,wind outside
+bed,812,946,27.07,31.53,raw:crickets_yard,14,rms -37,crickets through the walls
+bed,812,946,27.07,31.53,raw:bedroom_night_tone,3,rms -36,night room tone
+bed,946,973,31.53,32.43,raw:w_wind_night,10,rms -27,night wind
+bed,946,973,31.53,32.43,raw:crickets_yard,3,rms -31,crickets
+bed,946,973,31.53,32.43,raw:w_owl_crickets,5,rms -34,owl far off
+bed,973,1013,32.43,33.77,raw:w_wind_night,25,rms -33,wind outside the block
+bed,973,1013,32.43,33.77,raw:w_murmur_men,20,rms -38,muffled voices
+bed,973,1013,32.43,33.77,raw:kitchen_tone,1,rms -38,room tone
+bed,1013,1040,33.77,34.67,raw:bedroom_night_tone,6,rms -33,cellar room tone
+bed,1013,1040,33.77,34.67,raw:w_drip,8,rms -36,water drips
+bed,1013,1040,33.77,34.67,raw:w_clock,7,rms -38,clock
+bed,1040,1106,34.67,36.87,raw:w_wind_night,29,rms -33,wind outside the block
+bed,1040,1106,34.67,36.87,raw:w_murmur_men,24,rms -38,muffled voices
+bed,1040,1106,34.67,36.87,raw:kitchen_tone,5,rms -38,room tone
+bed,1106,1193,36.87,39.77,raw:w_wind_night,3,rms -27,open wind over the camp
+bed,1106,1193,36.87,39.77,raw:w_march,2,rms -37,distant shuffling columns
+bed,1106,1193,36.87,39.77,raw:steps_gravel,1,rms -36,boots on gravel
+bed,1193,1220,39.77,40.67,raw:w_wind_night,12,rms -27,night wind
+bed,1193,1220,39.77,40.67,raw:crickets_yard,5,rms -31,crickets
+bed,1193,1220,39.77,40.67,raw:w_owl_crickets,7,rms -34,owl far off
+bed,1220,1263,40.67,42.10,raw:p_fire,4,rms -24,oven fire
+bed,1220,1263,40.67,42.10,raw:kitchen_tone,6,rms -35,bakery room tone
+bed,1263,1302,42.10,43.40,raw:w_wind_night,12,rms -27,night wind
+bed,1263,1302,42.10,43.40,raw:crickets_yard,5,rms -31,crickets
+bed,1263,1302,42.10,43.40,raw:w_owl_crickets,7,rms -34,owl far off
+bed,1302,1333,43.40,44.43,raw:p_fire,2,rms -24,oven fire
+bed,1302,1333,43.40,44.43,raw:kitchen_tone,4,rms -35,bakery room tone
+bed,1333,1389,44.43,46.30,raw:w_wind_night,12,rms -27,night wind
+bed,1333,1389,44.43,46.30,raw:crickets_yard,5,rms -31,crickets
+bed,1333,1389,44.43,46.30,raw:w_owl_crickets,7,rms -34,owl far off
+bed,1389,1462,46.30,48.73,raw:w_owl_crickets,13,rms -28,night meadow
+bed,1389,1462,46.30,48.73,raw:w_wind_night,38,rms -30,wind in birches
+bed,1389,1462,46.30,48.73,raw:p_run_grass,4,rms -24,running through grass
+bed,1462,1583,48.73,52.77,raw:birds_spring,15,rms -26,dawn birds by the manor
+bed,1462,1583,48.73,52.77,raw:w_wind_night,50,rms -36,breeze
+bed,1583,1617,52.77,53.90,raw:w_wind_night,16,rms -26,wind through ruins
+bed,1583,1617,52.77,53.90,raw:w_debris,1,rms -36,rubble trickles
+bed,1617,1716,53.90,57.20,raw:car_idle,3,rms -30,car engine
+bed,1617,1716,53.90,57.20,raw:crickets_yard,9,rms -36,night
+bed,1617,1716,53.90,57.20,raw:w_wind_night,20,rms -33,wind
+bed,1716,1768,57.20,58.93,raw:hospital_tone,2,rms -31,cold corridor hum
+bed,1716,1768,57.20,58.93,raw:w_drip,10,rms -34,drips
+bed,1768,1887,58.93,62.90,raw:w_murmur_men,34,rms -28,courtroom murmur
+bed,1768,1887,58.93,62.90,raw:w_clock,12,rms -34,clock
+bed,1887,1943,62.90,64.77,raw:hospital_tone,5,rms -31,cold corridor hum
+bed,1887,1943,62.90,64.77,raw:w_drip,13,rms -34,drips
+bed,1943,1992,64.77,66.40,raw:birds_spring,6,rms -29,dawn birds
+bed,1943,1992,64.77,66.40,raw:w_wind_night,44,rms -33,soft wind
+bed,1992,2080,66.40,69.33,raw:bedroom_night_tone,5,rms -33,cellar room tone
+bed,1992,2080,66.40,69.33,raw:w_drip,7,rms -36,water drips
+bed,1992,2080,66.40,69.33,raw:w_clock,6,rms -38,clock
+bed,2080,2222,69.33,74.07,raw:w_wind_night,4,rms -27,open wind over the camp
+bed,2080,2222,69.33,74.07,raw:w_march,3,rms -37,distant shuffling columns
+bed,2080,2222,69.33,74.07,raw:steps_gravel,2,rms -36,boots on gravel
+bed,1040,1106,34.67,36.87,raw:p_radio_static,2,rms -31,the home-made radio hisses
+bed,1106,1193,36.87,39.77,raw:h_heartbeat,0,rms -30,the hunt: heartbeat
+bed,665,716,22.17,23.87,raw:w_march,4,rms -27,column marches through the gate
+bed,1363,1462,45.43,48.73,raw:h_heartbeat,3,rms -29,escape heartbeat
+bed,1716,1768,57.20,58.93,raw:h_heartbeat,6,rms -33,slow heartbeat in the cell
+bed,0,166,0.00,5.53,raw:w_battlefield,30,rms -38,low rumble under the hook (CC BY Kostas17)
+cue,75,,2.50,,raw:h_whoosh_deep,0,peak -14,whip-tilt up
+cue,75,,2.50,,raw:w_boom,0,peak -18,land on the high angle
+cue,119,,3.97,,raw:h_whoosh,0,peak -25,cut
+cue,166,,5.53,,raw:h_whoosh,0,peak -25,cut
+cue,188,,6.27,,raw:h_whoosh,0,peak -25,cut
+cue,205,,6.83,,raw:h_whoosh_deep,0,peak -14,whip-tilt up
+cue,205,,6.83,,raw:w_boom,0,peak -18,land on the high angle
+cue,264,,8.80,,raw:h_whoosh_deep,0,peak -17,time jump
+cue,264,,8.80,,raw:w_timpani,0,peak -19,time jump sting
+cue,306,,10.20,,raw:h_whoosh,0,peak -25,cut
+cue,330,,11.00,,raw:h_whoosh,0,peak -25,cut
+cue,382,,12.73,,raw:h_whoosh,0,peak -25,cut
+cue,433,,14.43,,raw:h_whoosh,0,peak -15,whip-slide
+cue,457,,15.23,,raw:h_whoosh,0,peak -25,cut
+cue,487,,16.23,,raw:h_whoosh,0,peak -25,cut
+cue,529,,17.63,,raw:h_whoosh,0,peak -25,cut
+cue,564,,18.80,,raw:h_whoosh,0,peak -15,whip-slide
+cue,609,,20.30,,raw:h_whoosh,0,peak -25,cut
+cue,637,,21.23,,raw:h_whoosh,0,peak -25,cut
+cue,665,,22.17,,raw:h_whoosh_deep,0,peak -17,time jump
+cue,665,,22.17,,raw:w_timpani,0,peak -19,time jump sting
+cue,716,,23.87,,raw:h_whoosh,0,peak -25,cut
+cue,740,,24.67,,raw:h_whoosh,0,peak -25,cut
+cue,758,,25.27,,raw:h_whoosh,0,peak -25,cut
+cue,796,,26.53,,raw:h_whoosh_deep,0,peak -14,whip-tilt up
+cue,796,,26.53,,raw:w_boom,0,peak -18,land on the high angle
+cue,812,,27.07,,raw:h_whoosh,0,peak -25,cut
+cue,854,,28.47,,raw:h_whoosh,0,peak -25,cut
+cue,889,,29.63,,raw:h_whoosh,0,peak -25,cut
+cue,946,,31.53,,raw:h_whoosh,0,peak -25,cut
+cue,973,,32.43,,raw:h_whoosh,0,peak -25,cut
+cue,1013,,33.77,,raw:h_whoosh,0,peak -15,whip-slide
+cue,1040,,34.67,,raw:h_whoosh,0,peak -25,cut
+cue,1066,,35.53,,raw:h_whoosh,0,peak -25,cut
+cue,1106,,36.87,,raw:h_whoosh,0,peak -25,cut
+cue,1128,,37.60,,raw:h_whoosh,0,peak -25,cut
+cue,1164,,38.80,,raw:h_whoosh,0,peak -25,cut
+cue,1193,,39.77,,raw:h_whoosh_deep,0,peak -17,time jump
+cue,1193,,39.77,,raw:w_timpani,0,peak -19,time jump sting
+cue,1220,,40.67,,raw:h_whoosh,0,peak -25,cut
+cue,1263,,42.10,,raw:h_whoosh,0,peak -25,cut
+cue,1302,,43.40,,raw:h_whoosh,0,peak -25,cut
+cue,1333,,44.43,,raw:h_whoosh,0,peak -25,cut
+cue,1363,,45.43,,raw:h_whoosh,0,peak -15,whip-slide
+cue,1389,,46.30,,raw:h_whoosh,0,peak -25,cut
+cue,1426,,47.53,,raw:h_whoosh,0,peak -25,cut
+cue,1462,,48.73,,raw:h_whoosh_deep,0,peak -17,time jump
+cue,1462,,48.73,,raw:w_timpani,0,peak -19,time jump sting
+cue,1513,,50.43,,raw:h_whoosh,0,peak -25,cut
+cue,1534,,51.13,,raw:h_whoosh,0,peak -25,cut
+cue,1583,,52.77,,raw:h_whoosh,0,peak -25,cut
+cue,1617,,53.90,,raw:h_whoosh_deep,0,peak -17,time jump
+cue,1617,,53.90,,raw:w_timpani,0,peak -19,time jump sting
+cue,1649,,54.97,,raw:h_whoosh,0,peak -25,cut
+cue,1698,,56.60,,raw:h_whoosh,0,peak -25,cut
+cue,1716,,57.20,,raw:h_whoosh,0,peak -25,cut
+cue,1768,,58.93,,raw:h_whoosh,0,peak -25,cut
+cue,1788,,59.60,,raw:h_whoosh,0,peak -25,cut
+cue,1820,,60.67,,raw:h_whoosh,0,peak -25,cut
+cue,1887,,62.90,,raw:h_whoosh_deep,0,peak -17,time jump
+cue,1887,,62.90,,raw:w_timpani,0,peak -19,time jump sting
+cue,1943,,64.77,,raw:h_whoosh,0,peak -25,cut
+cue,1992,,66.40,,raw:h_whoosh,0,peak -25,cut
+cue,2080,,69.33,,raw:h_whoosh,0,peak -25,cut
+cue,2120,,70.67,,raw:h_whoosh,0,peak -25,cut
+cue,2166,,72.20,,raw:h_whoosh,0,peak -25,cut
+cue,406,,13.53,,raw:w_boom,0,peak -14,punch-in s10
+cue,541,,18.03,,raw:w_boom,0,peak -14,punch-in s14
+cue,1178,,39.27,,raw:w_boom,0,peak -14,punch-in s33
+cue,1565,,52.17,,raw:w_boom,0,peak -14,punch-in s44
+cue,1847,,61.57,,raw:w_boom,0,peak -19,punch-in s52
+cue,0,,0.00,,raw:w_boom,0,peak -11,hook impact
+cue,0,,0.00,,raw:w_timpani,0,peak -15,hook sting
+cue,79,,2.63,,raw:w_gate,0,peak -24,distant gate clank under the aerial
+cue,125,,4.17,,raw:steps_gravel,2,peak -22,guard passes behind the line
+cue,168,,5.60,,raw:p_whisper,0,peak -21,whisper
+cue,189,,6.30,,raw:steps_gravel,6,peak -17,Gestapo boots
+cue,195,,6.50,,raw:w_boom,0,peak -14,Gestapo
+cue,207,,6.90,,raw:w_timpani,0,peak -15,wipes out
+cue,274,,9.13,,raw:w_newspaper,0,peak -22,map on the table
+cue,310,,10.33,,raw:w_murmur_men,4,peak -24,low voices
+cue,336,,11.20,,raw:w_pen_sign,0,peak -18,red ring drawn
+cue,360,,12.00,,raw:w_pen_sign,1,peak -20,question mark
+cue,439,,14.63,,raw:w_gate,0,peak -16,the gate
+cue,443,,14.77,,raw:w_wind_night,50,peak -22,aerial wind gust
+cue,465,,15.50,,raw:w_newspaper,1,peak -18,papers taken
+cue,493,,16.43,,raw:box_rustle,0,peak -22,papers
+cue,533,,17.77,,raw:w_stamp,0,peak -16,name
+cue,566,,18.87,,raw:p_truck,2,peak -15,lorries roar
+cue,574,,19.13,,raw:w_police_whistle,0,peak -15,round-up whistle
+cue,612,,20.40,,raw:steps_gravel,8,peak -18,people run past
+cue,624,,20.80,,raw:w_police_whistle,1,peak -21,whistle
+cue,643,,21.43,,raw:w_mud_steps,0,peak -20,taken by the arms
+cue,659,,21.97,,raw:car_door,0,peak -17,tailgate slam
+cue,683,,22.77,,raw:w_gate,0,peak -14,gate clank
+cue,719,,23.97,,raw:w_debris,0,peak -16,stones
+cue,730,,24.33,,raw:w_shovel,3,peak -20,stone work
+cue,742,,24.73,,raw:dish_down,0,peak -17,tin bowl
+cue,762,,25.40,,raw:w_gasp,0,peak -27,"laboured breath (lp, low)"
+cue,799,,26.63,,raw:w_owl_crickets,12,peak -22,night falls
+cue,815,,27.17,,raw:p_whisper,0.5,peak -19,whisper
+cue,834,,27.80,,raw:p_whisper,2,peak -23,whisper reply
+cue,856,,28.53,,raw:h_heartbeat,0,peak -18,cells of five
+cue,903,,30.10,,raw:w_timpani,0,peak -14,secret army
+cue,950,,31.67,,raw:p_metal_hits,3,peak -27,wire rattles on a post
+cue,981,,32.70,,raw:w_newspaper,2,peak -17,report folded into the seam
+cue,1017,,33.90,,raw:w_pen_sign,2,peak -18,route drawn to London
+cue,1068,,35.60,,raw:p_radio_static,7,peak -17,radio crackle
+cue,1119,,37.30,,raw:w_boom,0,peak -13,the Gestapo
+cue,1131,,37.70,,raw:w_police_whistle,0,peak -19,whistle
+cue,1136,,37.87,,raw:w_mud_steps,1,peak -18,dragged out
+cue,1203,,40.10,,raw:w_wind_night,60,peak -20,night aerial gust
+cue,1224,,40.80,,raw:p_fire,10,peak -18,oven roar
+cue,1269,,42.30,,raw:crickets_yard,20,peak -24,outside
+cue,1312,,43.73,,raw:p_metal_hits,1.0,peak -9,iron door forced
+cue,1313,,43.77,,raw:w_door_slam,0,peak -14,door bursts open
+cue,1348,,44.93,,raw:p_wirecut,1.0,peak -11,telephone wire cut (CC BY designerschoice)
+cue,1365,,45.50,,raw:p_run_grass,4,peak -14,they run
+cue,1392,,46.40,,raw:p_gunshot_burst,0,peak -12,shots from the tower (distant)
+cue,1403,,46.77,,raw:p_gunshot_burst,0,peak -12,shots from the tower (distant)
+cue,1413,,47.10,,raw:p_gunshot_burst,0,peak -12,shots from the tower (distant)
+cue,1389,,46.30,,raw:p_rifle_distant,2,peak -16,rifle fire far behind
+cue,1407,,46.90,,raw:w_shell_flyby,0.4,peak -24,bullet whizz (hp)
+cue,1428,,47.60,,raw:p_run_grass,12,peak -14,still running
+cue,1436,,47.87,,raw:p_rifle_distant,9,peak -22,last shots far off
+cue,1476,,49.20,,raw:birds_spring,4,peak -20,dawn chorus swell
+cue,1514,,50.47,,raw:box_openclose,0,peak -18,door opens
+cue,1565,,52.17,,raw:w_timpani,0,peak -12,twist: the real Serafinski
+cue,1587,,52.90,,raw:w_debris,1,peak -18,ruins
+cue,1617,,53.90,,raw:car_arrive_idle_leave,1.5,peak -14,black car pulls up
+cue,1643,,54.77,,raw:car_door,0,peak -15,car door
+cue,1653,,55.10,,raw:steps_gravel,11,peak -16,they close in
+cue,1675,,55.83,,raw:w_boom,0,peak -15,communist police
+cue,1700,,56.67,,raw:p_cuffs,0,peak -9,handcuffs lock
+cue,1718,,57.27,,raw:p_prison_door,0,peak -15,cell door
+cue,1770,,59.00,,raw:w_murmur_men,40,peak -20,court murmur swell
+cue,1798,,59.93,,raw:w_gasp,0,peak -30,soft breath (lp)
+cue,1901,,63.37,,raw:p_prison_door,0.0,peak -10,steel door shuts
+cue,1917,,63.90,,raw:w_boom,0,peak -17,low thud (no shot shown)
+cue,1949,,64.97,,raw:w_wind_night,70,peak -19,empty field wind
+cue,1995,,66.50,,raw:w_newspaper,3,peak -17,newspaper
+cue,2022,,67.40,,raw:w_pen_sign,3,peak -17,ink blacks out the lines
+cue,2047,,68.23,,raw:w_pen_sign,5,peak -18,the name is inked over
+cue,2084,,69.47,,raw:steps_gravel,14,peak -19,lone footsteps
+cue,2126,,70.87,,raw:w_gate,0,peak -15,through the gate
+cue,2145,,71.50,,raw:w_timpani,0,peak -13,by choice
+cue,2202,,73.40,,raw:w_boom,0,peak -12,just a number
+cue,2186,,72.87,,raw:h_heartbeat,0,peak -19,heartbeat

@@ -465,7 +465,7 @@ export const buildWW2 = (sets: THREE.Group[], kit: Kit, SX: number[]): WW2H => {
     box(p, 0.42, 0.04, 0.42, "#5a4632", cx, 0.45, -1.4); for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(p, 0.03, 0.45, 0.03, "#5a4632", cx + sx * 0.18, 0.225, -1.4 + sz * 0.18);
     box(p, 0.8, 0.3, 1.9, "#4a4a44", cx - 1.1, 0.25, -2.1); box(p, 0.7, 0.1, 1.8, "#7a7464", cx - 1.1, 0.45, -2.1);
     put(p, new THREE.PlaneGeometry(0.6, 0.4), basic({ color: new THREE.Color(0.5, 0.55, 0.7) }), cx + 0.6, 2.4, -3.18, { cast: false }); for (let b = 0; b < 4; b++) cyl(p, 0.015, 0.015, 0.4, "#1a1a1a", cx + 0.42 + b * 0.12, 2.4, -3.15, {}, 5);
-    cyl(p, 0.006, 0.006, 0.5, "#2a2a2a", cx, 2.75, -1.4); ball(p, 0.06, basic({ color: new THREE.Color(2.4, 2.3, 1.6) }), cx, 2.48, -1.4, { cast: false }); glowAt(p, cx, 2.45, -1.35, 2.8, 0.45, "240,235,180"); }
+    cyl(p, 0.006, 0.006, 0.5, "#2a2a2a", cx - 0.7, 2.75, -0.7); ball(p, 0.06, basic({ color: new THREE.Color(2.4, 2.3, 1.6) }), cx - 0.7, 2.48, -0.7, { cast: false }); glowAt(p, cx - 0.7, 2.45, -0.65, 2.2, 0.35, "240,235,180"); }
   // ======== 31 court ========
   p = sets[31]; X = SX[31];
   shell(p, X, 9, -5, 1.5, 4.0, texLam(woodPanel(), 4, 1), texLam(planksHD(), 4, 4, "#8a6a4a"), "#4a321e", false);

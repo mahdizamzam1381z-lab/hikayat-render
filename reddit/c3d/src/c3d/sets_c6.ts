@@ -163,7 +163,7 @@ const poster = (g: CanvasRenderingContext2D, kind: number) => {
   g.clearRect(0, 0, 512, 720); g.lineJoin = "round";
   const bg = ["#ffe27a", "#9fdcff", "#ffd2e0"][kind % 3];
   g.fillStyle = "#fffaf0"; g.fillRect(0, 0, 512, 720); g.fillStyle = bg; g.fillRect(16, 16, 480, 688); g.strokeStyle = ink; g.lineWidth = 10; g.strokeRect(16, 16, 480, 688);
-  if (kind === 0) { T(g, "CARROTS", 256, 110, 96, "#ff6a00", 900, undefined, 10); T(g, "KEEP YOU HEALTHY", 256, 200, 38); T(g, "AND HELP YOU", 256, 250, 38); T(g, "SEE IN THE", 256, 300, 44); T(g, "BLACKOUT", 256, 362, 70, "#1e2a6a"); for (let i = 0; i < 3; i++) carrot(g, 150 + i * 110, 430 + (i % 2) * 20, 220, 0.25 - i * 0.2, i === 1); }
+  if (kind === 0) { T(g, "CARROTS", 256, 110, 96, "#ff6a00", 900, undefined, 10); T(g, "KEEP YOU HEALTHY", 256, 200, 38); T(g, "AND HELP YOU", 256, 250, 38); T(g, "SEE IN THE", 256, 300, 44); T(g, "BLACKOUT", 256, 362, 70, "#1e2a6a"); for (let i = 0; i < 3; i++) carrot(g, 150 + i * 110, 492 + (i % 2) * 12, 192, 0.25 - i * 0.2, i === 1); } // final pass: lower + shorter so the leaves clear BLACKOUT
   else if (kind === 1) { drawCarrotMini(g); T(g, "DR. CARROT", 256, 90, 70, "#ff6a00", 900, undefined, 8); T(g, "THE CHILDREN'S", 256, 610, 36); T(g, "BEST FRIEND", 256, 660, 46, "#1e2a6a"); }
   else { T(g, "EAT", 256, 100, 90, "#1e2a6a"); T(g, "MORE", 256, 190, 90, "#1e2a6a"); T(g, "CARROTS", 256, 290, 84, "#ff6a00", 900, undefined, 9); for (let i = 0; i < 4; i++) carrot(g, 120 + i * 90, 400 + (i % 2) * 40, 230, -0.2 + i * 0.15, i === 2); }
 };
@@ -177,12 +177,13 @@ const drawInsertC6 = (g: CanvasRenderingContext2D, k: string, t: number, f: numb
     g.save(); g.translate(512, 520); g.rotate(-0.06 + 0.05 * (1 - ss(t))); g.scale(1 + 0.25 * (1 - ss(Math.min(1, t * 3))), 1 + 0.25 * (1 - ss(Math.min(1, t * 3))));
     g.fillStyle = "rgba(0,0,0,0.3)"; g.fillRect(-300, -420, 620, 860); g.fillStyle = "#f6f1e2"; g.fillRect(-310, -430, 620, 860); g.strokeStyle = ink; g.lineWidth = 8; g.strokeRect(-310, -430, 620, 860);
     T(g, "THE DAILY NEWS", 0, -370, 54, ink, 900, "Georgia, serif"); g.fillStyle = ink; g.fillRect(-280, -335, 560, 6); g.fillRect(-280, -320, 560, 2);
-    T(g, "NIGHT ACE", 0, -270, 50, "#c0282c"); T(g, "\u201CCAT'S", 0, -180, 104); T(g, "EYES\u201D", 0, -80, 116);
-    g.fillStyle = "#cfd8e6"; g.fillRect(-200, -10, 400, 300); g.strokeStyle = ink; g.lineWidth = 6; g.strokeRect(-200, -10, 400, 300);
+    T(g, "NIGHT ACE", 0, -275, 50, "#c0282c"); T(g, "\u201CCAT'S", 0, -195, 100); T(g, "EYES\u201D", 0, -108, 110);
+    // final pass: the photo sits above the caption band (it was under the caption at card y 510-810)
+    g.fillStyle = "#cfd8e6"; g.fillRect(-200, -52, 400, 140); g.strokeStyle = ink; g.lineWidth = 6; g.strokeRect(-200, -52, 400, 140);
     // cartoon cat eyes glowing in the dark photo
-    g.fillStyle = "#14204a"; g.fillRect(-196, -6, 392, 292);
-    for (const s of [-1, 1]) { g.fillStyle = "#ffe14a"; g.beginPath(); g.ellipse(s * 80, 130, 62, 40, 0, 0, 7); g.fill(); g.fillStyle = ink; g.beginPath(); g.ellipse(s * 80, 130, 12, 36, 0, 0, 7); g.fill(); }
-    for (let i = 0; i < 5; i++) { g.fillStyle = "rgba(40,30,40,0.45)"; g.fillRect(-280, 315 + i * 22, i % 2 ? 380 : 560, 8); }
+    g.fillStyle = "#14204a"; g.fillRect(-196, -48, 392, 132);
+    for (const s of [-1, 1]) { g.fillStyle = "#ffe14a"; g.beginPath(); g.ellipse(s * 80, 18, 56, 34, 0, 0, 7); g.fill(); g.fillStyle = ink; g.beginPath(); g.ellipse(s * 80, 18, 10, 30, 0, 0, 7); g.fill(); }
+    for (let i = 0; i < 12; i++) { g.fillStyle = "rgba(40,30,40,0.45)"; g.fillRect(-280, 120 + i * 24, i % 3 === 2 ? 380 : 560, 8); }
     g.restore();
   } else if (k === "c6_poster") { // the poster, full frame
     g.fillStyle = "#c0623e"; g.fillRect(0, 0, 1024, 1024); for (let y = 0; y < 1024; y += 32) for (let x = (y / 32) % 2 ? -40 : 0; x < 1024; x += 80) { g.fillStyle = "#b45634"; g.fillRect(x + 3, y + 3, 74, 26); }
@@ -434,7 +435,7 @@ export const buildC6 = (sets: THREE.Group[], kit: Kit, SX: number[], root: THREE
   stDay.push(domeMesh(p, "day", 150)); stNight.push(domeMesh(p, "night", 150));
   box(p, 60, 0.1, 30, "#4a4f5a", X, -0.05, 0, { cast: false }); box(p, 60, 0.02, 4, lam({ map: rep(tarmac(), 12, 1) }), X, 0.005, -2, { cast: false });
   box(p, 60, 0.16, 1.5, "#b8b4aa", X, 0.08, -4.75, { cast: false }); box(p, 60, 0.18, 0.12, "#8a867c", X, 0.09, -4.0, { cast: false });
-  for (let i = -6; i <= 6; i++) box(p, 0.04, 0.02, 0.9, "#f4f1e6", X + i * 4, 0.02, -2, { cast: false });
+  for (let i = -12; i <= 12; i++) box(p, 1.0, 0.02, 0.12, "#f4f1e6", X + i * 2.5, 0.02, -2, { cast: false }); // final pass: dashes run along the street (were thin sticks across it)
   const brick = lam({ map: rep(brickTex(), 6, 2) });
   box(p, 40, 6.5, 0.3, brick, X, 3.25, -5.65, { cast: false }); box(p, 40, 0.3, 0.6, "#3a3440", X, 6.6, -5.6, { cast: false });
   const winD = basic({ color: new THREE.Color(0.55, 0.75, 1.05) }), winN = basic({ color: new THREE.Color(0.06, 0.07, 0.12) });
@@ -476,7 +477,7 @@ export const buildC6 = (sets: THREE.Group[], kit: Kit, SX: number[], root: THREE
   box(p, 0.5, 4.2, 8, rock, X + 5.6, 2.1, -3, { cast: false }); // the far (right) wall the echo bounces off
   const ringM = basic({ color: new THREE.Color(1.6, 2.4, 3.0), transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide });
   const rings: THREE.Mesh[] = []; for (let i = 0; i < 8; i++) { const r = nk(put(p, new THREE.TorusGeometry(1, 0.035, 6, 40, Math.PI * 0.8), ringM, 0, 0, 0, { cast: false })); r.visible = false; rings.push(r); }
-  const torch = nk(put(p, new THREE.PlaneGeometry(4, 4), glowM(0.5, "255,210,140"), X - 1.4, 1.1, -0.5, { cast: false }));
+  const torch = nk(put(p, new THREE.PlaneGeometry(2.4, 2.4), glowM(0.45, "255,210,140"), X - 1.4, 1.1, -0.5, { cast: false })); // final pass: was 4 m wide through the kid card (line across his head + haze); now 2.4 m and set per frame 0.8 m behind the torch
 
   // ======== 37 farm ========
   p = sets[37]; X = SX[37];
@@ -525,7 +526,7 @@ export const buildC6 = (sets: THREE.Group[], kit: Kit, SX: number[], root: THREE
   nk(put(p, new THREE.PlaneGeometry(1.3, 1.62), lam({ map: mapTex() }), X, 1.65, -2.99, { cast: false })); box(p, 1.42, 1.74, 0.03, "#5a3a24", X, 1.65, -3.0, { cast: false });
   box(p, 1.8, 0.07, 0.85, "#7a4a26", X, 0.76, -1.2); for (const sx of [-1, 1]) box(p, 0.5, 0.72, 0.8, "#6a3e20", X + sx * 0.62, 0.36, -1.2);
   cyl(p, 0.1, 0.12, 0.04, "#2a5a3a", X - 0.65, 0.81, -1.35); cyl(p, 0.015, 0.015, 0.36, "#2a5a3a", X - 0.65, 0.99, -1.35); const lampShade = put(p, new THREE.ConeGeometry(0.16, 0.14, 16, 1, true), col("#2a8a4a"), X - 0.65, 1.18, -1.3); void lampShade;
-  const spyLamp = nk(put(p, new THREE.PlaneGeometry(3, 3), glowM(0.5, "255,220,150"), X - 0.65, 1.05, -1.0, { cast: false }));
+  const spyLamp = nk(put(p, new THREE.PlaneGeometry(0.9, 0.9), glowM(0.4, "255,220,150"), X - 0.65, 1.1, -1.25, { cast: false })); // final pass: 3 m -> 0.9 m (the big glow plane washed the spies into ghosts)
   box(p, 0.6, 1.4, 0.55, "#7a8494", X - 2.1, 0.7, -2.6); for (let i = 0; i < 3; i++) box(p, 0.4, 0.06, 0.02, "#d8dde4", X - 2.1, 0.35 + i * 0.42, -2.32, { cast: false });
   for (let i = 0; i < 3; i++) box(p, 0.4, 0.03, 0.3, "#f6f1e2", X + 0.3 + i * 0.12, 0.81 + i * 0.03, -1.15, { ry: 0.3 * i, cast: false });
 
@@ -617,9 +618,11 @@ export const updateC6 = (h: C6H, si: number, f: number, cam: THREE.PerspectiveCa
     h.st.papers.visible = !!d.papers;
   }
   if (si === 36) {
-    const ec = d.echo as [number, number] | undefined; h.cave.rings.forEach((r) => (r.visible = false));
+    const ec = d.echo as [number, number, number?] | undefined; h.cave.rings.forEach((r) => (r.visible = false));
+    const ta = (d.torchAt as number[] | undefined) ?? [-1.4, 1.1, -0.5]; const back = new THREE.Vector3(); cam.getWorldDirection(back);
+    h.cave.torch.position.set(cx + ta[0], ta[1], ta[2]).addScaledVector(back, 0.8);
     h.cave.torch.quaternion.copy(cam.quaternion); h.cave.torch.scale.setScalar(1 + 0.05 * Math.sin(f / 3));
-    if (ec && f >= ec[0] && f < ec[1]) { const x0 = -1.35, x1 = 5.3, y = 1.0, z = -0.6;
+    if (ec && f >= ec[0] && f < ec[1]) { const x0 = ec[2] ?? -1.35, x1 = 5.3, y = 1.0, z = -0.6; // echo[2] = ring start x (s43 kid nearer the wall)
       h.cave.rings.forEach((r, i) => { const out = i < 4, ph = (f - ec[0]) / 16 - (i % 4) * 0.22 - (out ? 0 : 1); if (ph < 0 || ph > 1) return; r.visible = true;
         const x = out ? lerp(x0, x1, ph) : lerp(x1, x0, ph); r.position.set(cx + x, y, z); r.quaternion.copy(cam.quaternion); r.rotateZ(out ? -0.4 * Math.PI : 0.6 * Math.PI); r.scale.setScalar(out ? 0.25 + 1.1 * ph : 1.3 - 0.9 * ph); }); }
   }

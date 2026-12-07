@@ -194,8 +194,8 @@ shot(15, a, b, SKY, *NIGHT, chase(SKY, a, b, (0, 1, -20), 34, -24, -18, 40, push
 a, b = T(16)
 shot(16, a, b, ST, *DAY, [(a, orb(ST, (1.05, 0.9, -4.1), 9.6, 10, 40, 40, up=0.12)), (b, orb(ST, (1.05, 0.9, -4.1), 8.8, 6, 37, 40, up=0.12))],
      [A("nb0", K(a, x=0.5, z=-3.8, expr="laugh", facing=1, armL="rest", armR="raise", holdR="papers")),
-      A("official", K(a, x=-1.2, z=-4.4, expr="shock", facing=1, armL="rest", armR="rest"), K(b, x=-0.2, walk=True), main=False),
-      A("mum40", K(a, x=3.0, z=-3.6, expr="shock", facing=-1, armL="rest", armR="rest"), K(b, x=2.3, walk=True), main=False)],
+      A("official", K(a, x=-1.3, z=-4.4, expr="shock", facing=1, armL="rest", armR="rest"), K(b, x=-0.5, walk=True), main=False),
+      A("mum40", K(a, x=-0.8, z=-3.3, expr="shock", facing=1, armL="rest", armR="rest"), K(b, x=0.0, walk=True), main=False)],  # final pass: she walked in at the right edge / UI zone; now rushes in from the left
      dress={"papers": True, "pop": NOPOP}, dof=0, label="HIGH 48")
 # 17 "and give him a nickname:" - eye-level MCU: the newsboy shouts the headline
 a, b = T(17)
@@ -316,8 +316,9 @@ shot(42, a, b, CAVE, "toonCave", "c6cave", [(a, orb(CAVE, (-1.8, 1.05, -0.6), 2.
      [A("kidc", K(a, x=-1.8, z=-0.6, expr="laugh", facing=1, look=0.6, armL="rest", armR="show", holdR="torch"))], dress={"echo": [a + 8, a + 60]}, dof=10, label="eye CU")
 # 43 "and hearing the echo bounce off the wall." - wide: the sound rings fly to the far wall and back
 a, b = T(43)
-shot(43, a, b, CAVE, "toonCave", "c6cave", [(a, orb(CAVE, (1.2, 1.1, -0.6), 6.0, -66, 8, 42, up=0.04)), (b, orb(CAVE, (1.2, 1.1, -0.6), 5.4, -60, 8, 42, up=0.04))],
-     [A("kidc", K(a, x=-1.8, z=-0.6, expr="laugh", facing=1, look=0.6, armL="rest", armR="show", holdR="torch"), K(a + 34, expr="grin"))], dress={"echo": [a, b + 10]}, dof=0, label="eye wide")
+# final pass: the kid was out of frame (x -1.8 projected at -390..-790 px); he now stands nearer the wall, camera behind-left of him
+shot(43, a, b, CAVE, "toonCave", "c6cave", [(a, orb(CAVE, (2.0, 1.1, -0.6), 5.5, -76, 8, 42, up=0.14)), (b, orb(CAVE, (2.0, 1.1, -0.6), 5.0, -76, 8, 42, up=0.14))],
+     [A("kidc", K(a, x=0.2, z=-0.4, expr="laugh", facing=1, look=0.6, armL="rest", armR="show", holdR="torch"), K(a + 34, expr="grin"))], dress={"echo": [a, b + 10, 0.6], "torchAt": [0.6, 1.1, -0.3]}, dof=0, label="eye wide")
 # 44 "The radar tells him exactly" - the scope: the blip slides to dead centre
 insert(44, "c6_scope", label="insert scope")
 # 45 "where the bomber is," - HIGH 50: a gold target ring locks on the bomber

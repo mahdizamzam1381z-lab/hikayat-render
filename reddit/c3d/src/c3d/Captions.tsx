@@ -22,9 +22,13 @@ const VerticalCaptions: React.FC<{ width: number; height: number }> = ({ width, 
   if (!g) return null;
   const k = width / 1080; // sizes are authored for 1080 wide
   const loopStart = STORY.frames - 6;
+  // final pass h06 (render 47936670774): with concurrency 2 one Chrome tab kept stale caption paint from the previous group
+  // ("A IT DOWN." on every other frame of f476-490, "THEM S FINDING" at f367). Fix: the line remounts per group (key), a settled
+  // word has no transform (no leftover compositor layer), and a full-frame layer whose style changes every frame forces a repaint.
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <div style={{ position: "absolute", left: Math.round(width * 0.46), top: Math.round(height * ((STORY as unknown as { capY?: number }).capY ?? 0.69)), transform: "translate(-50%, -50%)",
+      <div style={{ position: "absolute", inset: 0, backgroundColor: `rgba(0,0,0,${f % 2 ? 0.001 : 0})` }} />
+      <div key={`g${g.a}`} style={{ position: "absolute", left: Math.round(width * 0.46), top: Math.round(height * ((STORY as unknown as { capY?: number }).capY ?? 0.69)), transform: "translate(-50%, -50%)",
         fontFamily: "MontserratCap, Montserrat, sans-serif", fontWeight: 900, fontSize: Math.round(g.px * k), lineHeight: 1.0, letterSpacing: CAP.letter * k,
         whiteSpace: "nowrap", color: "#FFFFFF", WebkitTextStroke: `${Math.max(8, Math.round(CAP.stroke * k * Math.min(1, g.px / CAP.size)))}px #141018`, paintOrder: "stroke fill",
         textShadow: `0 ${Math.round(7 * k)}px ${Math.round(12 * k)}px rgba(0,0,0,0.55)` }}>
@@ -33,7 +37,7 @@ const VerticalCaptions: React.FC<{ width: number; height: number }> = ({ width, 
           const a0 = f >= loopStart && g === groups[0] && f >= STORY.frames - 6 ? loopStart : w[1] - 1;
           const t = Math.min(1, Math.max(0, (f - a0) / 4));
           const pop = 1.08 - 0.08 * (1 - Math.pow(1 - t, 3)); // h06: 1.12 -> 1.08 and a wider gap below (RELEASEDPRISONERS join seen in h05 at shrunk sizes) // after h04 round 2: 1.18 + 0.3em gap let a popping word touch its neighbour (TENYEARS) for ~2 f
-          return <span key={i} style={{ display: "inline-block", visibility: on ? "visible" : "hidden", transform: `scale(${on ? pop.toFixed(4) : 1})`, transformOrigin: "50% 60%", marginLeft: i ? `calc(0.55em + ${Math.round(CAP.stroke * k)}px)` : 0 }}>{w[0].toUpperCase()}</span>;
+          return <span key={i} style={{ display: "inline-block", visibility: on ? "visible" : "hidden", transform: on && t < 1 ? `scale(${pop.toFixed(4)})` : "none", transformOrigin: "50% 60%", marginLeft: i ? `calc(0.55em + ${Math.round(CAP.stroke * k)}px)` : 0 }}>{w[0].toUpperCase()}</span>;
         })}
       </div>
     </AbsoluteFill>

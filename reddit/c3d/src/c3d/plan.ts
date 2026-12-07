@@ -12,7 +12,7 @@ export const SHOTS: { id: number; a: number; b: number; light: Light; set: numbe
   { id: 4, a: 719, b: 789, light: "night", set: 2 },  // Nora alone at night, table for two
   { id: 5, a: 789, b: 888, light: "car", set: 3 },    // car insert: hotel receipt under the seat
 ];
-export const SET_X = [0, 60, 120, 180, 240, 300, 360, 420, 480, 540, 600, 660, 720, 780, 840, 900, 960, 1020, 1080, 1140, 1200, 1260, 1320, 1380, 1440, 1500, 1560, 1620, 1680, 1740, 1800, 1860]; // 23..31 = WWII pack (h05_pilecki, sets_ww2.ts) // 11..22 = WWI pack (h04_lawrence, sets_ww1.ts) // 9 = field, 10 = coast (history pack) // 6 = driveway (story 2), 7 = bedroom, 8 = lake cabin (story 3)
+export const SET_X = [0, 60, 120, 180, 240, 300, 360, 420, 480, 540, 600, 660, 720, 780, 840, 900, 960, 1020, 1080, 1140, 1200, 1260, 1320, 1380, 1440, 1500, 1560, 1620, 1680, 1740, 1800, 1860, 1920, 1980, 2040, 2100, 2160, 2220, 2280, 2340]; // 32..39 = h06 carrots pack (sets_c6.ts) // 23..31 = WWII pack (h05_pilecki, sets_ww2.ts) // 11..22 = WWI pack (h04_lawrence, sets_ww1.ts) // 9 = field, 10 = coast (history pack) // 6 = driveway (story 2), 7 = bedroom, 8 = lake cabin (story 3)
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));

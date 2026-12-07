@@ -15,6 +15,7 @@ import brand from "../../story/brand.json"; // channel avatar + banner stills (2
 import h04_lawrence from "../../story/h04_lawrence.json"; // history Short: Dorothy Lawrence 1915, full 73 s (2026-12-05)
 import cover_h04 from "../../story/cover_h04.json"; // h04 cover candidates (2026-12-06)
 import h05_pilecki from "../../story/h05_pilecki.json"; // history Short: Witold Pilecki, Auschwitz 1940-43 (2026-12-06)
+import h06_carrots from "../../story/h06_carrots.json"; // history Short: WWII carrots myth + A.I. radar (2026-12-07)
 import type { ArmSpec, Expr, Hold } from "./toon";
 
 export type V3 = [number, number, number];
@@ -61,7 +62,7 @@ export type Story = {
 // story is chosen by the input prop {"story":"story2"|"story3"} (default story1, so story 1 renders exactly as before).
 // Each story JSON names its own voice in public/: story1 voice.wav (= voice_story1.wav), story2 voice_story2.wav, story3 voice_story3.wav
 // ep02 (2026-12-04): {"story":"ep02_story1"|"ep02_story2"|"ep02_story3"}, voices public/voice_ep02_storyN.wav
-const STORIES: Record<string, unknown> = { story1, story2, story3, lineup, ep02_story1, ep02_story2, ep02_story3, s00_test, s01_style, h03_pyrrhus10, h04_lawrence, brand, cover_h04, h05_pilecki };
+const STORIES: Record<string, unknown> = { story1, story2, story3, lineup, ep02_story1, ep02_story2, ep02_story3, s00_test, s01_style, h03_pyrrhus10, h04_lawrence, brand, cover_h04, h05_pilecki, h06_carrots };
 const KEY = String((getInputProps() as { story?: string }).story ?? "story1");
 export const STORY = (STORIES[KEY] ?? story1) as unknown as Story;
 export const shotOf = (f: number): Shot | null => {

@@ -523,6 +523,22 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       const pts = ellPts(tx, ty, 0.2 * H.a, 0.34 * H.b, 0, 360, -s * 12, 24);
       p.shadedFill(pts, o.hair!, mul(o.hair!, SH_FELT), light, 0.4 * H.a, 0.35); p.poly(pts, null, ow * 0.8);
     }
+  } else if (o.hat === "flyhelm") { // h06: RAF leather flying helmet (snug dome, ear pieces) with goggles pushed up on the forehead
+    const c = o.cap ?? "#7a4a26", dk = mul(c, [0.6, 0.55, 0.55]), deg = (a * 180) / Math.PI, yb = crown + 0.38 * HH;
+    const dome = R(ellPts(cx + (side ? 3 * u : 0), yb + 2 * u, 1.04 * H.a, 0.42 * HH, 180, 360, 0, 30));
+    p.shadedFill(dome, c, dk, light, H.a, 0.4); p.poly(dome, null, ow);
+    for (const s2 of side ? [-1] : [-1, 1]) { const [ex, ey] = R([[cx + s2 * 0.9 * H.a, hc + 0.05 * H.b]])[0]; p.ell(ex, ey, 0.2 * H.a, 0.36 * H.b, c, ow, 0, 360, deg); p.ell(ex, ey, 0.09 * H.a, 0.16 * H.b, dk, 0); }
+    const gy = crown + 0.3 * HH; p.band(R([[cx - 1.0 * H.a, gy], [cx + 1.0 * H.a, gy]]), "#3a2a20", 0.06 * HH, ow * 0.6);
+    for (const s2 of side ? [1] : [-1, 1]) { const [gx, gy2] = R([[cx + s2 * 0.34 * H.a + (side ? 0.3 * H.a : 0), gy]])[0]; p.ell(gx, gy2, 0.27 * H.a, 0.12 * HH, "#b8c2c8", ow, 0, 360, deg); p.ell(gx - 0.06 * H.a, gy2 - 0.03 * HH, 0.12 * H.a, 0.05 * HH, "rgba(255,255,255,0.75)", 0, 0, 360, deg); }
+  } else if (o.hat === "fedora") { // h06: spy's felt fedora (wide brim, pinched crown, dark band)
+    const c = o.cap ?? "#4a4038", dk = mul(c, [0.6, 0.58, 0.58]), deg = (a * 180) / Math.PI, yb = crown + 0.26 * HH, ht = 0.42 * HH, wb = 0.78 * H.a, wt = 0.6 * H.a;
+    const [bx, by] = R([[cx, yb + 1 * u]])[0];
+    p.ell(bx, by, 1.45 * H.a, 0.11 * HH, dk, ow, 0, 360, deg);
+    const body = R([...sag(yb, wb).reverse(), [cx - wt, yb - ht + 2 * u], [cx - 0.15 * H.a, yb - ht - 3 * u], [cx, yb - ht + 4 * u], [cx + 0.15 * H.a, yb - ht - 3 * u], [cx + wt, yb - ht + 2 * u]]);
+    p.shadedFill(body, c, dk, light, wt, 0.4);
+    p.clip(body, () => p.band(R([[cx - wb - 4 * u, yb - 0.08 * HH], [cx + wb + 4 * u, yb - 0.08 * HH]]), "#1e1a1a", 0.1 * HH, 0.6 * u));
+    p.poly(body, null, ow);
+    p.ell(bx, by, 1.45 * H.a, 0.11 * HH, c, ow, 0, 180, deg);
   } else if (o.hat === "cap" || o.hat === "hair") {
     const cut = crown + (o.hat === "cap" ? 0.3 : o.hairStyle === "bob" ? 0.34 : o.hairStyle === "curly" ? 0.36 : o.hairStyle === "bun" ? 0.38 : 0.42) * HH;
     const keep = (x: number, y: number) => y < cut || (side && o.hat === "hair" && x < cx - 6 * u && y < hc + 0.42 * H.b);
@@ -586,7 +602,7 @@ const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number 
 
 /** custom arm: elbow e and hand h in head-heights from the shoulder (x outward), optional held prop */
 export type Hold = "knife" | "phone" | "ladle" | "bowl" | "towel" | "glass" | "fork" | "mug" | "spoon" | "piping" | "cupcake" | "box" | "check" | "book" | "suitcase" | "sword"
-  | "scissors" | "razor" | "papers" | "pen" | "candle" | "pad" | "stone" | "loaf";
+  | "scissors" | "razor" | "papers" | "pen" | "candle" | "pad" | "stone" | "loaf" | "carrot" | "torch";
 export type ArmSpec = { e: P2; h: P2; front?: boolean; hold?: Hold; ang?: number };
 export const drawHold = (p: Pen, kind: Hold, hx: number, hy: number, u: number, ang = 0) => {
   const Rh = (pts: P2[]) => rotPts(pts, rad(ang), hx, hy);
@@ -629,6 +645,13 @@ export const drawHold = (p: Pen, kind: Hold, hx: number, hy: number, u: number, 
     p.ell(hx, hy - 14 * u, 13 * u, 10 * u, "#ff8fb1", 2.4 * u); p.ell(hx + 2 * u, hy - 25 * u, 3.5 * u, 3.5 * u, "#d8343f", 1.6 * u);
   } else if (kind === "stone") { // WWII pack: a heavy field stone carried in both hands
     p.poly(Rh(rrect(hx - 30 * u, hy - 40 * u, hx + 30 * u, hy + 4 * u, 16 * u)), "#9a9488", 2.6 * u); p.stroke(Rh([[hx - 12 * u, hy - 28 * u], [hx + 6 * u, hy - 20 * u]]), 1.6 * u, "#6a645a");
+  } else if (kind === "carrot") { // h06 carrots pack: a big bright carrot held point-up, leafy top at the hand
+    const c = Rh([[hx - 9 * u, hy - 2 * u], [hx + 9 * u, hy - 2 * u], [hx + 2 * u, hy - 62 * u], [hx - 1 * u, hy - 64 * u]]);
+    p.poly(c, "#ff8a1e", 2.4 * u); for (const k of [0.25, 0.45, 0.65]) p.stroke(Rh([[hx - 7 * u * (1 - k), hy - 2 * u - 60 * u * k], [hx - 1 * u, hy - 4 * u - 60 * u * k]]), 1.4 * u, "#c85a0a");
+    for (const d of [-9, 0, 9]) p.poly(Rh([[hx - 3 * u, hy + 2 * u], [hx + 3 * u, hy + 2 * u], [hx + d * u + 2 * u, hy + 20 * u], [hx + d * u - 2 * u, hy + 20 * u]]), "#3fae3a", 1.6 * u);
+  } else if (kind === "torch") { // h06: a small electric hand torch with a warm lens
+    p.poly(Rh(rrect(hx - 7 * u, hy - 30 * u, hx + 7 * u, hy + 6 * u, 3 * u)), "#c8342c", 2.2 * u);
+    p.ell(hx, hy - 32 * u, 10 * u, 5 * u, "#fff3b0", 2 * u);
   } else if (kind === "loaf") { // WWII pack: a round loaf of bread
     p.ell(hx, hy - 12 * u, 26 * u, 15 * u, "#b8783e", 2.4 * u); p.stroke([[hx - 12 * u, hy - 18 * u], [hx + 10 * u, hy - 20 * u]], 1.6 * u, "#e6c08a");
   } else if (kind === "box") { // white bakery box with the mustard logo band

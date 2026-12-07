@@ -20,10 +20,11 @@ import { LINDA, VANESSA, PYRRHUS, hoplite, roman } from "./people";
 import { buildField, fieldUpdate, buildCoast, coastUpdate, Elephant, elephUpdate, FieldH, CoastH, ElephSpec } from "./sets_hist";
 import { buildWW1, updateWW1, WW1_INDEX, WW1H } from "./sets_ww1";
 import { buildWW2, updateWW2, WW2_INDEX, WW2H } from "./sets_ww2";
+import { buildC6, updateC6, C6_INDEX, C6H, addC6Cast } from "./sets_c6"; // h06 carrots pack (SET 32..39)
 import { CARD_TIP, PIL_CIV, PIL_PRIS, PIL_SUIT, prisoner, guard, GESTAPO, underground, warsawer, SERAF, secpol, judge, MARIA } from "./people";
 import { DOROTHY, MASCOT, DOROTHY_SOL, DOROTHY_KHAKI, DOROTHY_SHIRT, DOROTHY_OLD, tommy, tommyCap, MEDIC, OFFICER_WW1, SERGEANT, DUNN, MP, gendarme, EDITOR, general, newsboy, londoner } from "./people";
 
-export const SET_INDEX: Record<string, number> = { party: 0, kitchen: 1, night: 2, car: 3, apt: 4, bakery: 5, driveway: 6, bedroom: 7, cabin: 8, field: 9, coast: 10, ...WW1_INDEX, ...WW2_INDEX };
+export const SET_INDEX: Record<string, number> = { party: 0, kitchen: 1, night: 2, car: 3, apt: 4, bakery: 5, driveway: 6, bedroom: 7, cabin: 8, field: 9, coast: 10, ...WW1_INDEX, ...WW2_INDEX, ...C6_INDEX };
 
 // ---------- arm presets (elbow e, hand h in head-heights from the shoulder, x outward) ----------
 export const ARMS: Record<string, ArmSpec> = {
@@ -123,12 +124,12 @@ export class World2 extends World {
   curSet = 0; envMax = 1; curDress: Record<string, unknown> | null = null;
   bedH!: BedroomH; cabH!: CabinH; partyH!: PartyH; clock: THREE.Mesh | null = null; logoMeshes: THREE.Mesh[] = []; lbMat!: THREE.Material; coffeeMat!: THREE.Material;
   drvCar: THREE.Group | null = null; xmas = new THREE.Group();
-  fieldH!: FieldH; coastH!: CoastH; elephs: Elephant[] = []; ww1!: WW1H; ww2!: WW2H;
+  fieldH!: FieldH; coastH!: CoastH; elephs: Elephant[] = []; ww1!: WW1H; ww2!: WW2H; c6!: C6H;
   slide!: THREE.Group; slideCv = document.createElement("canvas"); slideTex!: THREE.CanvasTexture; slideN = -1;
 
   constructor(kit: Kit) {
     super(kit);
-    for (let i = 4; i < 32; i++) { const g = new THREE.Group(); this.sets.push(g); this.root.add(g); }
+    for (let i = 4; i < 40; i++) { const g = new THREE.Group(); this.sets.push(g); this.root.add(g); }
     this.partyH = partyRedress(this.sets[0], kit, new Set(this.guests.flatMap((g) => [g.mesh, g.blob]))); // before the story-1 party boxes are added to set 0
     this.buildApt(this.sets[4], kit);
     this.buildBakery(this.sets[5], kit);
@@ -139,6 +140,7 @@ export class World2 extends World {
     this.coastH = buildCoast(this.sets[10], kit, SET_X[10]);
     this.ww1 = buildWW1(this.sets, kit, SET_X, this.root); // WWI pack: sets 11..22 (h04_lawrence)
     this.ww2 = buildWW2(this.sets, kit, SET_X); // WWII pack: sets 23..31 (h05_pilecki)
+    this.c6 = buildC6(this.sets, kit, SET_X, this.root); // h06 carrots pack: sets 32..39 (after WW2: chains the insert hook)
     for (let i = 0; i < 3; i++) this.elephs.push(new Elephant(this.root));
     this.redressHandles();
     const A = this.root;
@@ -163,6 +165,7 @@ export class World2 extends World {
     for (let i = 0; i < 6; i++) this.cast["gd" + i] = new Actor(A, guard(i), 130 + i);
     for (let i = 0; i < 3; i++) { this.cast["ug" + i] = new Actor(A, underground(i), 140 + i); this.cast["sp" + i] = new Actor(A, secpol(i), 145 + i); this.cast["jd" + i] = new Actor(A, judge(i), 150 + i); }
     for (let i = 0; i < 4; i++) this.cast["wc" + i] = new Actor(A, warsawer(i), 155 + i);
+    addC6Cast(this.cast, A); // h06 carrots cast (cun, rop, mum40, dad40, boy40, girl40, spy0/1, warden, farmer, kidc, parent, kidnow, official)
     this.guests.forEach((g, i) => (this.cast["g" + i] = g));
     // phone + laptop with live screens
     this.phoneCv.width = 540; this.phoneCv.height = 1080; this.phoneTex = new THREE.CanvasTexture(this.phoneCv); this.phoneTex.colorSpace = THREE.SRGBColorSpace; this.phoneTex.anisotropy = 8;
@@ -394,6 +397,7 @@ export class World2 extends World {
     if (si === 10) coastUpdate(this.coastH, f);
     elephUpdate(this.elephs, dd.eleph as ElephSpec[] | undefined, f, cam, cx);
     if (si >= 23) updateWW2(this.ww2, si, f, cam, dd, cx);
+    updateC6(this.c6, si, f, cam, dd, cx, this.sun); // h06 pack (returns at once outside SET 32..39)
     updateWW1(this.ww1, si, f, cam, dd, cx); // WWI pack set animation + generic dress props (bike, insert card, hair, bundle)
     if ((S.dress as Record<string, unknown> | undefined)?.bare) { // branding cut-outs: characters only on flat green
       const keep = new Set<THREE.Object3D>(); for (const a of Object.values(this.cast)) { keep.add((a as any).mesh); }

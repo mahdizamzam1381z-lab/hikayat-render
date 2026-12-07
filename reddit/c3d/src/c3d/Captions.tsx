@@ -13,7 +13,7 @@ loadFont({ family: "MontserratCap", url: staticFile("Montserrat.ttf"), weight: "
 
 const VerticalCaptions: React.FC<{ width: number; height: number }> = ({ width, height }) => {
   const f = useCurrentFrame();
-  const groups = useMemo(() => makeGroups(PHRASES.flatMap((p) => p.w as Word[]), width), [width]);
+  const groups = useMemo(() => makeGroups(PHRASES.flatMap((p) => p.w as Word[]), width, (STORY as unknown as { capMax?: number }).capMax ?? 4), [width]); // h06 style: capMax 2 (1-2 words)
   // round 2 (rival measurement): the line is laid out for the whole group and each word appears in place when it is spoken,
   // popping 118 % -> 100 % over 4 frames. Loop: the script's first word is revealed in the last 6 frames so the caption bridges to frame 0.
   let g = groups.find((q) => f >= q.a - 1 && f < q.end);
@@ -24,16 +24,16 @@ const VerticalCaptions: React.FC<{ width: number; height: number }> = ({ width, 
   const loopStart = STORY.frames - 6;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <div style={{ position: "absolute", left: Math.round(width * 0.46), top: Math.round(height * 0.69), transform: "translate(-50%, -50%)",
+      <div style={{ position: "absolute", left: Math.round(width * 0.46), top: Math.round(height * ((STORY as unknown as { capY?: number }).capY ?? 0.69)), transform: "translate(-50%, -50%)",
         fontFamily: "MontserratCap, Montserrat, sans-serif", fontWeight: 900, fontSize: Math.round(g.px * k), lineHeight: 1.0, letterSpacing: CAP.letter * k,
-        whiteSpace: "nowrap", color: "#FFFFFF", WebkitTextStroke: `${Math.round(CAP.stroke * k)}px #141018`, paintOrder: "stroke fill",
+        whiteSpace: "nowrap", color: "#FFFFFF", WebkitTextStroke: `${Math.max(8, Math.round(CAP.stroke * k * Math.min(1, g.px / CAP.size)))}px #141018`, paintOrder: "stroke fill",
         textShadow: `0 ${Math.round(7 * k)}px ${Math.round(12 * k)}px rgba(0,0,0,0.55)` }}>
         {g.w.map((w, i) => {
           const on = shown(w);
           const a0 = f >= loopStart && g === groups[0] && f >= STORY.frames - 6 ? loopStart : w[1] - 1;
           const t = Math.min(1, Math.max(0, (f - a0) / 4));
-          const pop = 1.12 - 0.12 * (1 - Math.pow(1 - t, 3)); // after h04 round 2: 1.18 + 0.3em gap let a popping word touch its neighbour (TENYEARS) for ~2 f
-          return <span key={i} style={{ display: "inline-block", visibility: on ? "visible" : "hidden", transform: `scale(${on ? pop.toFixed(4) : 1})`, transformOrigin: "50% 60%", marginLeft: i ? "0.42em" : 0 }}>{w[0].toUpperCase()}</span>;
+          const pop = 1.08 - 0.08 * (1 - Math.pow(1 - t, 3)); // h06: 1.12 -> 1.08 and a wider gap below (RELEASEDPRISONERS join seen in h05 at shrunk sizes) // after h04 round 2: 1.18 + 0.3em gap let a popping word touch its neighbour (TENYEARS) for ~2 f
+          return <span key={i} style={{ display: "inline-block", visibility: on ? "visible" : "hidden", transform: `scale(${on ? pop.toFixed(4) : 1})`, transformOrigin: "50% 60%", marginLeft: i ? `calc(0.55em + ${Math.round(CAP.stroke * k)}px)` : 0 }}>{w[0].toUpperCase()}</span>;
         })}
       </div>
     </AbsoluteFill>

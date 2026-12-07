@@ -17,8 +17,11 @@ SET_X = {"party": 0, "kitchen": 60, "night": 120, "car": 180, "apt": 240, "baker
          "haystack_night": 1020, "french_road": 1080, "somme_road": 1080, "paris_cafe": 1140, "london_street": 1200, "news_office": 1260, "asylum": 1320,
          # WWII pack (h05_pilecki, src/c3d/sets_ww2.ts)
          "camp": 1380, "camp_night": 1380, "barracks": 1440, "warsaw": 1500, "warsaw_ruins": 1500, "warsaw_night": 1500, "cellar": 1560,
-         "bakery_in": 1620, "forest": 1680, "forest_dawn": 1680, "safehouse": 1740, "prison": 1800, "court": 1860}
+         "bakery_in": 1620, "forest": 1680, "forest_dawn": 1680, "safehouse": 1740, "prison": 1800, "court": 1860,
+         # h06 carrots pack (src/c3d/sets_c6.ts)
+         "sky": 1920, "cockpit": 1980, "kitchen40": 2040, "kitchen_now": 2040, "street40": 2100, "street40_night": 2100, "cave": 2160, "farm": 2220, "airfield": 2280, "spyroom": 2340}
 HEAD = {"stand": 1.44, "sit": 0.86, "kid": 1.07}
+KIDS = {"baby", "nb0", "nb1", "boy40", "girl40", "kidc", "kidnow"}  # build "kid" cast keys (h06: framing QA used adult head heights for them)
 LEAD = 2  # reactions land 2 f before their word
 
 
@@ -226,8 +229,8 @@ def actor_state(spec, f):
 
 
 def head_of(who, cur, x, z, sx):
-    kid = who == "baby"
-    hy = HEAD["kid"] if kid else HEAD[cur.get("mode", "stand")]
+    kid = who in KIDS
+    hy = (HEAD["kid"] if cur.get("mode", "stand") != "sit" else HEAD["sit"] * HEAD["kid"] / HEAD["stand"]) if kid else HEAD[cur.get("mode", "stand")]
     s = cur.get("scale", 1)
     return (sx + x, cur.get("y", 0) + hy * s, z), 0.27 * s
 

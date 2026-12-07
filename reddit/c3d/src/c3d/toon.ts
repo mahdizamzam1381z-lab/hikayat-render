@@ -200,11 +200,11 @@ const rrect = (x0: number, y0: number, x1: number, y1: number, r: number, n = 8)
 const campStripes = (p: Pen, o: Outfit, tcx: number, a: number, y0: number, y1: number, u: number, facing: number) => {
   if (o.stripes) for (let x = tcx - 1.4 * a, k = 0; x < tcx + 1.4 * a; x += 11 * u, k++) if (k % 2) p.poly([[x, y0 - 40 * u], [x + 5.5 * u, y0 - 40 * u], [x + 5.5 * u, y1 + 20 * u], [x, y1 + 20 * u]], o.stripes, 0);
   if (o.patch) {
-    const px = tcx - (0.4 - 0.08 * facing) * a, py = y0 + 0.24 * (y1 - y0), w = 0.66 * a, h = 0.3 * (y1 - y0);
+    const px = tcx - (0.36 - 0.08 * facing) * a, py = y0 + 0.24 * (y1 - y0), w = 0.86 * a, h = 0.3 * (y1 - y0); // h05 QA: the number overflowed a 0.66a tab
     p.poly([[px - w / 2, py], [px + w / 2, py], [px + w / 2, py + h], [px - w / 2, py + h]], "#f4f1e6", 1.4 * u);
     p.poly([[px - w / 2 + 3 * u, py + 3 * u], [px - w / 2 + 3 * u + 0.36 * h, py + 3 * u], [px - w / 2 + 3 * u + 0.18 * h, py + 0.42 * h]], "#c8202a", 0.8 * u);
     const g = (p as unknown as { g: CanvasRenderingContext2D }).g, [qx, qy] = p.P(px + 0.1 * w, py + 0.62 * h);
-    g.save(); g.fillStyle = "#1e1a22"; g.font = `900 ${(0.46 * h).toFixed(1)}px Montserrat, Arial, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(o.patch, qx, qy); g.restore();
+    g.save(); g.fillStyle = "#1e1a22"; g.font = `900 ${Math.min(0.46 * h, 0.27 * w).toFixed(1)}px Montserrat, Arial, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(o.patch, qx, qy); g.restore();
   }
 };
 

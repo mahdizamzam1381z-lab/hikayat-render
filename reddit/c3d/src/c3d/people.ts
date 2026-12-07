@@ -42,7 +42,7 @@ const tier = (d: number): [number, number, number] =>
 const sun = new THREE.Vector3(), right = new THREE.Vector3(), tmp = new THREE.Vector3();
 
 /** WWII pack: tip actor cards toward high cameras (set per frame from the story's `tipCards`) */
-export const CARD_TIP = { on: false };
+export const CARD_TIP = { on: false, max: 1.25 }; // max = tip cap in rad; a shot can lower it (story shot key `tipMax`, h05 fix 2026-12-07: small rooms)
 
 export class Actor {
   mesh: THREE.Mesh; mat: THREE.MeshLambertMaterial; blob: THREE.Mesh;
@@ -92,7 +92,7 @@ export class Actor {
     // for it (CARD_TIP.on) the card tips back toward the lens about its feet: 0 below 20 deg elevation, ~0.85 of the excess above.
     let tip = 0;
     if (CARD_TIP.on) { const hy = y + 1.0 * sc, dh = Math.hypot(cam.position.x - at.x, cam.position.z - at.z), el = Math.atan2(cam.position.y - hy, dh);
-      tip = -Math.min(1.25, Math.max(0, el - 0.35) * 0.85); }
+      tip = -Math.min(CARD_TIP.max, Math.max(0, el - 0.35) * 0.85); }
     this.mesh.rotation.set(tip, Math.atan2(cam.position.x - at.x, cam.position.z - at.z), ((at.lean ?? 0) * Math.PI) / 180, "YXZ");
     this.mesh.scale.set(mirror ? -sc : sc, sc * (at.sy ?? 1), sc);
     this.blob.visible = at.blob !== false;

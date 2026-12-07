@@ -368,7 +368,7 @@ export class World2 extends World {
     const tgt = new THREE.Vector3(...c.l); cam.lookAt(tgt); cam.rotateZ((c.roll * Math.PI) / 180);
     const big = si >= 23; // WWII pack: aerial cameras over 90 m sets
     cam.near = big ? 0.05 : 0.025; cam.far = big ? 220 : 80; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-    CARD_TIP.on = !!(STORY as unknown as { tipCards?: boolean }).tipCards;
+    CARD_TIP.on = !!(STORY as unknown as { tipCards?: boolean }).tipCards; CARD_TIP.max = (S as unknown as { tipMax?: number }).tipMax ?? 1.25;
     const L = LP[S.light] ?? LP.party, cx = SET_X[si];
     const dir = new THREE.Vector3(...L.dir).normalize();
     this.sun.target.position.set(cx, 0.8, 0); this.sun.position.copy(this.sun.target.position).addScaledVector(dir, 20);

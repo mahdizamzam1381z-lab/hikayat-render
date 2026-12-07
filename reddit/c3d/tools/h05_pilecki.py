@@ -197,16 +197,22 @@ shot(6, a, b, CAMP, *DAY, [(a, orb(CAMP, (0, 0, -6.5), 13, 0, 80, 40)), (b, orb(
      rollcall(a) + [pil(a, look=0.0), A("gestapo", K(a, x=0.0, z=-3.4, expr="cold", facing=0, armL="hip", armR="rest"), main=False)], dof=0, label="TOP 80 -> 82 crane up (pull-out)")
 
 # ======================= FLASHBACK 1940: the underground (zoom-dissolve + light leak) =======================
-UG = lambda a: [P("ug0", a, -0.95, -1.75, expr="stern", facing=1, look=0.3, armL="rest", armR="point"), P("ug1", a, 0.95, -1.8, expr="thoughtful", facing=-1, look=-0.3, armL="hip", armR="rest"),
-                P("ug2", a, 0.25, -2.55, expr="worried", facing=0, armL="rest", armR="rest")]
+# fix round 1 (owner 2026-12-07): in s07 Pilecki stood IN FRONT of the table and his card, tipped back toward the 74-deg camera, lay ON
+# the table; ug2 behind the back chair tipped THROUGH the back wall (faint ghost). Now the three underground men sit at the table ends /
+# stand behind it, Pilecki sits on the back chair (behind the table, facing the lens), the lamp is clear of every head, and s07 caps the
+# card tip at 0.5 rad (story shot key tipMax) so no card reaches the back wall (z -3.2). Checked by projection (work/h05_pilecki/fix1).
+UG = lambda a: [P("ug0", a, -1.15, -1.4, mode="sit", expr="stern", facing=1, look=0.3, armL="rest", armR="point"), P("ug1", a, 1.15, -1.4, mode="sit", expr="thoughtful", facing=-1, look=-0.3, armL="rest", armR="rest"),
+                P("ug2", a, -0.55, -2.15, expr="worried", facing=1, look=0.2, armL="rest", armR="rest")]
+UG_PIL = lambda a, main=True: P("pciv", a, 0.0, -2.25, main=main, mode="sit", expr="thoughtful", facing=0, look=0.0, armL="rest", armR="rest")
 # 7 "Months earlier, in nineteen forty," - HIGH 72-deg dollhouse view straight into the roofless cellar, crane DOWN
 a, b = T(7)
-shot(7, a, b, CEL, "cellar", "amber", [(a, orb(CEL, (0, 0.8, -1.5), 8.5, -10, 74, 40)), (b, orb(CEL, (0, 0.8, -1.5), 6.2, -4, 64, 40))],
-     UG(a) + [P("pciv", a, -0.25, -0.65, expr="thoughtful", facing=1, look=0.3, armL="rest", armR="rest")], dress={"ins": {"k": "w2_campmap", "x": 0.0, "y": 0.815, "z": -1.4, "s": 1.6, "flat": True}}, dof=0, label="HIGH 74 -> 64 crane down")
+shot(7, a, b, CEL, "cellar", "amber", [(a, orb(CEL, (0, 0.8, -1.5), 8.5, -10, 74, 40)), (b, orb(CEL, (0, 0.8, -1.6), 7.6, -4, 62, 40))],
+     UG(a) + [UG_PIL(a)], dress={"ins": {"k": "w2_campmap", "x": 0.0, "y": 0.815, "z": -1.4, "s": 1.6, "flat": True}}, dof=0, label="HIGH 74 -> 62 crane down")
+S.SHOTS[-1]["tipMax"] = 0.5
 # 8 "the Polish underground" - eye-level 3/4 MED around the lamp
 a, b = T(8)
-shot(8, a, b, CEL, "cellar", "amber", [(a, orb(CEL, (0.0, 1.35, -1.9), 6.4, -24, 6, 36, up=0.12)), (b, orb(CEL, (0.0, 1.35, -1.9), 5.8, -18, 6, 36, up=0.12))],
-     UG(a) + [P("pciv", a, -0.25, -0.65, expr="thoughtful", facing=1, look=0.3, armL="rest", armR="rest", main=False)], dress={"ins": {"k": "w2_campmap", "x": 0.0, "y": 0.815, "z": -1.4, "s": 1.6, "flat": True}}, dof=8, label="eye 3/4")
+shot(8, a, b, CEL, "cellar", "amber", [(a, orb(CEL, (0.0, 1.1, -1.6), 7.5, -8, 8, 40, up=0.1)), (b, orb(CEL, (0.0, 1.1, -1.6), 7.0, -6, 8, 40, up=0.1))],
+     UG(a) + [UG_PIL(a, main=False)], dress={"ins": {"k": "w2_campmap", "x": 0.0, "y": 0.815, "z": -1.4, "s": 1.6, "flat": True}}, dof=8, label="eye 3/4")
 # 9 "needs eyes inside this new camp." - top-down insert: the pencil plan of the camp, a red ring + "?" drawn on
 a, b = T(9)
 shot(9, a, b, CEL, "cellar", "amber", [(a, orb(CEL, (0, 0.815, -1.4), 2.2, 0, 84, 30)), (b, orb(CEL, (0, 0.815, -1.4), 1.7, 6, 86, 30))],
@@ -290,8 +296,8 @@ a, b = T(22)
 shot(22, a, b, CAMPN, *NIGHT, [(a, orb(CAMPN, (0, 0, -14), 60, -25, 58, 40)), (b, orb(CAMPN, (0, 0, -14), 48, -18, 50, 40))], [], dress={"night": True}, dof=0, label="AERIAL 58 -> 50 crane down")
 # 23 "you whisper to prisoners you trust." - eye-level CU two-shot on the bunks, he leans in and whispers
 a, b = T(23)
-shot(23, a, b, BAR, "barrack", "cold", [(a, orb(BAR, (1.6, 0.86, -5.4), 3.9, -24, 4, 32, up=0.18)), (b, orb(BAR, (1.6, 0.86, -5.4), 3.5, -20, 4, 32, up=0.18))],
-     [A("ppris", K(a, x=1.25, z=-5.4, mode="sit", expr="stern", facing=1, look=0.4, armL="rest", armR="rest", tilt=6)), P("pr2", a, 1.9, -5.55, mode="sit", expr="worried", facing=-1, look=-0.4, armL="rest", armR="chin")],
+shot(23, a, b, BAR, "barrack", "cold", [(a, orb(BAR, (1.22, 0.86, -5.45), 3.9, -24, 4, 32, up=0.18)), (b, orb(BAR, (1.22, 0.86, -5.45), 3.5, -20, 4, 32, up=0.18))],
+     [A("ppris", K(a, x=0.95, z=-5.4, mode="sit", expr="stern", facing=1, look=0.4, armL="rest", armR="rest", tilt=6)), P("pr2", a, 1.5, -5.5, mode="sit", expr="worried", facing=-1, look=-0.4, armL="rest", armR="chin")],
      dof=14, label="eye")
 CIRC = [(0.0, 0.85), (0.81, 0.26), (0.5, -0.69), (-0.5, -0.69), (-0.81, 0.26)]
 
@@ -401,13 +407,13 @@ shot(42, a, b, SAFE, "dawn", "dawn", [(a, orb(SAFE, (0, 1.5, -4), 36, 25, 55, 40
      [A("ppris", K(a, x=0.2, z=9.0, expr="tired", facing=0, armL="rest", armR="rest"), K(b, z=2.0, walk=True), main=False)], dof=0, label="AERIAL 55 -> 40")
 # 43 "Its owner?" - eye-level: the door opens, a man stands in the warm doorway
 a, b = T(43)
-shot(43, a, b, SAFE, "dawn", "dawn", [(a, orb(SAFE, (0.5, 1.6, -2.2), 5.2, -16, 4, 36, up=0.12)), (b, orb(SAFE, (0.5, 1.6, -2.2), 4.6, -12, 4, 36, up=0.12))],
-     [P("ppris", a, 1.25, -1.35, y=0.25, expr="tired", facing=-1, look=-0.4, armL="rest", armR="rest"), A("seraf", K(a, x=0.0, z=-2.85, y=0.25, expr="neutral", facing=0, armL="rest", armR="rest"), K(a + 10, expr="suspicious"))],
-     dress={"door": [a, a + 10]}, dof=8, label="eye")
+shot(43, a, b, SAFE, "dawn", "dawn", [(a, orb(SAFE, (0.1, 1.55, -2.3), 7.0, -10, 4, 38, up=0.1)), (b, orb(SAFE, (0.1, 1.55, -2.3), 6.6, -8, 4, 38, up=0.1))],
+     [P("ppris", a, 0.62, -1.75, y=0.25, expr="tired", facing=-1, look=-0.4, armL="rest", armR="rest"), A("seraf", K(a, x=0.05, z=-2.7, y=0.25, expr="neutral", facing=0, armL="rest", armR="rest"), K(a + 10, expr="suspicious"))],
+     dress={"door": [0, 1]}, dof=8, label="eye")
 # 44 "The real Tomasz Serafinski." - LOW CU on the owner, punch-in on the name
 a, b = T(44)
-shot(44, a, b, SAFE, "dawn", "dawn", [(a, orb(SAFE, (0.0, 1.7, -2.85), 2.6, 6, -14, 34, up=0.2)), (b, orb(SAFE, (0.0, 1.7, -2.85), 2.3, 4, -16, 34, up=0.2))],
-     [A("seraf", K(a, x=0.0, z=-2.85, y=0.25, expr="suspicious", facing=0, look=0.3, armL="rest", armR="rest"), K(a + 20, expr="shock"))], dress={"door": [0, 1]}, dof=14, label="LOW -14")
+shot(44, a, b, SAFE, "dawn", "dawn", [(a, orb(SAFE, (0.05, 1.7, -2.7), 2.6, 6, -14, 34, up=0.2)), (b, orb(SAFE, (0.05, 1.7, -2.7), 2.3, 4, -16, 34, up=0.2))],
+     [A("seraf", K(a, x=0.05, z=-2.7, y=0.25, expr="suspicious", facing=0, look=0.3, armL="rest", armR="rest"), K(a + 20, expr="shock"))], dress={"door": [0, 1]}, dof=14, label="LOW -14")
 # 45 "You survive the war." - AERIAL over the ruined street (1945), a tiny figure walks; crane UP
 a, b = T(45)
 shot(45, a, b, WAR, "warsaw", "warsaw", [(a, orb(WAR, (0, 0.5, -3.5), 20, -12, 55, 40)), (b, orb(WAR, (0, 0.5, -3.5), 34, -18, 66, 40))],

@@ -446,10 +446,13 @@ export const buildWW2 = (sets: THREE.Group[], kit: Kit, SX: number[]): WW2H => {
     box(p, 4, 0.25, 2.0, "#d8d2c4", X, 0.125, hz + 4.5); box(p, 4.2, 0.25, 2.4, "#e8e2d4", X, 3.3, hz + 4.6); for (const dx of [-2.0, -1.2, 1.2, 2.0]) cyl(p, 0.14, 0.16, 3.1, "#f2ece0", X + dx, 1.7, hz + 5.5, {}, 10);
     put(p, new THREE.ConeGeometry(2.8, 1.2, 3), col("#5a4a48"), X, 4.0, hz + 4.6, { rx: 0, ry: Math.PI / 2 }).scale.set(1.0, 1, 0.45);
     for (const dx of [-4.2, -2.6, 2.6, 4.2]) for (const y of [1.6]) { put(p, new THREE.PlaneGeometry(0.9, 1.3), basic({ color: new THREE.Color(0.2, 0.24, 0.32) }), X + dx, y, hz + 3.52, { cast: false }); box(p, 1.1, 0.08, 0.1, "#f2ece0", X + dx, y - 0.7, hz + 3.55); }
-    box(p, 1.3, 2.4, 0.06, "#f2ece0", X, 1.2, hz + 3.53, { cast: false }); }
+    // door trim (h05 fix 2026-12-07): jambs + lintel only, so the open doorway shows the dark hall behind (was one solid plaster-coloured
+    // slab that hid the opening: "the house has no door")
+    for (const dx of [-0.6, 0.6]) box(p, 0.1, 2.3, 0.06, "#f2ece0", X + dx, 1.15, hz + 3.53, { cast: false });
+    box(p, 1.3, 0.1, 0.06, "#f2ece0", X, 2.3, hz + 3.53, { cast: false }); }
   const safeDoor = new THREE.Group(); safeDoor.position.set(X - 0.55, 0, -2.92); p.add(safeDoor);
   { const leaf = new THREE.Group(); leaf.name = "leaf"; safeDoor.add(leaf); box(leaf, 1.1, 2.2, 0.08, "#5a3e26", 0.55, 1.1, 0); box(leaf, 0.8, 0.6, 0.02, "#4a3220", 0.55, 1.6, 0.05, { cast: false }); ball(leaf, 0.04, "#c9a24a", 0.95, 1.1, 0.06); }
-  put(p, new THREE.PlaneGeometry(1.1, 2.2), basic({ color: new THREE.Color(1.3, 0.9, 0.5) }), X, 1.1, -2.98, { cast: false });
+  put(p, new THREE.PlaneGeometry(1.1, 2.2), basic({ color: new THREE.Color(0.34, 0.2, 0.1) }), X, 1.1, -2.98, { cast: false }); // dim warm hall behind the open door (was near-white, read as wall)
   for (let x = -20; x <= 20; x += 1.6) if (Math.abs(x) > 1.2) { box(p, 0.08, 1.0, 0.08, "#7a6a52", X + x, 0.5, 3); } box(p, 18, 0.06, 0.05, "#7a6a52", X - 11, 0.8, 3); box(p, 18, 0.06, 0.05, "#7a6a52", X + 11, 0.8, 3);
   for (const [x, z] of [[-10, -9], [9, -10], [-14, -4], [13, -3], [-7, -16], [6, -17]] as const) tree(p, X + x, z, 9, "poplar");
   for (let i = 0; i < 30; i++) tree(p, X - 60 + i * 4, -30 - 3 * Math.sin(i), 8, i % 2 ? "birch" : "pine");
@@ -515,6 +518,6 @@ export const updateWW2 = (h: WW2H, si: number, f: number, cam: THREE.Camera, d: 
     h.forest.mist.forEach((m, i) => { m.visible = dn; m.position.x = cx - 30 + i * 7 + 1.5 * Math.sin(f / 60 + i); });
     flashUp(h.forest.flashes, d.flash as [number, number, number, number][] | undefined);
   }
-  if (si === 29) swing(h.safeDoor, d.door as [number, number] | undefined, f, -1.6, 0);
+  if (si === 29) swing(h.safeDoor, d.door as [number, number] | undefined, f, -1.5, 0); // -1.5: open leaf clear of the man in the doorway
   if (si === 30) swing(h.cellDoor, d.shut as [number, number] | undefined, f, 0, 1.4);
 };

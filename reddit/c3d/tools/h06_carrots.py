@@ -192,10 +192,10 @@ shot(15, a, b, SKY, *NIGHT, chase(SKY, a, b, (0, 1, -20), 34, -24, -18, 40, push
 # ======================= the newspapers =======================
 # 16 (slide) "The newspapers go crazy" - HIGH 48 over the news stand: the newsboy waves papers, people rush in
 a, b = T(16)
-shot(16, a, b, ST, *DAY, [(a, orb(ST, (1.4, 0.9, -4.2), 9.5, 18, 48, 40)), (b, orb(ST, (1.4, 0.9, -4.2), 8.0, 12, 44, 40))],
-     [A("nb0", K(a, x=0.6, z=-3.8, expr="laugh", facing=1, armL="rest", armR="raise", holdR="papers")),
-      A("official", K(a, x=-3.0, z=-4.4, expr="shock", facing=1, armL="rest", armR="rest"), K(b, x=-0.4, walk=True), main=False),
-      A("mum40", K(a, x=5.0, z=-3.4, expr="shock", facing=-1, armL="rest", armR="rest"), K(b, x=2.9, walk=True), main=False)],
+shot(16, a, b, ST, *DAY, [(a, orb(ST, (1.05, 0.9, -4.1), 9.6, 10, 40, 40, up=0.12)), (b, orb(ST, (1.05, 0.9, -4.1), 8.8, 6, 37, 40, up=0.12))],
+     [A("nb0", K(a, x=0.5, z=-3.8, expr="laugh", facing=1, armL="rest", armR="raise", holdR="papers")),
+      A("official", K(a, x=-1.2, z=-4.4, expr="shock", facing=1, armL="rest", armR="rest"), K(b, x=-0.2, walk=True), main=False),
+      A("mum40", K(a, x=3.0, z=-3.6, expr="shock", facing=-1, armL="rest", armR="rest"), K(b, x=2.3, walk=True), main=False)],
      dress={"papers": True, "pop": NOPOP}, dof=0, label="HIGH 48")
 # 17 "and give him a nickname:" - eye-level MCU: the newsboy shouts the headline
 a, b = T(17)
@@ -277,7 +277,7 @@ shot(33, a, b, SPY, "toonLamp", "c6warm", [(a, orb(SPY, (0.0, 1.3, -1.8), 6.4, 0
 # 34 "reading British papers: 'Their weapon is...'" - MCU two-shot push, the penny slowly drops
 a, b = T(34)
 th = word_at("Their", a)
-shot(34, a, b, SPY, "toonLamp", "c6warm", [(a, orb(SPY, (0.12, 1.42, -1.95), 5.0, 2, 4, 36, up=0.18)), (b, orb(SPY, (0.06, 1.42, -1.95), 4.7, 0, 3, 36, up=0.18))],
+shot(34, a, b, SPY, "toonLamp", "c6warm", [(a, orb(SPY, (0.12, 1.42, -1.95), 5.0, 2, 4, 36, up=0.18)), (b, orb(SPY, (0.1, 1.42, -1.95), 4.7, 0, 3, 36, up=0.18))],
      [A("spy0", K(a, x=-0.42, z=-1.95, expr="thoughtful", facing=1, look=0.2, armL="rest", armR="show", holdR="papers"), K(th, expr="suspicious", look=0.6)),
       A("spy1", K(a, x=0.42, z=-1.95, expr="thoughtful", facing=-1, look=-0.2, armL="rest", armR="show", holdR="papers"), K(th + 6, expr="nervous", look=-0.6))], dof=10, label="eye MCU")
 # 35 "vegetables?" - LOW CU: the second spy, shocked
@@ -292,7 +292,7 @@ shot(36, a, b, CK, "toonCockpit", "c6night", [(a, orb(CK, (0, 0.9, 0.0), 5.0, 30
      [A("cun", K(a, x=0, z=0, y=0.38, mode="sit", expr="stern", facing=0, look=0.0, armL="rest", armR="rest"))], dof=0, label="HIGH 52 -> 38", tip=0.5)
 # 37 "Hidden inside his plane" - 3/4 side of the night fighter, push into the fuselage
 a, b = T(37)
-shot(37, a, b, SKY, *NIGHT, chase(SKY, a, b, (0, 0.2, 0.8), 20, 62, 10, 40, push=0.35), [], dress={"planes": [fly("f", a, b, 0, 0, 0)]}, dof=0, label="eye+10 3/4 side")
+shot(37, a, b, SKY, *NIGHT, chase(SKY, a, b, (0, 0.3, -2.0), 26, 140, 12, 40, push=0.3), [], dress={"planes": [fly("f", a, b, 0, 0, 0)]}, dof=0, label="eye+10 3/4 side")
 # 38 "is a brand-new, top-secret radar." - the radar set; TOP SECRET stamp lands on "top-secret"
 ts = word_at("top", C[38])
 insert(38, "c6_radar", f0=ts - 19, f1=ts - 19 + 42, label="insert radar")
@@ -316,7 +316,7 @@ shot(42, a, b, CAVE, "toonCave", "c6cave", [(a, orb(CAVE, (-1.8, 1.05, -0.6), 2.
      [A("kidc", K(a, x=-1.8, z=-0.6, expr="laugh", facing=1, look=0.6, armL="rest", armR="show", holdR="torch"))], dress={"echo": [a + 8, a + 60]}, dof=10, label="eye CU")
 # 43 "and hearing the echo bounce off the wall." - wide: the sound rings fly to the far wall and back
 a, b = T(43)
-shot(43, a, b, CAVE, "toonCave", "c6cave", [(a, orb(CAVE, (1.6, 1.2, -1.2), 9.6, 6, 10, 42, up=0.06)), (b, orb(CAVE, (1.6, 1.2, -1.2), 8.8, 2, 10, 42, up=0.06))],
+shot(43, a, b, CAVE, "toonCave", "c6cave", [(a, orb(CAVE, (1.2, 1.1, -0.6), 6.0, -66, 8, 42, up=0.04)), (b, orb(CAVE, (1.2, 1.1, -0.6), 5.4, -60, 8, 42, up=0.04))],
      [A("kidc", K(a, x=-1.8, z=-0.6, expr="laugh", facing=1, look=0.6, armL="rest", armR="show", holdR="torch"), K(a + 34, expr="grin"))], dress={"echo": [a, b + 10]}, dof=0, label="eye wide")
 # 44 "The radar tells him exactly" - the scope: the blip slides to dead centre
 insert(44, "c6_scope", label="insert scope")
@@ -377,7 +377,7 @@ shot(56, a, b, KNOW, "toonKitchen", "c6day", [(a, orb(KNOW, (-1.15, 1.42, -1.55)
 S.SHOTS[-1]["actors"][0]["talk"] = [[a, b]]
 # 57 'see in the dark."' - the kid, unconvinced, carrot in hand (low CU)
 a, b = T(57)
-shot(57, a, b, KNOW, "toonKitchen", "c6day", [(a, orb(KNOW, (0.0, 1.04, -2.1), 2.7, 8, -6, 34, up=0.18)), (b, orb(KNOW, (0.0, 1.04, -2.1), 2.5, 6, -7, 34, up=0.18))],
+shot(57, a, b, KNOW, "toonKitchen", "c6day", [(a, orb(KNOW, (0.0, 1.04, -2.1), 2.7, 8, 9, 34, up=0.18)), (b, orb(KNOW, (0.0, 1.04, -2.1), 2.5, 6, 8, 34, up=0.18))],
      [P("kidnow", a, 0.0, -2.1, y=0.4, mode="sit", expr="suspicious", facing=0, look=0.4, armR=MUNCH)], dress={"modern": True, "food": ["carrots"]}, dof=12, label="LOW CU")
 # 58 (slide) "Nope. That was radar." - back in the night sky: radar pulses fly; the camera settles EXACTLY on frame 0 (loop)
 a, b = T(58)

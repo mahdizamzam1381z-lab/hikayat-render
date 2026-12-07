@@ -1,0 +1,253 @@
+kind,frame_a,frame_b,sec_a,sec_b,sample,src_offset_s,level_dbfs,note
+bed,0,101,0.00,3.37,raw:c_plane_drone,5,rms -27,twin-engine drone
+bed,0,101,0.00,3.37,raw:w_wind_night,3,rms -31,high-altitude wind
+bed,101,145,3.37,4.83,raw:c_biplane,6,rms -27,engine roar inside the cockpit (lp)
+bed,101,145,3.37,4.83,raw:w_wind_night,15,rms -32,slipstream
+bed,174,202,5.80,6.73,raw:c_plane_drone,11,rms -27,twin-engine drone
+bed,174,202,5.80,6.73,raw:w_wind_night,9,rms -31,high-altitude wind
+bed,202,292,6.73,9.73,raw:w_wind_night,26,rms -30,blackout wind
+bed,202,292,6.73,9.73,raw:c_siren,10,rms -33,air-raid siren far off
+bed,202,292,6.73,9.73,raw:crickets_yard,9,rms -38,night
+bed,292,342,9.73,11.40,raw:w_wind_night,33,rms -29,open airfield wind
+bed,292,342,9.73,11.40,raw:c_plane_drone,65,rms -36,engines warming in the distance
+bed,292,342,9.73,11.40,raw:crickets_yard,13,rms -38,grass
+bed,342,536,11.40,17.87,raw:c_plane_drone,11,rms -27,twin-engine drone
+bed,342,536,11.40,17.87,raw:w_wind_night,9,rms -31,high-altitude wind
+bed,536,618,17.87,20.60,raw:birds_spring,8,rms -32,street birds
+bed,536,618,17.87,20.60,raw:c_steps,7,rms -34,passers-by
+bed,536,618,17.87,20.60,raw:w_murmur_men,14,rms -37,distant voices
+bed,634,694,21.13,23.13,raw:c_biplane,7,rms -27,engine roar inside the cockpit (lp)
+bed,634,694,21.13,23.13,raw:w_wind_night,16,rms -32,slipstream
+bed,724,809,24.13,26.97,raw:w_wind_night,31,rms -29,open airfield wind
+bed,724,809,24.13,26.97,raw:c_plane_drone,63,rms -36,engines warming in the distance
+bed,724,809,24.13,26.97,raw:crickets_yard,11,rms -38,grass
+bed,809,870,26.97,29.00,raw:birds_spring,8,rms -32,street birds
+bed,809,870,26.97,29.00,raw:c_steps,7,rms -34,passers-by
+bed,809,870,26.97,29.00,raw:w_murmur_men,14,rms -37,distant voices
+bed,900,933,30.00,31.10,raw:w_wind_night,24,rms -30,blackout wind
+bed,900,933,30.00,31.10,raw:c_siren,8,rms -33,air-raid siren far off
+bed,900,933,30.00,31.10,raw:crickets_yard,7,rms -38,night
+bed,933,1050,31.10,35.00,raw:birds_spring,6,rms -32,street birds
+bed,933,1050,31.10,35.00,raw:c_steps,5,rms -34,passers-by
+bed,933,1050,31.10,35.00,raw:w_murmur_men,12,rms -37,distant voices
+bed,1050,1121,35.00,37.37,raw:c_kitchen,2,rms -30,kitchen ambience
+bed,1050,1121,35.00,37.37,raw:w_clock,4,rms -36,kitchen clock
+bed,1152,1273,38.40,42.43,raw:w_clock,13,rms -31,office clock
+bed,1152,1273,38.40,42.43,raw:bedroom_night_tone,6,rms -35,room tone
+bed,1152,1273,38.40,42.43,raw:w_rain,7,rms -38,rain outside
+bed,1273,1322,42.43,44.07,raw:c_biplane,9,rms -27,engine roar inside the cockpit (lp)
+bed,1273,1322,42.43,44.07,raw:w_wind_night,18,rms -32,slipstream
+bed,1322,1356,44.07,45.20,raw:c_plane_drone,11,rms -27,twin-engine drone
+bed,1322,1356,44.07,45.20,raw:w_wind_night,9,rms -31,high-altitude wind
+bed,1394,1425,46.47,47.50,raw:c_biplane,11,rms -31,muffled engines
+bed,1394,1425,46.47,47.50,raw:c_sonar,3,rms -33,radar set ping (hp)
+bed,1425,1543,47.50,51.43,raw:c_plane_drone,9,rms -27,twin-engine drone
+bed,1425,1543,47.50,51.43,raw:w_wind_night,7,rms -31,high-altitude wind
+bed,1543,1641,51.43,54.70,raw:w_drip,6,rms -28,cave drips
+bed,1543,1641,51.43,54.70,raw:w_wind_night,43,rms -34,cave air
+bed,1675,1708,55.83,56.93,raw:c_plane_drone,7,rms -27,twin-engine drone
+bed,1675,1708,55.83,56.93,raw:w_wind_night,5,rms -31,high-altitude wind
+bed,1708,1750,56.93,58.33,raw:c_biplane,3,rms -27,engine roar inside the cockpit (lp)
+bed,1708,1750,56.93,58.33,raw:w_wind_night,12,rms -32,slipstream
+bed,1750,1768,58.33,58.93,raw:c_kitchen,2,rms -30,kitchen ambience
+bed,1750,1768,58.33,58.93,raw:w_clock,4,rms -36,kitchen clock
+bed,1768,1830,58.93,61.00,raw:birds_spring,8,rms -32,street birds
+bed,1768,1830,58.93,61.00,raw:c_steps,7,rms -34,passers-by
+bed,1768,1830,58.93,61.00,raw:w_murmur_men,14,rms -37,distant voices
+bed,1870,1909,62.33,63.63,raw:c_plane_drone,6,rms -27,twin-engine drone
+bed,1870,1909,62.33,63.63,raw:w_wind_night,4,rms -31,high-altitude wind
+bed,1909,2051,63.63,68.37,raw:c_farm,7,rms -27,farmyard
+bed,1909,2051,63.63,68.37,raw:birds_spring,17,rms -31,skylarks
+bed,2051,2210,68.37,73.67,raw:c_fridge,2,rms -32,fridge hum
+bed,2051,2210,68.37,73.67,raw:c_kitchen,12,rms -34,kitchen today
+bed,2210,2250,73.67,75.00,raw:c_plane_drone,10,rms -27,twin-engine drone
+bed,2210,2250,73.67,75.00,raw:w_wind_night,8,rms -31,high-altitude wind
+bed,145,174,4.83,5.80,raw:c_biplane,8,rms -34,insert room s05
+bed,618,634,20.60,21.13,raw:w_murmur_men,21,rms -32,insert room s18
+bed,694,724,23.13,24.13,raw:c_kitchen,23,rms -33,insert room s20
+bed,870,900,29.00,30.00,raw:birds_spring,28,rms -33,insert room s25
+bed,1121,1152,37.37,38.40,raw:c_kitchen,35,rms -33,insert room s32
+bed,1356,1394,45.20,46.47,raw:c_biplane,41,rms -33,insert room s38
+bed,1641,1675,54.70,55.83,raw:c_biplane,47,rms -33,insert room s44
+bed,1830,1870,61.00,62.33,raw:w_wind_night,52,rms -33,insert room s49
+bed,694,724,23.13,24.13,raw:c_radio_tune,3,rms -27,wireless crackle
+bed,1356,1425,45.20,47.50,raw:c_sonar,10,rms -30,radar pings
+bed,1425,1543,47.50,51.43,raw:c_sonar,20,rms -28,radar pulses
+bed,1641,1750,54.70,58.33,raw:c_sonar,30,rms -31,the scope pings
+bed,536,618,17.87,20.60,raw:w_murmur_men,14,rms -31,news-stand crowd
+bed,536,618,17.87,20.60,raw:w_newspaper,0,rms -33,papers rustle
+bed,1152,1273,38.40,42.43,raw:w_newspaper,2,rms -34,spies' papers
+bed,457,536,15.23,17.87,raw:c_sputter,6,rms -31,hit engines sputter
+bed,2210,2250,73.67,75.00,raw:c_sonar,4,rms -31,radar under the punchline
+bed,0,101,0.00,3.37,raw:c_prop_flyby,20,rms -30,bombers droning
+bed,174,202,5.80,6.73,raw:c_prop_flyby,30,rms -32,distant formation
+bed,202,292,6.73,9.73,raw:c_plane_drone,90,rms -35,unseen bombers overhead (lp)
+cue,26,,0.87,,raw:h_whoosh,0,peak -26,cut
+cue,47,,1.57,,raw:h_whoosh_deep,0,peak -15,whip-tilt
+cue,101,,3.37,,raw:h_whoosh,0,peak -26,cut
+cue,145,,4.83,,raw:h_whoosh,0,peak -26,cut
+cue,174,,5.80,,raw:h_whoosh_deep,0,peak -18,dissolve
+cue,174,,5.80,,raw:w_timpani,0,peak -21,time-jump sting
+cue,202,,6.73,,raw:h_whoosh,0,peak -26,cut
+cue,250,,8.33,,raw:h_whoosh,0,peak -26,cut
+cue,292,,9.73,,raw:h_whoosh,0,peak -15,whip-slide
+cue,319,,10.63,,raw:h_whoosh,0,peak -26,cut
+cue,342,,11.40,,raw:h_whoosh,0,peak -26,cut
+cue,392,,13.07,,raw:h_whoosh,0,peak -26,cut
+cue,457,,15.23,,raw:h_whoosh,0,peak -26,cut
+cue,491,,16.37,,raw:h_whoosh,0,peak -26,cut
+cue,512,,17.07,,raw:h_whoosh,0,peak -26,cut
+cue,536,,17.87,,raw:h_whoosh,0,peak -15,whip-slide
+cue,573,,19.10,,raw:h_whoosh,0,peak -26,cut
+cue,618,,20.60,,raw:h_whoosh,0,peak -26,cut
+cue,634,,21.13,,raw:h_whoosh,0,peak -26,cut
+cue,694,,23.13,,raw:h_whoosh,0,peak -26,cut
+cue,724,,24.13,,raw:h_whoosh,0,peak -26,cut
+cue,769,,25.63,,raw:h_whoosh,0,peak -26,cut
+cue,809,,26.97,,raw:h_whoosh_deep,0,peak -15,whip-tilt
+cue,841,,28.03,,raw:h_whoosh,0,peak -26,cut
+cue,870,,29.00,,raw:h_whoosh,0,peak -26,cut
+cue,900,,30.00,,raw:h_whoosh,0,peak -26,cut
+cue,933,,31.10,,raw:h_whoosh,0,peak -26,cut
+cue,979,,32.63,,raw:h_whoosh,0,peak -26,cut
+cue,1000,,33.33,,raw:h_whoosh,0,peak -26,cut
+cue,1050,,35.00,,raw:h_whoosh,0,peak -15,whip-slide
+cue,1100,,36.67,,raw:h_whoosh,0,peak -26,cut
+cue,1121,,37.37,,raw:h_whoosh,0,peak -26,cut
+cue,1152,,38.40,,raw:h_whoosh_deep,0,peak -18,dissolve
+cue,1152,,38.40,,raw:w_timpani,0,peak -21,time-jump sting
+cue,1188,,39.60,,raw:h_whoosh,0,peak -26,cut
+cue,1242,,41.40,,raw:h_whoosh,0,peak -26,cut
+cue,1273,,42.43,,raw:h_whoosh_deep,0,peak -18,dissolve
+cue,1273,,42.43,,raw:w_timpani,0,peak -21,time-jump sting
+cue,1322,,44.07,,raw:h_whoosh,0,peak -26,cut
+cue,1356,,45.20,,raw:h_whoosh,0,peak -26,cut
+cue,1394,,46.47,,raw:h_whoosh,0,peak -26,cut
+cue,1425,,47.50,,raw:h_whoosh,0,peak -26,cut
+cue,1479,,49.30,,raw:h_whoosh,0,peak -26,cut
+cue,1543,,51.43,,raw:h_whoosh,0,peak -15,whip-slide
+cue,1582,,52.73,,raw:h_whoosh,0,peak -26,cut
+cue,1641,,54.70,,raw:h_whoosh,0,peak -26,cut
+cue,1675,,55.83,,raw:h_whoosh,0,peak -26,cut
+cue,1708,,56.93,,raw:h_whoosh,0,peak -26,cut
+cue,1750,,58.33,,raw:h_whoosh,0,peak -26,cut
+cue,1768,,58.93,,raw:h_whoosh,0,peak -26,cut
+cue,1830,,61.00,,raw:h_whoosh,0,peak -26,cut
+cue,1870,,62.33,,raw:h_whoosh,0,peak -26,cut
+cue,1909,,63.63,,raw:h_whoosh,0,peak -26,cut
+cue,1952,,65.07,,raw:h_whoosh_deep,0,peak -18,dissolve
+cue,1952,,65.07,,raw:w_timpani,0,peak -21,time-jump sting
+cue,2011,,67.03,,raw:h_whoosh,0,peak -26,cut
+cue,2051,,68.37,,raw:h_whoosh_deep,0,peak -18,dissolve
+cue,2051,,68.37,,raw:w_timpani,0,peak -21,time-jump sting
+cue,2098,,69.93,,raw:h_whoosh,0,peak -26,cut
+cue,2154,,71.80,,raw:h_whoosh,0,peak -26,cut
+cue,2186,,72.87,,raw:h_whoosh,0,peak -26,cut
+cue,2210,,73.67,,raw:h_whoosh,0,peak -15,whip-slide
+cue,481,,16.03,,raw:w_boom,0,peak -17,punch-in s13
+cue,760,,25.33,,raw:w_boom,0,peak -17,punch-in s21
+cue,1141,,38.03,,raw:w_boom,0,peak -17,punch-in s32
+cue,2028,,67.60,,raw:w_boom,0,peak -17,punch-in s53
+cue,6,,0.20,,raw:c_mg_burst,0,peak -13,guns (hook)
+cue,11,,0.37,,raw:c_mg_burst,0,peak -13,guns (hook)
+cue,16,,0.53,,raw:c_mg_burst,0,peak -13,guns (hook)
+cue,21,,0.70,,raw:c_mg_burst,0,peak -13,guns (hook)
+cue,0,,0.00,,raw:w_boom,0,peak -14,hook thump
+cue,26,,0.87,,raw:c_prop_flyby,34,peak -14,bombers pass overhead
+cue,51,,1.70,,raw:w_wind_night,60,peak -20,aerial gust
+cue,111,,3.70,,raw:c_biplane,8,peak -24,engine note
+cue,145,,4.83,,raw:c_pop,0,peak -11,carrot POP
+cue,146,,4.87,,raw:c_crunch,2,peak -14,crunch
+cue,148,,4.93,,raw:c_cheer,0,peak -24,tiny cheer
+cue,182,,6.07,,raw:c_siren,10,peak -20,siren wail
+cue,206,,6.87,,raw:c_steps,10,peak -20,warden footsteps
+cue,252,,8.40,,raw:c_plane_drone,120,peak -22,bombers you can't see
+cue,298,,9.93,,raw:steps_gravel,3,peak -19,pilot boots on tarmac
+cue,321,,10.70,,raw:w_timpani,0,peak -19,hero sting
+cue,344,,11.47,,raw:c_prop_flyby,5,peak -16,fighter banks in
+cue,394,,13.13,,raw:h_heartbeat,0,peak -21,creeping
+cue,459,,15.30,,raw:c_mg_burst,0,peak -11,guns
+cue,464,,15.47,,raw:c_mg_burst,0,peak -11,guns
+cue,469,,15.63,,raw:c_mg_burst,0,peak -11,guns
+cue,469,,15.63,,raw:w_boom,0,peak -14,hit
+cue,471,,15.70,,raw:c_sputter,20,peak -17,engine sputters
+cue,491,,16.37,,raw:c_mg_bursts,1,peak -15,another burst
+cue,497,,16.57,,raw:w_shell_flyby,0,peak -21,falling whistle
+cue,497,,16.57,,raw:w_newspaper,1,peak -26,parachute snaps open
+cue,512,,17.07,,raw:c_mg_bursts,6,peak -15,burst
+cue,515,,17.17,,raw:w_boom,0,peak -16,hit
+cue,524,,17.47,,raw:w_newspaper,3,peak -26,parachute pops
+cue,540,,18.00,,raw:c_cheer,0,peak -19,crowd excited
+cue,546,,18.20,,raw:w_newspaper,4,peak -18,papers grabbed
+cue,577,,19.23,,raw:w_typebell,0,peak -21,extra! bell
+cue,618,,20.60,,raw:w_stamp,0,peak -13,front page slams
+cue,620,,20.67,,raw:w_timpani,0,peak -18,Cat's Eyes sting
+cue,640,,21.33,,raw:w_wind_night,70,peak -22,dark night
+cue,694,,23.13,,raw:c_radio_tune,12,peak -16,wireless tunes in
+cue,730,,24.33,,raw:c_crunch,5,peak -12,CRUNCH
+cue,760,,25.33,,raw:c_crunch,9,peak -11,crunch on 'carrots'
+cue,779,,25.97,,raw:c_crunch,14,peak -14,slow crunch
+cue,795,,26.50,,raw:c_crunch,18,peak -16,crunch
+cue,813,,27.10,,raw:c_pop,0,peak -13,poster pops 0
+cue,818,,27.27,,raw:c_pop,0,peak -14,poster pops 1
+cue,823,,27.43,,raw:c_pop,0,peak -15,poster pops 2
+cue,828,,27.60,,raw:c_pop,0,peak -16,poster pops 3
+cue,843,,28.10,,raw:c_steps,20,peak -18,mum and daughter walk
+cue,861,,28.70,,raw:w_gasp,0,peak -26,oh!
+cue,870,,29.00,,raw:w_newspaper,5,peak -20,poster paper
+cue,903,,30.10,,raw:c_crunch,22,peak -15,crunch in the dark
+cue,918,,30.60,,raw:c_crunch,26,peak -17,crunch
+cue,902,,30.07,,raw:c_steps,30,peak -22,steps
+cue,939,,31.30,,raw:w_newspaper,6,peak -24,poster flutter
+cue,979,,32.63,,raw:c_pop,0,peak -11,Doctor Carrot pops in
+cue,981,,32.70,,raw:w_timpani,0,peak -19,ta-da sting
+cue,1010,,33.67,,raw:box_rustle,0,peak -20,hat tip
+cue,1031,,34.37,,raw:box_openclose,0,peak -17,briefcase
+cue,1056,,35.20,,raw:dish_down,0,peak -16,cake set down
+cue,1070,,35.67,,raw:c_cheer,2,peak -24,family yay
+cue,1102,,36.73,,raw:mug_down,0,peak -18,pudding bowl
+cue,1110,,37.00,,raw:dish_down,1,peak -20,plate
+cue,1123,,37.43,,raw:box_openclose,1,peak -18,jar lid
+cue,1141,,38.03,,raw:c_pop,0,peak -14,jar pop
+cue,1156,,38.53,,raw:w_thunder_rain,5,peak -24,thunder outside
+cue,1192,,39.73,,raw:w_newspaper,7,peak -18,papers turned
+cue,1242,,41.40,,raw:w_boom,0,peak -18,vegetables?!
+cue,1243,,41.43,,raw:w_gasp,0,peak -20,gasp
+cue,1283,,42.77,,raw:h_heartbeat,0,peak -22,the real secret
+cue,1326,,44.20,,raw:c_prop_flyby,40,peak -15,the fighter passes
+cue,1358,,45.27,,raw:c_sonar,0,peak -18,radar ping
+cue,1377,,45.90,,raw:w_stamp,0,peak -10,TOP SECRET stamp
+cue,1398,,46.60,,raw:c_sonar,6,peak -19,ping on his face
+cue,1427,,47.57,,raw:c_sonar,12,peak -17,pulse out
+cue,1445,,48.17,,raw:c_sonar,15,peak -17,pulse out
+cue,1463,,48.77,,raw:c_sonar,18,peak -17,pulse out
+cue,1485,,49.50,,raw:c_sonar,24,peak -19,echo back
+cue,1505,,50.17,,raw:c_sonar,27,peak -19,echo back
+cue,1525,,50.83,,raw:c_sonar,30,peak -19,echo back
+cue,1549,,51.63,,raw:w_drip,2,peak -18,drip
+cue,1596,,53.20,,raw:w_drip,5,peak -18,drip
+cue,1606,,53.53,,raw:h_whoosh,0,peak -24,echo rings fly
+cue,1645,,54.83,,raw:c_sonar,36,peak -15,blip
+cue,1669,,55.63,,raw:w_typebell,0,peak -20,lock-on ding
+cue,1679,,55.97,,raw:w_timpani,0,peak -18,target locked
+cue,1718,,57.27,,raw:c_biplane,20,peak -24,engine
+cue,1750,,58.33,,raw:dish_down,2,peak -18,plate
+cue,1754,,58.47,,raw:c_crunch,30,peak -18,crunch
+cue,1792,,59.73,,raw:c_pop,0,peak -20,thumbs up
+cue,1798,,59.93,,raw:c_steps,35,peak -22,steps
+cue,1836,,61.20,,raw:w_stamp,0,peak -18,tally marks
+cue,1843,,61.43,,raw:w_stamp,0,peak -19,tally marks
+cue,1850,,61.67,,raw:w_stamp,0,peak -20,tally marks
+cue,1857,,61.90,,raw:w_stamp,0,peak -21,tally marks
+cue,1870,,62.33,,raw:c_prop_flyby,50,peak -14,fighter across the moon
+cue,1913,,63.77,,raw:c_crunch,34,peak -22,carrots tumble
+cue,1919,,63.97,,raw:w_shovel,0,peak -22,farm work
+cue,1972,,65.73,,raw:w_debris,0,peak -18,carrot avalanche rumble
+cue,1982,,66.07,,raw:c_cheer,3,peak -24,whoa
+cue,2017,,67.23,,raw:w_debris,2,peak -18,carrots slide
+cue,2061,,68.70,,raw:dish_down,3,peak -20,plate today
+cue,2158,,71.93,,raw:mug_down,0,peak -22,tap on the plate
+cue,2192,,73.07,,raw:c_crunch,40,peak -16,reluctant crunch
+cue,2210,,73.67,,raw:w_boom,0,peak -14,Nope.
+cue,2230,,74.33,,raw:c_sonar,0,peak -13,radar ping punchline
+cue,2214,,73.80,,raw:c_prop_flyby,10,peak -18,back in the sky

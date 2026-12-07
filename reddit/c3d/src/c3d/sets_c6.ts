@@ -187,7 +187,7 @@ const drawInsertC6 = (g: CanvasRenderingContext2D, k: string, t: number, f: numb
   } else if (k === "c6_poster") { // the poster, full frame
     g.fillStyle = "#c0623e"; g.fillRect(0, 0, 1024, 1024); for (let y = 0; y < 1024; y += 32) for (let x = (y / 32) % 2 ? -40 : 0; x < 1024; x += 80) { g.fillStyle = "#b45634"; g.fillRect(x + 3, y + 3, 74, 26); }
     const c = document.createElement("canvas"); c.width = 512; c.height = 720; poster(c.getContext("2d")!, 0);
-    const s = 1.22 + 0.06 * t; g.drawImage(c, 512 - 256 * s, 512 - 360 * s, 512 * s, 720 * s);
+    const s = 1.0 + 0.05 * t; g.drawImage(c, 512 - 256 * s, 70, 512 * s, 720 * s);
   } else if (k === "c6_radio") { // 1940 wireless on a dresser, dial glowing, sound waves
     g.fillStyle = "#f3dfa6"; g.fillRect(0, 0, 1024, 1024); g.fillStyle = "#8a5a32"; g.fillRect(0, 700, 1024, 324);
     g.fillStyle = "#7a4520"; g.strokeStyle = ink; g.lineWidth = 12; g.beginPath(); g.roundRect(300, 330, 424, 380, 60); g.fill(); g.stroke();
@@ -198,10 +198,10 @@ const drawInsertC6 = (g: CanvasRenderingContext2D, k: string, t: number, f: numb
   } else if (k === "c6_jam") { // a jar of carrot jam on the table
     g.fillStyle = "#f3dfa6"; g.fillRect(0, 0, 1024, 560); g.fillStyle = "#e9eef2"; g.fillRect(0, 560, 1024, 464); for (let x = 0; x < 1024; x += 64) { g.fillStyle = "#cfe0f2"; g.fillRect(x, 560, 32, 464); }
     g.fillStyle = "rgba(0,0,0,0.25)"; g.beginPath(); g.ellipse(530, 850, 230, 40, 0, 0, 7); g.fill();
-    g.fillStyle = "#ff7a18"; g.strokeStyle = ink; g.lineWidth = 12; g.beginPath(); g.roundRect(320, 330, 400, 520, 60); g.fill(); g.stroke();
-    g.fillStyle = "rgba(255,255,255,0.35)"; g.beginPath(); g.roundRect(350, 380, 40, 400, 20); g.fill();
-    g.fillStyle = "#e9e2c8"; g.beginPath(); g.roundRect(300, 250, 440, 100, 20); g.fill(); g.stroke(); g.fillStyle = "#c0282c"; for (let x = 310; x < 730; x += 60) g.fillRect(x, 260, 30, 80);
-    g.fillStyle = "#fffaf0"; g.beginPath(); g.roundRect(360, 470, 320, 220, 16); g.fill(); g.stroke(); T(g, "CARROT", 520, 540, 64); T(g, "JAM", 520, 620, 80, "#ff6a00", 900, undefined, 6);
+    g.fillStyle = "#ff7a18"; g.strokeStyle = ink; g.lineWidth = 12; g.beginPath(); g.roundRect(320, 230, 400, 560, 60); g.fill(); g.stroke();
+    g.fillStyle = "rgba(255,255,255,0.35)"; g.beginPath(); g.roundRect(350, 280, 40, 440, 20); g.fill();
+    g.fillStyle = "#e9e2c8"; g.beginPath(); g.roundRect(300, 150, 440, 100, 20); g.fill(); g.stroke(); g.fillStyle = "#c0282c"; for (let x = 310; x < 730; x += 60) g.fillRect(x, 160, 30, 80);
+    g.fillStyle = "#fffaf0"; g.beginPath(); g.roundRect(360, 310, 320, 230, 16); g.fill(); g.stroke(); T(g, "CARROT", 520, 380, 64); T(g, "JAM", 520, 470, 84, "#ff6a00", 900, undefined, 6);
   } else if (k === "c6_radar") { // the A.I. radar set: two round green scopes, TOP SECRET stamp lands at t 0.45
     g.fillStyle = "#16241e"; g.fillRect(0, 0, 1024, 1024);
     g.fillStyle = "#4a5a4a"; g.strokeStyle = ink; g.lineWidth = 12; g.beginPath(); g.roundRect(250, 260, 524, 520, 30); g.fill(); g.stroke();
@@ -218,13 +218,13 @@ const drawInsertC6 = (g: CanvasRenderingContext2D, k: string, t: number, f: numb
     const e = ss(t), bx = 512 + 220 * (1 - e), by = 512 - 150 * (1 - e); g.fillStyle = "#f4ffe8"; g.shadowColor = "#b6ff9a"; g.shadowBlur = 40; g.beginPath(); g.ellipse(bx, by, 34, 22, 0, 0, 7); g.fill(); g.shadowBlur = 0;
     if (e > 0.9) { g.strokeStyle = "#ffe14a"; g.lineWidth = 10; g.beginPath(); g.arc(512, 512, 70 + 10 * Math.sin(f / 2), 0, 7); g.stroke(); }
   } else if (k === "c6_tally") { // 20 victories: 19 night (moon), 1 day (sun)
-    g.fillStyle = "#1d2a56"; g.fillRect(0, 0, 1024, 1024); T(g, "VICTORIES", 512, 210, 70, "#ffffff", 900, undefined, 8);
+    g.fillStyle = "#1d2a56"; g.fillRect(0, 0, 1024, 1024); T(g, "VICTORIES", 512, 120, 70, "#ffffff", 900, undefined, 8);
     const n = Math.round(20 * ss(t * 1.15));
-    for (let i = 0; i < 20; i++) { const cx = 330 + (i % 4) * 120, cy = 320 + Math.floor(i / 4) * 105; if (i >= n) continue; const night = i < 19;
+    for (let i = 0; i < 20; i++) { const cx = 330 + (i % 4) * 120, cy = 215 + Math.floor(i / 4) * 92; if (i >= n) continue; const night = i < 19;
       g.fillStyle = night ? "#2f3a66" : "#ffd23f"; g.strokeStyle = night ? "#9fb4ff" : ink; g.lineWidth = 5; g.beginPath(); g.roundRect(cx - 52, cy - 40, 104, 80, 12); g.fill(); g.stroke();
       g.fillStyle = night ? "#e8ecff" : "#3a2a10"; g.beginPath(); g.moveTo(cx - 36, cy); g.lineTo(cx + 36, cy); g.lineTo(cx + 30, cy - 5); g.lineTo(cx - 30, cy - 5); g.fill(); g.fillRect(cx - 5, cy - 22, 10, 40); g.fillRect(cx - 14, cy + 14, 28, 5);
       if (night) { g.fillStyle = "#fff3b0"; g.beginPath(); g.arc(cx + 34, cy - 24, 10, 0, 7); g.fill(); g.fillStyle = "#2f3a66"; g.beginPath(); g.arc(cx + 39, cy - 28, 9, 0, 7); g.fill(); } }
-    if (n >= 19) T(g, "19 AT NIGHT", 512, 880, 72, "#ffe14a", 900, undefined, 8);
+    if (n >= 19) T(g, "19 AT NIGHT", 512, 800, 72, "#ffe14a", 900, undefined, 8);
   } else if (k === "c6_carrot") { // one hero carrot spinning in, sparkle
     const gr = g.createRadialGradient(512, 512, 50, 512, 512, 620); gr.addColorStop(0, "#fff2a8"); gr.addColorStop(1, "#ff9a3a"); g.fillStyle = gr; g.fillRect(0, 0, 1024, 1024);
     for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? "rgba(255,255,255,0.25)" : "rgba(255,200,80,0.2)"; g.beginPath(); g.moveTo(512, 512); g.arc(512, 512, 900, (i / 16) * 6.283 + f / 40, ((i + 1) / 16) * 6.283 + f / 40); g.fill(); }
@@ -277,7 +277,8 @@ const makeFighter = (): PlaneObj => {
 };
 /** a plane parked on its undercarriage (tail-down 3-point stance) for the airfield */
 const parkFighter = (p: THREE.Group, x: number, z: number) => {
-  const f = makeFighter(); f.g.position.set(x, 2.15, z); f.g.rotation.set(0.12, Math.PI, 0, "YXZ"); p.add(f.g);
+  const f = makeFighter(); f.props.forEach((pr) => (pr.children[0].visible = false)); // parked: blades only, no spinning-prop disc
+  f.g.position.set(x, 2.15, z); f.g.rotation.set(0.12, Math.PI, 0, "YXZ"); p.add(f.g);
   for (const s of [-1, 1]) { box(p, 0.16, 1.7, 0.16, "#2a2c30", x + s * 3.1, 0.95, z + 2.6); put(p, new THREE.CylinderGeometry(0.55, 0.55, 0.36, 20), col("#15161a"), x + s * 3.1, 0.55, z + 2.6, { rz: Math.PI / 2 }); }
   put(p, new THREE.CylinderGeometry(0.28, 0.28, 0.2, 14), col("#15161a"), x, 0.3, z - 6.2, { rz: Math.PI / 2 }); box(p, 0.1, 0.9, 0.1, "#2a2c30", x, 0.75, z - 6.2);
   return f;
@@ -337,7 +338,8 @@ export const buildC6 = (sets: THREE.Group[], kit: Kit, SX: number[], root: THREE
   const moon = nk(put(p, new THREE.PlaneGeometry(36, 36), basic({ map: moonTex(), transparent: true, depthWrite: false }), X, 60, -150, { cast: false })); moon.renderOrder = -9;
   const ground = put(p, new THREE.PlaneGeometry(1400, 1400), lam({ map: rep(groundTex(), 3, 3) }), X, -110, -200, { rx: -Math.PI / 2, cast: false });
   const clouds = new THREE.Group(); p.add(clouds);
-  for (let i = 0; i < 26; i++) cloud(clouds, X - 120 + hash(i, 1) * 240, -40 + hash(i, 2) * 52, 60 - hash(i, 3) * 320, 5 + 7 * hash(i, 4), i % 3 ? "#9fb6e6" : "#b9c9ee");
+  for (let i = 0; i < 26; i++) { const side = i % 2 ? 1 : -1, far = i % 3 === 0; // round 2: clouds kept out of the flight corridor (one sat in front of the loop camera)
+    cloud(clouds, X + (far ? (hash(i, 1) - 0.5) * 240 : side * (55 + 70 * hash(i, 1))), far ? -62 + 14 * hash(i, 2) : -30 + 40 * hash(i, 2), far ? -60 - hash(i, 3) * 200 : 40 - hash(i, 3) * 300, 5 + 7 * hash(i, 4), i % 3 ? "#8ea6dc" : "#a6b9e6"); }
   const bombers = [makeBomber(), makeBomber(), makeBomber(), makeBomber()]; bombers.forEach((b) => { b.g.visible = false; p.add(b.g); });
   const fighter = makeFighter(); fighter.g.visible = false; p.add(fighter.g);
   const tracers: THREE.Mesh[] = []; for (let i = 0; i < 10; i++) { const t = nk(put(p, new THREE.CylinderGeometry(0.09, 0.09, 4.5, 6), em(3.2, 2.4, 0.8), 0, 0, 0, { cast: false })); t.visible = false; tracers.push(t); }
@@ -562,7 +564,7 @@ export const updateC6 = (h: C6H, si: number, f: number, cam: THREE.PerspectiveCa
     h.drc.draw(`${Math.round(tip * 20)}|${Math.round(lift * 20)}|${Math.round(bob * 6)}`, (_p, g) => drawDrCarrot(g, 600, 1000, tip, lift, bob / 1));
     const m = h.drc.mesh; m.visible = true; m.position.set(cx + dr.x, dr.y ?? 0, dr.z); m.rotation.set(0, Math.atan2(cam.position.x - m.position.x, cam.position.z - m.position.z), 0); m.scale.setScalar(dr.s ?? 1); }
   if (si === 32) {
-    h.dome.position.copy(cam.position); h.moon.position.set(cam.position.x + 40, cam.position.y + 55, cam.position.z - 150); h.moon.quaternion.copy(cam.quaternion);
+    h.dome.position.copy(cam.position); h.moon.position.set(cam.position.x + 12, cam.position.y + 55, cam.position.z - 150); h.moon.quaternion.copy(cam.quaternion);
     const planes = (d.planes as PlaneSpec[] | undefined) ?? [];
     h.bombers.forEach((b) => (b.g.visible = false)); h.fighter.g.visible = false;
     const objs: PlaneObj[] = []; let bi = 0;
@@ -596,7 +598,7 @@ export const updateC6 = (h: C6H, si: number, f: number, cam: THREE.PerspectiveCa
   }
   if (si === 33) {
     h.ck.dome.position.copy(cam.position);
-    h.ck.streaks.forEach((m, i) => { const z = 10 - ((f * 0.9 + i * 13) % 40); m.position.set(cx + (i % 2 ? 1 : -1) * (5 + 6 * hash(i, 2)) + (i > 9 ? 5 : 0), -2 + 6 * hash(i, 3), z); m.quaternion.copy(cam.quaternion); });
+    h.ck.streaks.forEach((m, i) => { const z = -4 - ((f * 0.9 + i * 13) % 36); m.position.set(cx + (i % 2 ? 1 : -1) * (5 + 6 * hash(i, 2)) + (i > 9 ? 5 : 0), -2 + 6 * hash(i, 3), z); m.quaternion.copy(cam.quaternion); });
     const mz = d.muzzle as [number, number] | undefined; h.ck.muzzle.forEach((m, i) => { m.visible = !!mz && f >= mz[0] && f < mz[1] && (f + i) % 3 < 2; m.quaternion.copy(cam.quaternion); });
     h.ck.scopes.forEach((s, i) => { const k = 0.8 + 0.25 * Math.sin(f / 3 + i); (s.material as THREE.MeshBasicMaterial).color.setRGB(0.5 * k, 2.4 * k, 0.7 * k); });
   }

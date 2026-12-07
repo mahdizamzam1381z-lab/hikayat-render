@@ -52,6 +52,16 @@ export const makeGroups = (words: Word[], width: number, maxK = 4): Group[] => {
       const wpx = textW(text, CAP.size); out.push({ w: seg, a: seg[0][1], end: 0, text, px: wpx > maxPx ? Math.max(CAP.minSize, Math.floor((CAP.size * maxPx) / wpx)) : CAP.size }); }
   }
   // on screen from the first word (1 f early) until the next group starts, or 10 f after its last word when a pause follows
-  out.forEach((g, i) => { const last = g.w[g.w.length - 1][2], nx = out[i + 1]; g.end = nx ? Math.min(nx.a - 1, Math.max(last + 10, g.a + 6)) : last + 14; });
+  const setEnd = () => out.forEach((g, i) => { const last = g.w[g.w.length - 1][2], nx = out[i + 1]; g.end = nx ? Math.min(nx.a - 1, Math.max(last + 10, g.a + 6)) : last + 14; });
+  setEnd();
+  // final pass (h06): a group still on screen under 6 f (e.g. "IN THE" before "DARK.") merges with the next group of the same run
+  // (next word within 8 f) when the merged line fits at >= CAP.minSize; one extra word over maxK is allowed for this only.
+  for (let i = 0; i < out.length - 1; i++) {
+    const g = out[i], nx = out[i + 1];
+    if (g.end - g.a + 1 >= 6 || nx.a - g.w[g.w.length - 1][2] >= 8) continue;
+    const w = [...g.w, ...nx.w], text = w.map((q) => q[0].toUpperCase()).join(" "), wpx = textW(text, CAP.size);
+    if (wpx * (CAP.minSize / CAP.size) > maxPx) continue;
+    out.splice(i, 2, { w, a: g.a, end: 0, text, px: wpx > maxPx ? Math.max(CAP.minSize, Math.floor((CAP.size * maxPx) / wpx)) : CAP.size }); setEnd(); i--;
+  }
   return out;
 };

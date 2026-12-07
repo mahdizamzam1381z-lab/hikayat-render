@@ -25,6 +25,14 @@ if (qj.ranges) {
   }
   await browser.close({ silent: true }); process.exit(0);
 }
+// COVER (2026-12-07, h06 final pass): qa json "cover": [frames] -> part 0 (the part whose list holds frames[0]) also renders these
+// frames at scale 1 (1080x1920) with nocap: true as cXXXXX.png (full-res, caption-free background for make_cover.py).
+if (qj.cover && list.split(",").map(Number).includes(qj.frames[0])) for (const f of qj.cover) {
+  const t = Date.now();
+  await renderStill({ composition, serveUrl, frame: f, output: `${outdir}/c${String(f).padStart(5, "0")}.png`, scale: 1, inputProps: { ...inputProps, nocap: true }, puppeteerInstance: browser,
+    browserExecutable: process.env.CHROME_PATH || null, timeoutInMilliseconds: 240000, chromiumOptions: opts, onBrowserLog: (l) => { if (l.type === "error") console.log("BROWSER", f, l.text); } });
+  console.log("cover", f, Date.now() - t, "ms");
+}
 for (const f of list.split(",").map(Number)) {
   const t = Date.now();
   await renderStill({ composition, serveUrl, frame: f, output: `${outdir}/f${String(f).padStart(5, "0")}.png`, scale: Number(scale), inputProps, puppeteerInstance: browser, browserExecutable: process.env.CHROME_PATH || null,

@@ -311,7 +311,7 @@ export type C6H = {
   bombers: PlaneObj[]; fighter: PlaneObj; tracers: THREE.Mesh[]; puffs: THREE.Mesh[]; flashes: THREE.Mesh[]; chutes: THREE.Group[]; waves: THREE.Mesh[]; ring: THREE.Mesh; beams: THREE.Mesh[];
   ck: { dome: THREE.Mesh; streaks: THREE.Mesh[]; muzzle: THREE.Mesh[]; scopes: THREE.Mesh[] };
   kit: { old: THREE.Object3D[]; modern: THREE.Object3D[]; food: Record<string, THREE.Object3D>; wireless: THREE.Object3D };
-  st: { day: THREE.Object3D[]; night: THREE.Object3D[]; posters: THREE.Mesh[]; papers: THREE.Object3D; beams: THREE.Mesh[]; winN: THREE.Material[]; winD: THREE.Material[]; win: THREE.Mesh[] };
+  st: { day: THREE.Object3D[]; night: THREE.Object3D[]; posters: THREE.Mesh[]; boards: THREE.Object3D[]; papers: THREE.Object3D; beams: THREE.Mesh[]; winN: THREE.Material[]; winD: THREE.Material[]; win: THREE.Mesh[] };
   drc: Flat; cave: { rings: THREE.Mesh[]; torch: THREE.Mesh };
   air: { dome: THREE.Mesh; plane: PlaneObj }; spy: { lamp: THREE.Mesh };
   farmDome: THREE.Mesh; kDome: THREE.Mesh; sDome: THREE.Mesh;
@@ -444,8 +444,8 @@ export const buildC6 = (sets: THREE.Group[], kit: Kit, SX: number[], root: THREE
     else { const w = put(p, new THREE.PlaneGeometry(0.9, 1.0), winD, wx, 1.5, -5.48, { cast: false }); stWins.push(w); }
     const w2 = put(p, new THREE.PlaneGeometry(0.9, 1.1), winD, wx, 4.4, -5.48, { cast: false }); stWins.push(w2); box(p, 1.1, 0.1, 0.16, "#f4eee2", wx, 3.8, -5.45, { cast: false }); }
   // poster boards on the wall (posters drawn per frame from pop keys)
-  const posters: THREE.Mesh[] = [];
-  [[-3.6, 0], [-1.2, 1], [1.2, 2], [3.6, 0]].forEach(([px, kind], i) => { box(p, 1.22, 1.62, 0.04, "#6a4a30", X + px, 1.75, -5.47, { cast: false });
+  const posters: THREE.Mesh[] = [], boards: THREE.Object3D[] = []; // final pass: the brown board pops in with its poster (no blank boards before the pop)
+  [[-3.6, 0], [-1.2, 1], [1.2, 2], [3.6, 0]].forEach(([px, kind], i) => { boards.push(box(p, 1.22, 1.62, 0.04, "#6a4a30", X + px, 1.75, -5.47, { cast: false }));
     const cv = document.createElement("canvas"); cv.width = 512; cv.height = 720; poster(cv.getContext("2d")!, kind); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     const m = nk(put(p, new THREE.PlaneGeometry(1.1, 1.5), lam({ map: t }), X + px, 1.75, -5.43, { cast: false })); posters.push(m); void i; });
   // big hoarding (x 7)
@@ -530,7 +530,7 @@ export const buildC6 = (sets: THREE.Group[], kit: Kit, SX: number[], root: THREE
   for (let i = 0; i < 3; i++) box(p, 0.4, 0.03, 0.3, "#f6f1e2", X + 0.3 + i * 0.12, 0.81 + i * 0.03, -1.15, { ry: 0.3 * i, cast: false });
 
   return { dome, moon, ground, clouds, bombers, fighter, tracers, puffs, flashes, chutes, waves, ring, beams,
-    ck: { dome: ckDome, streaks, muzzle, scopes }, kit: { old, modern, food, wireless }, st: { day: stDay, night: stNight, posters, papers, beams: stBeams, winN: [winN], winD: [winD], win: stWins },
+    ck: { dome: ckDome, streaks, muzzle, scopes }, kit: { old, modern, food, wireless }, st: { day: stDay, night: stNight, posters, boards, papers, beams: stBeams, winN: [winN], winD: [winD], win: stWins },
     drc, cave: { rings, torch }, air: { dome: airDome, plane: airPlane }, spy: { lamp: spyLamp }, farmDome, kDome, sDome };
 };
 
@@ -613,6 +613,7 @@ export const updateC6 = (h: C6H, si: number, f: number, cam: THREE.PerspectiveCa
     h.st.beams.forEach((m, i) => (m.rotation.z = 0.4 * Math.sin(f / 35 + i * 2.2) + (i - 1) * 0.25));
     const pop = d.pop as number[] | undefined; // pop keys: poster i appears at pop[i] (scale 0 -> 1.15 -> 1 over 6 f)
     h.st.posters.forEach((m, i) => { if (!pop) { m.scale.setScalar(1); return; } const t = (f - (pop[i] ?? -999)) / 6; const s = t < 0 ? 0.001 : t < 0.6 ? lerp(0.2, 1.18, t / 0.6) : t < 1 ? lerp(1.18, 1, (t - 0.6) / 0.4) : 1; m.scale.setScalar(s); });
+    h.st.boards.forEach((b, i) => { const s = h.st.posters[i].scale.x; b.visible = s > 0.01; b.scale.setScalar(Math.max(0.001, s)); });
     h.st.papers.visible = !!d.papers;
   }
   if (si === 36) {

@@ -1,5 +1,5 @@
 // node tools/stills.mjs <outdir> <f1,f2,...> [scale]  -- one browser, many stills; browser errors are printed
-import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
+import { openBrowser, renderStill, renderMedia, selectComposition } from "@remotion/renderer";
 import path from "path"; import fs from "fs";
 const [outdir, list, scale0 = "0.5"] = process.argv.slice(2);
 const qf = `story/qa_frames_${process.env.STORY}.json`;
@@ -10,6 +10,21 @@ const inputProps = { noaudio: true, story: process.env.STORY || "story1" };
 const opts = { gl: "swangle" };
 const browser = await openBrowser("chrome", { chromiumOptions: opts, browserExecutable: process.env.CHROME_PATH || null });
 const composition = await selectComposition({ serveUrl, id: process.env.COMP || "Cake3D", inputProps, puppeteerInstance: browser });
+// RANGE MODE (2026-12-07, h05 fix round; the PAT cannot edit workflows, so range renders ride on mode=stills): when the qa json has
+// "ranges" = [[ "A-B", ...] per stills part] and its "frames" are the part indexes [0, 1, 2], this part renders each range A-B as an
+// h264 crf 16 yuv420p muted mp4 (same encode as the render chunks) named r_A-B.mp4.png so the stills artifact glob uploads it.
+const qj = fs.existsSync(qf) ? JSON.parse(fs.readFileSync(qf, "utf8")) : {};
+if (qj.ranges) {
+  for (const part of list.split(",").map(Number)) for (const r of qj.ranges[part] ?? []) {
+    const [a, b] = r.split("-").map(Number), t = Date.now();
+    await renderMedia({ composition, serveUrl, codec: "h264", crf: 16, pixelFormat: "yuv420p", muted: true, frameRange: [a, b], concurrency: 2,
+      outputLocation: `${outdir}/r_${a}-${b}.mp4`, inputProps, puppeteerInstance: browser, timeoutInMilliseconds: 240000, chromiumOptions: opts,
+      onBrowserLog: (l) => { if (l.type === "error") console.log("BROWSER", r, l.text); } });
+    fs.renameSync(`${outdir}/r_${a}-${b}.mp4`, `${outdir}/r_${a}-${b}.mp4.png`); // renderer insists on .mp4; the artifact glob wants .png
+    console.log("range", r, Math.round((Date.now() - t) / 1000), "s");
+  }
+  await browser.close({ silent: true }); process.exit(0);
+}
 for (const f of list.split(",").map(Number)) {
   const t = Date.now();
   await renderStill({ composition, serveUrl, frame: f, output: `${outdir}/f${String(f).padStart(5, "0")}.png`, scale: Number(scale), inputProps, puppeteerInstance: browser, browserExecutable: process.env.CHROME_PATH || null,

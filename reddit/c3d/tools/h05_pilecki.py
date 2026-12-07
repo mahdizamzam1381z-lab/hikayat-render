@@ -199,11 +199,11 @@ shot(6, a, b, CAMP, *DAY, [(a, orb(CAMP, (0, 0, -6.5), 13, 0, 80, 40)), (b, orb(
 # ======================= FLASHBACK 1940: the underground (zoom-dissolve + light leak) =======================
 # fix round 1 (owner 2026-12-07): in s07 Pilecki stood IN FRONT of the table and his card, tipped back toward the 74-deg camera, lay ON
 # the table; ug2 behind the back chair tipped THROUGH the back wall (faint ghost). Now the three underground men sit at the table ends /
-# stand behind it, Pilecki sits on the back chair (behind the table, facing the lens), the lamp is clear of every head, and s07 caps the
+# stand behind it (sitters at y 0.4 = ON the chair seats), Pilecki sits on the back chair (behind the table, facing the lens), the lamp is clear of every head, and s07 caps the
 # card tip at 0.5 rad (story shot key tipMax) so no card reaches the back wall (z -3.2). Checked by projection (work/h05_pilecki/fix1).
-UG = lambda a: [P("ug0", a, -1.15, -1.4, mode="sit", expr="stern", facing=1, look=0.3, armL="rest", armR="point"), P("ug1", a, 1.15, -1.4, mode="sit", expr="thoughtful", facing=-1, look=-0.3, armL="rest", armR="rest"),
+UG = lambda a: [P("ug0", a, -1.15, -1.4, y=0.4, mode="sit", expr="stern", facing=1, look=0.3, armL="rest", armR="point"), P("ug1", a, 1.15, -1.4, y=0.4, mode="sit", expr="thoughtful", facing=-1, look=-0.3, armL="rest", armR="rest"),
                 P("ug2", a, -0.55, -2.15, expr="worried", facing=1, look=0.2, armL="rest", armR="rest")]
-UG_PIL = lambda a, main=True: P("pciv", a, 0.0, -2.25, main=main, mode="sit", expr="thoughtful", facing=0, look=0.0, armL="rest", armR="rest")
+UG_PIL = lambda a, main=True: P("pciv", a, 0.0, -2.25, y=0.4, main=main, mode="sit", expr="thoughtful", facing=0, look=0.0, armL="rest", armR="rest")
 # 7 "Months earlier, in nineteen forty," - HIGH 72-deg dollhouse view straight into the roofless cellar, crane DOWN
 a, b = T(7)
 shot(7, a, b, CEL, "cellar", "amber", [(a, orb(CEL, (0, 0.8, -1.5), 8.5, -10, 74, 40)), (b, orb(CEL, (0, 0.8, -1.6), 7.6, -4, 62, 40))],
@@ -408,7 +408,7 @@ shot(42, a, b, SAFE, "dawn", "dawn", [(a, orb(SAFE, (0, 1.5, -4), 36, 25, 55, 40
 # 43 "Its owner?" - eye-level: the door opens, a man stands in the warm doorway
 a, b = T(43)
 shot(43, a, b, SAFE, "dawn", "dawn", [(a, orb(SAFE, (0.1, 1.55, -2.3), 7.0, -10, 4, 38, up=0.1)), (b, orb(SAFE, (0.1, 1.55, -2.3), 6.6, -8, 4, 38, up=0.1))],
-     [P("ppris", a, 0.62, -1.75, y=0.25, expr="tired", facing=-1, look=-0.4, armL="rest", armR="rest"), A("seraf", K(a, x=0.05, z=-2.7, y=0.25, expr="neutral", facing=0, armL="rest", armR="rest"), K(a + 10, expr="suspicious"))],
+     [P("ppris", a, 0.68, -1.75, y=0.25, expr="tired", facing=-1, look=-0.4, armL="rest", armR="rest"), A("seraf", K(a, x=0.05, z=-2.7, y=0.25, expr="neutral", facing=0, armL="rest", armR="rest"), K(a + 10, expr="suspicious"))],
      dress={"door": [0, 1]}, dof=8, label="eye")
 # 44 "The real Tomasz Serafinski." - LOW CU on the owner, punch-in on the name
 a, b = T(44)

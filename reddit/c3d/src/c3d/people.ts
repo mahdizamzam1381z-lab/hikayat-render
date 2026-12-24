@@ -192,7 +192,7 @@ export const londoner = (v = 0): Outfit => v % 2 ? { jacket: "#5a4a5a", dress: "
  *  curly hair (denser curls + light swirls so they read when dark), black short stubble, no glasses, no beard. ME = black hair,
  *  ME_BROWN = dark-brown hair. */
 export const ME: Outfit = { jacket: "#2f6a74", inner: "#f2e6d0", style: "blazer", pants: "#3a3f52", boots: "#4a2e1e", hat: "hair", hair: "#26222a", hairStyle: "curly",
-  curls: 13, curlHi: true, stubble: "#14161f", hairline: 0.225, browUp: 16, skin: "#f1c7a0", buttons: "#d9b25a" };
+  curls: 13, curlHi: true, stubble: "#10244e", hairline: 0.225, browUp: 16, browW: 0.72, skin: "#f1c7a0", buttons: "#d9b25a" };
 export const ME_BROWN: Outfit = { ...ME, hair: "#4a3024" };
 export const MASCOT: Outfit = { jacket: "#2f6a74", inner: "#f2e6d0", style: "blazer", pants: "#3a3f52", boots: "#4a2e1e", hat: "hair", hair: "#b4532a", hairStyle: "curly", beard: "#8a3f22", glasses: true, skin: "#f1c7a0", buttons: "#d9b25a" };
 

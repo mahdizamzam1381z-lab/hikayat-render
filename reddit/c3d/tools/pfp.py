@@ -83,19 +83,21 @@ POSES = {
     "A": dict(x=0.0, expr="grin", look=0.0, tilt=0, armL="hip", armR=ARM_CHEST),   # hand on hip
     "B": dict(x=0.0, expr="grin", look=0.0, tilt=3, armL="wave", armR=ARM_CHEST),  # waving hello
 }
-VARIANTS = [("A", "yellow"), ("A", "navy"), ("B", "yellow"), ("B", "navy")]
+# v2 (2026-12-24, owner: "make it look like me"): cast "me" (black curls, black stubble, no glasses) / "meBrown" (dark-brown curls),
+# waving pose B only; label = <who>_<bg>
+VARIANTS = [("B", "yellow", "me"), ("B", "yellow", "meBrown"), ("B", "navy", "me")]
 N = 8
 shots, dof, pfp = [], [], {}
-for i, (pose, bg) in enumerate(VARIANTS):
+for i, (pose, bg, who) in enumerate(VARIANTS):
     a, b = i * N, (i + 1) * N
     P = POSES[pose]
     cam = {"p": [SETX, YC, round(Z + D, 4)], "l": [SETX, YC, Z], "fov": FOV}
     key = {"f": a, "x": P["x"], "z": Z, "expr": P["expr"], "facing": 0, "look": P["look"], "tilt": P["tilt"], "armL": P["armL"], "armR": P["armR"]}
-    shots.append({"id": f"{pose}_{bg}", "a": a, "b": b, "set": "london_street", "light": "toonDay", "grade": "pfp", "size": "CU",
-                  "cams": [dict(cam, f=a), dict(cam, f=b)], "actors": [{"who": "mascot", "keys": [key], "main": True, "blob": False}],
+    shots.append({"id": f"{who}_{bg}", "a": a, "b": b, "set": "london_street", "light": "toonDay", "grade": "pfp", "size": "CU",
+                  "cams": [dict(cam, f=a), dict(cam, f=b)], "actors": [{"who": who, "keys": [key], "main": True, "blob": False}],
                   "dress": {"bare": True, "bareBg": BG[bg]}})
     dof += [{"f": a, "c": 0, "at": cam["l"]}, {"f": b - 1, "c": 0, "at": cam["l"]}]
-    pfp[str(a + N // 2)] = f"{pose}_{bg}"
+    pfp[str(a + N // 2)] = f"{who}_{bg}"
 
 FR = N * len(VARIANTS)
 story = {"fps": 30, "frames": FR, "voice": "voice_h04_lawrence.wav", "legacyEnd": 0, "vertical": False, "shots": shots, "dof": dof,

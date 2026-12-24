@@ -188,6 +188,12 @@ export const londoner = (v = 0): Outfit => v % 2 ? { jacket: "#5a4a5a", dress: "
   : { jacket: "#2e2a36", pants: "#3a3434", boots: "#1a1414", hat: "tophat", moustache: "#4a3020", skin: "#f0c8a6" };
 
 /** Channel mascot "Chrono Tales" host (owner 2026-12-05): same toon style, own face: curly ginger hair, short beard, round glasses, teal blazer */
+/** Brand pack v2 (2026-12-24): the owner's own pfp character (Mahdi, 23): MASCOT's toon style, teal blazer and skin, but dark
+ *  curly hair (denser curls + light swirls so they read when dark), black short stubble, no glasses, no beard. ME = black hair,
+ *  ME_BROWN = dark-brown hair. */
+export const ME: Outfit = { jacket: "#2f6a74", inner: "#f2e6d0", style: "blazer", pants: "#3a3f52", boots: "#4a2e1e", hat: "hair", hair: "#26222a", hairStyle: "curly",
+  curls: 13, curlHi: true, stubble: "#1a171c", skin: "#f1c7a0", buttons: "#d9b25a" };
+export const ME_BROWN: Outfit = { ...ME, hair: "#4a3024" };
 export const MASCOT: Outfit = { jacket: "#2f6a74", inner: "#f2e6d0", style: "blazer", pants: "#3a3f52", boots: "#4a2e1e", hat: "hair", hair: "#b4532a", hairStyle: "curly", beard: "#8a3f22", glasses: true, skin: "#f1c7a0", buttons: "#d9b25a" };
 
 // ---------- WWII pack (2026-12-06, h05_pilecki: Witold Pilecki, Auschwitz 1940-43, Poland 1947-48) ----------

@@ -22,7 +22,7 @@ import { buildWW1, updateWW1, WW1_INDEX, WW1H } from "./sets_ww1";
 import { buildWW2, updateWW2, WW2_INDEX, WW2H } from "./sets_ww2";
 import { buildC6, updateC6, C6_INDEX, C6H, addC6Cast } from "./sets_c6"; // h06 carrots pack (SET 32..39)
 import { CARD_TIP, PIL_CIV, PIL_PRIS, PIL_SUIT, prisoner, guard, GESTAPO, underground, warsawer, SERAF, secpol, judge, MARIA } from "./people";
-import { DOROTHY, MASCOT, DOROTHY_SOL, DOROTHY_KHAKI, DOROTHY_SHIRT, DOROTHY_OLD, tommy, tommyCap, MEDIC, OFFICER_WW1, SERGEANT, DUNN, MP, gendarme, EDITOR, general, newsboy, londoner } from "./people";
+import { DOROTHY, MASCOT, ME, ME_BROWN, DOROTHY_SOL, DOROTHY_KHAKI, DOROTHY_SHIRT, DOROTHY_OLD, tommy, tommyCap, MEDIC, OFFICER_WW1, SERGEANT, DUNN, MP, gendarme, EDITOR, general, newsboy, londoner } from "./people";
 
 export const SET_INDEX: Record<string, number> = { party: 0, kitchen: 1, night: 2, car: 3, apt: 4, bakery: 5, driveway: 6, bedroom: 7, cabin: 8, field: 9, coast: 10, ...WW1_INDEX, ...WW2_INDEX, ...C6_INDEX };
 
@@ -150,7 +150,7 @@ export class World2 extends World {
     for (let i = 0; i < 6; i++) this.cast["r" + i] = new Actor(A, roman(i), 50 + i);   // Roman legionaries r0..r5
     // WWI pack (h04_lawrence, 2026-12-05): Dorothy in five looks, Tommies t0..t7 (+ caps tc0/tc1), medic, officer, sergeant,
     // sapper Tom Dunn, MPs mp0/mp1, gendarmes ge0/ge1, editor, generals gen0..gen5 + staff officers so0..so5, newsboys nb0/nb1, Londoners ld0..ld3
-    Object.assign(this.cast, { mascot: new Actor(A, MASCOT, 71), dorothy: new Actor(A, DOROTHY, 61), dsol: new Actor(A, DOROTHY_SOL, 61), dkhaki: new Actor(A, DOROTHY_KHAKI, 61), dshirt: new Actor(A, DOROTHY_SHIRT, 61), dshirt2: new Actor(A, { ...DOROTHY_SHIRT, hairStyle: "short" }, 61),
+    Object.assign(this.cast, { mascot: new Actor(A, MASCOT, 71), me: new Actor(A, ME, 71), meBrown: new Actor(A, ME_BROWN, 71), dorothy: new Actor(A, DOROTHY, 61), dsol: new Actor(A, DOROTHY_SOL, 61), dkhaki: new Actor(A, DOROTHY_KHAKI, 61), dshirt: new Actor(A, DOROTHY_SHIRT, 61), dshirt2: new Actor(A, { ...DOROTHY_SHIRT, hairStyle: "short" }, 61),
       dold: new Actor(A, DOROTHY_OLD, 61), medic: new Actor(A, MEDIC, 62), officer: new Actor(A, OFFICER_WW1, 63), sergeant: new Actor(A, SERGEANT, 64), dunn: new Actor(A, DUNN, 65),
       mp0: new Actor(A, MP, 66), mp1: new Actor(A, { ...MP, moustache: undefined, skin: "#e0ac82" }, 67), ge0: new Actor(A, gendarme(0), 68), ge1: new Actor(A, gendarme(1), 69), editor: new Actor(A, EDITOR, 70) });
     for (let i = 0; i < 8; i++) this.cast["t" + i] = new Actor(A, tommy(i), 71 + i);

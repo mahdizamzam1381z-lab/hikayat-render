@@ -26,6 +26,9 @@ export type Outfit = {
    *  jaw + upper lip, no ink ring); curls = number of curl bumps (default 11); curlHi = small light swirl strokes inside the curls
    *  so dark (black / dark-brown) curly hair still reads as curls at small sizes */
   stubble?: string; curls?: number; curlHi?: boolean;
+  /** v3: hairline = curly-hair cap cut as a fraction of the head height from the crown (default 0.36; smaller = higher hairline,
+   *  forehead shows); browUp = brow height above the eye line in u (default 20) */
+  hairline?: number; browUp?: number;
   /** history pack (2026-12-04, Squire-style Shorts): helmet crest colour, cape, shield (round hoplon / Roman scutum), spear,
    *  muscle cuirass + leather strips (armor), emblem colour on the shield */
   crest?: string; cape?: string; shield?: "round" | "scutum"; shieldCol?: string; emblem?: string; spear?: boolean; armor?: boolean;
@@ -353,14 +356,14 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
 /** face v2 (front / 3-4). u = 1 % of the head path width W. Eyes 26u apart on the centre line, brows 20u up, mouth 20u
  *  down, everything slid toward the facing side. No blush, no catchlights. */
 const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing: number, look: number, lid: number, brim: boolean,
-  skin: string, moustache?: string, stout = false, talk = 0) => {
+  skin: string, moustache?: string, stout = false, talk = 0, browUp = 20) => {
   const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
   const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
   for (const side of [-1, 1]) {
     const x = fx + side * ex;
     const kind = eyeKind(F.eye[(facing ? side === facing : side > 0) ? 1 : 0], lid);
     eye(p, kind, x, ey, u, side, look, skin);
-    const [dI, dO] = F.brow, by = ey - (brim ? 17 : 20) * u;
+    const [dI, dO] = F.brow, by = ey - (brim ? 17 : browUp) * u;
     if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
     else taper(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], 5 * u, 2.5 * u);
   }
@@ -545,7 +548,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.poly(body, null, ow);
     p.ell(bx, by, 1.45 * H.a, 0.11 * HH, c, ow, 0, 180, deg);
   } else if (o.hat === "cap" || o.hat === "hair") {
-    const cut = crown + (o.hat === "cap" ? 0.3 : o.hairStyle === "bob" ? 0.34 : o.hairStyle === "curly" ? 0.36 : o.hairStyle === "bun" ? 0.38 : 0.42) * HH;
+    const cut = crown + (o.hat === "cap" ? 0.3 : o.hairStyle === "bob" ? 0.34 : o.hairStyle === "curly" ? (o.hairline ?? 0.36) : o.hairStyle === "bun" ? 0.38 : 0.42) * HH;
     const keep = (x: number, y: number) => y < cut || (side && o.hat === "hair" && x < cx - 6 * u && y < hc + 0.42 * H.b);
     // start the arc at the first kept point after a dropped one, so the kept run is contiguous and the cut closes it
     const n = hp.length, startIdx = Math.max(0, hp.findIndex(([x, y], i) => keep(x, y) && !keep(hp[(i + n - 1) % n][0], hp[(i + n - 1) % n][1])));
@@ -554,14 +557,16 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     if (arc.length < 3) return;
     if (o.hat === "hair") { // scalloped lower edge
       const [x0, y0] = arc[arc.length - 1], [x1, y1] = arc[0];
-      for (let i = 1; i < 6; i++) arc.push([x0 + ((x1 - x0) * i) / 6, y0 + ((y1 - y0) * i) / 6 + (i % 2 ? 4 * u : 0)]);
+      const sc = o.hairline !== undefined ? 2.5 * u : 4 * u; // v3: shallower scallop with a raised hairline
+      for (let i = 1; i < 6; i++) arc.push([x0 + ((x1 - x0) * i) / 6, y0 + ((y1 - y0) * i) / 6 + (i % 2 ? sc : 0)]);
     }
     const col = o.hat === "cap" ? o.cap! : o.hair!;
     p.shadedFill(arc, col, mul(col, SH_FELT), light, H.a, 0.35);
     if (o.hat === "hair" && o.hairStyle === "curly" && o.curlHi) p.clip(arc, () => { // curl swirls on the hair cap (dark hair)
       const hi = "rgba(255,246,232,0.2)", cw = 2.4 * u, cs: [number, number, number][] = [[-0.62, 0.12, 0], [-0.3, 0.05, 1], [0.02, 0.09, 2], [0.34, 0.04, 0], [0.64, 0.13, 1],
         [-0.46, 0.25, 2], [-0.14, 0.24, 0], [0.18, 0.25, 1], [0.5, 0.27, 2]];
-      for (const [kx, ky, v] of cs) { const x = cx + kx * H.a, y = crown + ky * HH; p.arc(x, y, 7 * u, 6 * u, 200 + 50 * v, 340 + 50 * v, cw, hi); }
+      const ks = (o.hairline ?? 0.36) / 0.36; // swirls follow the hairline
+      for (const [kx, ky, v] of cs) { const x = cx + kx * H.a, y = crown + ky * ks * HH; p.arc(x, y, 7 * u, 6 * u, 200 + 50 * v, 340 + 50 * v, cw, hi); }
     });
     p.poly(arc, null, ow);
 
@@ -973,15 +978,23 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
   if (o.beard) { const u2 = W / 100; p.clip(hp, () => p.ell(300 + 6 * u2 * facing, hc + 0.78 * H.b, 0.9 * H.a, 0.5 * H.b, o.beard!, 0)); p.inkRing(hp, ow, thick); }
-  if (o.stubble) { // short stubble: translucent tint over the jaw (ear to ear, under the cheeks) + upper lip; mouth draws on top
-    const u2 = W / 100, n = parseInt(o.stubble.slice(1), 16), tc = `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},0.17)`, sx = 300 + 6 * u2 * facing;
-    p.clip(hp, () => { // v2b: a jaw-hugging crescent (lower than a beard) + a thin lip band merged into it, so it reads as stubble
-      p.ell(sx, hc + 0.98 * H.b, 0.98 * H.a, 0.42 * H.b, tc, 0);
-      p.poly([[sx - 15 * u2, hc + 13 * u2], [sx + 15 * u2, hc + 13 * u2], [sx + 19 * u2, hc + 26 * u2], [sx - 19 * u2, hc + 26 * u2]], tc, 0);
-    });
+  if (o.stubble) { // v3 short black stubble: ONE smooth translucent charcoal shape (no overlaps, so no darker/lighter patches): jaw line
+    // from the sideburns down both cheeks to the chin, plus a rounded upper-lip band that joins it at the mouth corners; mouth on top
+    const u2 = W / 100, n = parseInt(o.stubble.slice(1), 16), tc = `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},0.4)`, sx = 300 + 6 * u2 * facing;
+    const K: P2[] = [[-48, 1], [-44, 12], [-35, 21], [-23, 25.5], [-17.5, 20], [-12, 13.5], [0, 11.5], [12, 13.5], [17.5, 20], [23, 25.5], [35, 21], [44, 12], [48, 1],
+      [64, 8], [66, 70], [0, 76], [-66, 70], [-64, 8]];
+    const sp: P2[] = [], m = K.length; // closed Catmull-Rom through K, in u around (sx, hc)
+    for (let k = 0; k < m; k++) {
+      const a0 = K[(k + m - 1) % m], a1 = K[k], a2 = K[(k + 1) % m], a3 = K[(k + 2) % m];
+      for (let t = 0; t < 1; t += 1 / 12) {
+        const t2 = t * t, t3 = t2 * t, q = (i: number) => 0.5 * (2 * a1[i] + (a2[i] - a0[i]) * t + (2 * a0[i] - 5 * a1[i] + 4 * a2[i] - a3[i]) * t2 + (3 * a1[i] - a0[i] - 3 * a2[i] + a3[i]) * t3);
+        sp.push([sx + q(0) * u2, hc + q(1) * u2]);
+      }
+    }
+    p.clip(hp, () => p.poly(sp, tc, 0));
     p.inkRing(hp, ow, thick);
   }
-  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", opts.talk ?? 0);
+  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", opts.talk ?? 0, o.browUp ?? 20);
   if (o.glasses) { const u2 = W / 100, gx = 300 + 7 * u2 * facing; for (const s of [-1, 1]) p.ell(gx + s * 13 * u2, hc, 10.5 * u2, 9 * u2, null, 2.6 * u2); p.stroke([[gx - 2.5 * u2, hc - 2 * u2], [gx + 2.5 * u2, hc - 2 * u2]], 2.4 * u2); }
   p.rot = null;
 };

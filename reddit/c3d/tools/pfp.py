@@ -85,7 +85,8 @@ POSES = {
 }
 # v2 (2026-12-24, owner: "make it look like me"): cast "me" (black curls, black stubble, no glasses) / "meBrown" (dark-brown curls),
 # waving pose B only; label = <who>_<bg>
-VARIANTS = [("B", "yellow", "me"), ("B", "yellow", "meBrown"), ("B", "navy", "me")]
+# v3 (fix round): raised hairline + visible brows, clear black stubble; render me_yellow only
+VARIANTS = [("B", "yellow", "me")]
 N = 8
 shots, dof, pfp = [], [], {}
 for i, (pose, bg, who) in enumerate(VARIANTS):

@@ -695,7 +695,7 @@ export const drawHold = (p: Pen, kind: Hold, hx: number, hy: number, u: number, 
     const bar = Rh([[L, yt], [Rr, yt], [Rr, ys], [L, ys]]); // fixed striped bar on top of the slate
     p.poly(bar, dark, 0); p.clip(bar, () => { for (let i = -1; i < 8; i++) p.band(Rh([[L + (i * 14 + 8) * u, yt - 2 * u], [L + (i * 14) * u, ys + 2 * u]]), wh, 6 * u, 0); });
     p.poly(bar, null, ow2);
-    const Rc = (pts: P2[]) => rotPts(rotPts(pts, rad(-14), L, yt), rad(ang), hx, hy); // clapper stick, hinged open on the left
+    const Rc = (pts: P2[]) => rotPts(rotPts(pts, rad(-10), L, yt), rad(ang), hx, hy); // clapper stick, hinged open on the left
     const stick: P2[] = [[L, yt - 11 * u], [Rr, yt - 11 * u], [Rr, yt - 1 * u], [L, yt - 1 * u]];
     p.poly(Rc(stick), dark, 0); p.clip(Rc(stick), () => { for (let i = -1; i < 8; i++) p.band(Rc([[L + (i * 14) * u, yt - 13 * u], [L + (i * 14 + 8) * u, yt + 1 * u]]), wh, 6 * u, 0); });
     p.poly(Rc(stick), null, ow2);

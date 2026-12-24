@@ -3,14 +3,14 @@ The channel MASCOT (curly ginger hair, beard, round glasses, teal blazer) head-a
 slate shows "</>" (toon.ts Hold "clap"). 2 poses x 2 flat backgrounds = 4 one-shot variants, 8 frames each (frames 0-31 are
 blink-free for the mascot's seed 71). Look = h06 bright toon (light toonDay, grade "pfp" = c6day without vignette), lens + bloom
 off. Background: dress.bare hides every set; bareBg = LINEAR rgb solved through NEUTRAL tone map + grade so the output pixel is
-exactly #FFC93C / #14213D (solver below). Square framing: visible height 1.5 m, centre y 1.27 m, so the subject sits in the
-central 65 % (y 0.78-1.76 m, x +-0.49 m) and survives a circle crop.
+exactly #FFC93C / #14213D (solver below). Square framing (round 2): visible height 1.36 m, centre y 1.32 m; hair top and slate
+corners stay inside the inscribed circle (radius 0.68 m), so a circle crop keeps the whole subject.
 Render on Actions only: mode=stills, story=pfp, comp=Square3D (stills.mjs PFP MODE also renders the circle-preview sheet).
 Run from reddit/c3d: python3 tools/pfp.py"""
 import json, math, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SETX, Z, FOV, VIS, YC = 1200.0, -1.0, 52.0, 1.5, 1.27  # london_street slot (hidden by bare), card at z -1
+SETX, Z, FOV, VIS, YC = 1200.0, -1.0, 52.0, 1.36, 1.32  # london_street slot (hidden by bare), card at z -1
 D = (VIS / 2) / math.tan(math.radians(FOV / 2))  # ~1.54 m: closer than 1.6 m -> 1440x2400 card canvas (sharpest tier)
 
 # ---- background solver: final sRGB = grade_pfp(encode(neutral(x))) ----
@@ -76,11 +76,12 @@ def solve(hexc):
 BG = {"yellow": solve("#FFC93C"), "navy": solve("#14213D")}
 
 # ---- poses (arm specs in head-heights from the shoulder, x outward; front = in front of the body) ----
-ARM_CHEST = {"e": [0.40, 0.42], "h": [-0.34, 0.71], "front": True, "hold": "clap"}       # slate in front of the chest, top just under the chin
-ARM_FACE = {"e": [0.46, 0.12], "h": [0.50, -0.13], "front": True, "hold": "clap", "ang": -8}  # slate raised beside the face
+# round 2 (after render 51580752507): a slate raised beside the face (old pose B) hides its "<" behind the head and cannot move
+# further out without leaving the 600-unit card canvas, so both poses hold the slate under the chin; the free arm makes the pose.
+ARM_CHEST = {"e": [0.24, 0.46], "h": [-0.34, 0.69], "front": True, "hold": "clap"}  # slate in front of the chest, top just under the chin
 POSES = {
-    "A": dict(x=0.0, expr="grin", look=0.0, tilt=0, armL="rest", armR=ARM_CHEST),
-    "B": dict(x=-0.14, expr="grin", look=0.15, tilt=3, armL="wave", armR=ARM_FACE),
+    "A": dict(x=0.0, expr="grin", look=0.0, tilt=0, armL="hip", armR=ARM_CHEST),   # hand on hip
+    "B": dict(x=0.0, expr="grin", look=0.0, tilt=3, armL="wave", armR=ARM_CHEST),  # waving hello
 }
 VARIANTS = [("A", "yellow"), ("A", "navy"), ("B", "yellow"), ("B", "navy")]
 N = 8

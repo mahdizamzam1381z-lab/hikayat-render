@@ -22,7 +22,7 @@ export type Outfit = {
   style?: "cardigan" | "blazer"; inner?: string; hairStyle?: "ponytail" | "bob" | "short" | "curly" | "bun" | "bald"; party?: string;
   /** cast library v2: beard colour, round glasses */
   beard?: string; glasses?: boolean;
-  /** brand pack v2 (2026-12-24, owner's own pfp character): stubble = short beard shadow (colour; drawn as a ~30 % tint over the
+  /** brand pack v2 (2026-12-24, owner's own pfp character): stubble = short beard shadow (colour; drawn as a ~17 % tint over the
    *  jaw + upper lip, no ink ring); curls = number of curl bumps (default 11); curlHi = small light swirl strokes inside the curls
    *  so dark (black / dark-brown) curly hair still reads as curls at small sizes */
   stubble?: string; curls?: number; curlHi?: boolean;
@@ -406,7 +406,7 @@ const hatBehind = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, light: nu
     return;
   }
   if (o.hat === "hair" && o.hairStyle === "curly") { // a bumpy cloud of curls a little bigger than the skull
-    const n = o.curls ?? 11, hi = o.curlHi ? "rgba(255,246,232,0.34)" : null;
+    const n = o.curls ?? 11, hi = o.curlHi ? "rgba(255,246,232,0.24)" : null;
     for (let i = 0; i < n; i++) {
       const t = Math.PI * (1.02 + (0.96 * i) / (n - 1)), r = (n > 11 ? 0.24 * 11 / n + 0.03 : 0.24) * H.a;
       const x = cx + Math.cos(t) * H.a * 0.98 - (side ? 8 * H.a / 50 : 0), y = hc - 0.1 * H.b + Math.sin(t) * H.b * 0.98;
@@ -559,7 +559,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     const col = o.hat === "cap" ? o.cap! : o.hair!;
     p.shadedFill(arc, col, mul(col, SH_FELT), light, H.a, 0.35);
     if (o.hat === "hair" && o.hairStyle === "curly" && o.curlHi) p.clip(arc, () => { // curl swirls on the hair cap (dark hair)
-      const hi = "rgba(255,246,232,0.30)", cw = 2.6 * u, cs: [number, number, number][] = [[-0.62, 0.12, 0], [-0.3, 0.05, 1], [0.02, 0.09, 2], [0.34, 0.04, 0], [0.64, 0.13, 1],
+      const hi = "rgba(255,246,232,0.2)", cw = 2.4 * u, cs: [number, number, number][] = [[-0.62, 0.12, 0], [-0.3, 0.05, 1], [0.02, 0.09, 2], [0.34, 0.04, 0], [0.64, 0.13, 1],
         [-0.46, 0.25, 2], [-0.14, 0.24, 0], [0.18, 0.25, 1], [0.5, 0.27, 2]];
       for (const [kx, ky, v] of cs) { const x = cx + kx * H.a, y = crown + ky * HH; p.arc(x, y, 7 * u, 6 * u, 200 + 50 * v, 340 + 50 * v, cw, hi); }
     });
@@ -974,8 +974,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
   if (o.beard) { const u2 = W / 100; p.clip(hp, () => p.ell(300 + 6 * u2 * facing, hc + 0.78 * H.b, 0.9 * H.a, 0.5 * H.b, o.beard!, 0)); p.inkRing(hp, ow, thick); }
   if (o.stubble) { // short stubble: translucent tint over the jaw (ear to ear, under the cheeks) + upper lip; mouth draws on top
-    const u2 = W / 100, n = parseInt(o.stubble.slice(1), 16), tc = `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},0.30)`, sx = 300 + 6 * u2 * facing;
-    p.clip(hp, () => { p.ell(sx, hc + 0.8 * H.b, 0.96 * H.a, 0.46 * H.b, tc, 0); p.ell(sx + 2 * u2 * facing, hc + 15.5 * u2, 13 * u2, 4.2 * u2, tc, 0); });
+    const u2 = W / 100, n = parseInt(o.stubble.slice(1), 16), tc = `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},0.17)`, sx = 300 + 6 * u2 * facing;
+    p.clip(hp, () => { // v2b: a jaw-hugging crescent (lower than a beard) + a thin lip band merged into it, so it reads as stubble
+      p.ell(sx, hc + 0.98 * H.b, 0.98 * H.a, 0.42 * H.b, tc, 0);
+      p.poly([[sx - 15 * u2, hc + 13 * u2], [sx + 15 * u2, hc + 13 * u2], [sx + 19 * u2, hc + 26 * u2], [sx - 19 * u2, hc + 26 * u2]], tc, 0);
+    });
     p.inkRing(hp, ow, thick);
   }
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", opts.talk ?? 0);

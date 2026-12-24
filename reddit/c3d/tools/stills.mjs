@@ -10,10 +10,31 @@ const inputProps = { noaudio: true, story: process.env.STORY || "story1" };
 const opts = { gl: "swangle" };
 const browser = await openBrowser("chrome", { chromiumOptions: opts, browserExecutable: process.env.CHROME_PATH || null });
 const composition = await selectComposition({ serveUrl, id: process.env.COMP || "Cake3D", inputProps, puppeteerInstance: browser });
+const qj = fs.existsSync(qf) ? JSON.parse(fs.readFileSync(qf, "utf8")) : {};
+// PFP MODE (2026-12-24, AnimCode Instagram profile picture; the PAT cannot edit workflows, so it rides on mode=stills): qa json
+// "pfp" = {"<frame>": "<label>"} -> the stills part whose list holds frames[0] renders every pfp frame at scale 1 as pfp_<label>.png,
+// copies them into the bundle's public folder and renders the PfpPreview composition (circle crops at 220/110/40 px on white and
+// black) as pfp_preview.png. The other parts render nothing.
+if (qj.pfp) {
+  if (list.split(",").map(Number).includes(qj.frames[0])) {
+    const files = [];
+    for (const [f, label] of Object.entries(qj.pfp)) {
+      const t = Date.now(), name = `pfp_${label}.png`;
+      await renderStill({ composition, serveUrl, frame: Number(f), output: `${outdir}/${name}`, scale: 1, inputProps: { ...inputProps, nocap: true }, puppeteerInstance: browser,
+        timeoutInMilliseconds: 240000, chromiumOptions: opts, onBrowserLog: (l) => { if (l.type === "error") console.log("BROWSER", f, l.text); } });
+      fs.mkdirSync(path.join(serveUrl, "public"), { recursive: true }); fs.copyFileSync(`${outdir}/${name}`, path.join(serveUrl, "public", name)); files.push(name);
+      console.log("pfp", f, label, Date.now() - t, "ms");
+    }
+    const pv = await selectComposition({ serveUrl, id: "PfpPreview", inputProps: { files }, puppeteerInstance: browser });
+    await renderStill({ composition: pv, serveUrl, frame: 0, output: `${outdir}/pfp_preview.png`, scale: 1, inputProps: { files }, puppeteerInstance: browser,
+      timeoutInMilliseconds: 240000, chromiumOptions: opts, onBrowserLog: (l) => { if (l.type === "error") console.log("BROWSER preview", l.text); } });
+    console.log("pfp preview ok");
+  }
+  await browser.close({ silent: true }); process.exit(0);
+}
 // RANGE MODE (2026-12-07, h05 fix round; the PAT cannot edit workflows, so range renders ride on mode=stills): when the qa json has
 // "ranges" = [[ "A-B", ...] per stills part] and its "frames" are the part indexes [0, 1, 2], this part renders each range A-B as an
 // h264 crf 16 yuv420p muted mp4 (same encode as the render chunks) named r_A-B.mp4.png so the stills artifact glob uploads it.
-const qj = fs.existsSync(qf) ? JSON.parse(fs.readFileSync(qf, "utf8")) : {};
 if (qj.ranges) {
   for (const part of list.split(",").map(Number)) for (const r of qj.ranges[part] ?? []) {
     const [a, b] = r.split("-").map(Number), t = Date.now();

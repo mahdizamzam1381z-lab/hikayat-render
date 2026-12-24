@@ -48,6 +48,7 @@ LP.toonStreetN = { dir: [-0.5, 0.65, 0.55], lit: [1.0, 1.1, 1.48], shade: [0.24,
 
 // per-scene grades (extend GRADE_BY_NAME, no second pass): bright punchy day, warm kitchen, deep-blue readable night, green radar, cave
 GRADE_BY_NAME.c6day = { ky: [0.02, 0.15, 0.33, 0.62, 0.86, 0.96, 1], sat: [1.12, 1.22, 1.18], tintS: [0.012, -0.004], tintM: [-0.006, 0.006], tintH: [-0.01, 0.006], vig: [0.14, 0.5] };
+GRADE_BY_NAME.pfp = { ...GRADE_BY_NAME.c6day, vig: [0, 0.5] }; // brand stills (2026-12-24): h06 day grade, no vignette (flat brand background)
 GRADE_BY_NAME.c6warm = { ky: [0.02, 0.14, 0.32, 0.61, 0.85, 0.96, 1], sat: [1.1, 1.2, 1.15], tintS: [0.006, 0.006], tintM: [-0.012, 0.012], tintH: [-0.012, 0.008], vig: [0.16, 0.48] };
 GRADE_BY_NAME.c6night = { ky: [0.03, 0.13, 0.3, 0.58, 0.82, 0.94, 1], sat: [1.12, 1.16, 1.08], tintS: [0.04, -0.016], tintM: [0.02, -0.008], tintH: [0.0, 0.0], vig: [0.2, 0.44] };
 GRADE_BY_NAME.c6radar = { ky: [0.03, 0.13, 0.3, 0.58, 0.82, 0.94, 1], sat: [1.1, 1.14, 1.08], tintS: [0.02, -0.02], tintM: [-0.012, -0.016], tintH: [-0.006, -0.006], vig: [0.24, 0.42] };

@@ -16,8 +16,11 @@ import { STORY, shotOf } from "./story";
 import { dofAt, shotAt, flashAt, GRADE_OF, GRADE_BY_NAME, ss, lerp } from "./plan";
 import { Captions } from "./Captions";
 
-type PostToggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean; inkdebug: number };
-const toggles = (): PostToggles => ({ ink: true, lens: true, bloom: true, grade: true, inkdebug: 0, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
+// tone (2026-12-24, brand stills): false drops the NEUTRAL tone map so a flat brand background keeps its exact sRGB value.
+// A story JSON may carry its own "post" defaults (brand stills: no lens / bloom / grade / tone); input props still win.
+type PostToggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean; tone: boolean; inkdebug: number };
+const toggles = (): PostToggles => ({ ink: true, lens: true, bloom: true, grade: true, tone: true, inkdebug: 0, ...((STORY as unknown as { post?: Partial<PostToggles> }).post ?? {}),
+  ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
 
 const makeBloom = () => {
   const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.5, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
@@ -103,7 +106,7 @@ const Inner: React.FC<{ kit: Kit; fo?: number }> = ({ kit, fo }) => {
         on.lens ? <primitive key="lp" object={fx.lens.pre} dispose={null} /> : null,
         on.lens ? <primitive key="lm" object={fx.lens.main} dispose={null} /> : null,
         on.bloom ? <primitive key="bl" object={fx.bloom} dispose={null} /> : null,
-        <primitive key="tm" object={fx.tone} dispose={null} />,
+        on.tone ? <primitive key="tm" object={fx.tone} dispose={null} /> : null,
         on.grade ? <primitive key="gr" object={fx.grade} dispose={null} /> : null,
       ].filter((x): x is React.JSX.Element => x !== null)}
     </EffectComposer>

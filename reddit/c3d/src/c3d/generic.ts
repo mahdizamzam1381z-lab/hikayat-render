@@ -402,7 +402,10 @@ export class World2 extends World {
     if ((S.dress as Record<string, unknown> | undefined)?.bare) { // branding cut-outs: characters only on flat green
       const keep = new Set<THREE.Object3D>(); for (const a of Object.values(this.cast)) { keep.add((a as any).mesh); }
       for (const st of this.sets) for (const c of st.children) if (!keep.has(c) && !(c as THREE.Light).isLight) c.visible = false;
-      scene.background = new THREE.Color("#ff00ff");
+      // brand pack (2026-12-24): bareBg = solid brand colour instead of the key magenta; a hex string, or [r, g, b] LINEAR values
+      // pre-compensated for the NEUTRAL tone map + grade (tools/pfp.py solves them) so the final pixel lands on the exact brand hex
+      const bb = (S.dress as Record<string, unknown>).bareBg;
+      scene.background = Array.isArray(bb) ? new THREE.Color().setRGB(bb[0], bb[1], bb[2], THREE.LinearSRGBColorSpace) : new THREE.Color(typeof bb === "string" ? bb : "#ff00ff");
     }
     return tgt;
   }

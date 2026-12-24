@@ -602,7 +602,7 @@ const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number 
 
 /** custom arm: elbow e and hand h in head-heights from the shoulder (x outward), optional held prop */
 export type Hold = "knife" | "phone" | "ladle" | "bowl" | "towel" | "glass" | "fork" | "mug" | "spoon" | "piping" | "cupcake" | "box" | "check" | "book" | "suitcase" | "sword"
-  | "scissors" | "razor" | "papers" | "pen" | "candle" | "pad" | "stone" | "loaf" | "carrot" | "torch";
+  | "scissors" | "razor" | "papers" | "pen" | "candle" | "pad" | "stone" | "loaf" | "carrot" | "torch" | "clap";
 export type ArmSpec = { e: P2; h: P2; front?: boolean; hold?: Hold; ang?: number };
 export const drawHold = (p: Pen, kind: Hold, hx: number, hy: number, u: number, ang = 0) => {
   const Rh = (pts: P2[]) => rotPts(pts, rad(ang), hx, hy);
@@ -689,6 +689,21 @@ export const drawHold = (p: Pen, kind: Hold, hx: number, hy: number, u: number, 
     p.ell(hx, hy - 38 * u, 4 * u, 8 * u, "#ffd75a", 1.4 * u);
   } else if (kind === "pad") { // shoulder pad / folded cloth
     p.poly(Rh(rrect(hx - 22 * u, hy - 14 * u, hx + 22 * u, hy + 6 * u, 8 * u)), "#c9b48a", 2.2 * u);
+  } else if (kind === "clap") { // brand pack (2026-12-24, AnimCode pfp): small clapperboard gripped at its bottom edge, white slate with a bold "</>"
+    const L = hx - 42 * u, Rr = hx + 42 * u, yb = hy + 2 * u, ys = hy - 40 * u, yt = hy - 51 * u, ow2 = 3.6 * u, dark = "#23263a", wh = "#fbf7f0";
+    p.poly(Rh(rrect(L, ys, Rr, yb, 3 * u)), wh, ow2); // slate body
+    const bar = Rh([[L, yt], [Rr, yt], [Rr, ys], [L, ys]]); // fixed striped bar on top of the slate
+    p.poly(bar, dark, 0); p.clip(bar, () => { for (let i = -1; i < 8; i++) p.band(Rh([[L + (i * 14 + 8) * u, yt - 2 * u], [L + (i * 14) * u, ys + 2 * u]]), wh, 6 * u, 0); });
+    p.poly(bar, null, ow2);
+    const Rc = (pts: P2[]) => rotPts(rotPts(pts, rad(-14), L, yt), rad(ang), hx, hy); // clapper stick, hinged open on the left
+    const stick: P2[] = [[L, yt - 11 * u], [Rr, yt - 11 * u], [Rr, yt - 1 * u], [L, yt - 1 * u]];
+    p.poly(Rc(stick), dark, 0); p.clip(Rc(stick), () => { for (let i = -1; i < 8; i++) p.band(Rc([[L + (i * 14) * u, yt - 13 * u], [L + (i * 14 + 8) * u, yt + 1 * u]]), wh, 6 * u, 0); });
+    p.poly(Rc(stick), null, ow2);
+    p.ell(...(Rh([[L + 4 * u, yt - 1 * u]])[0]), 3.2 * u, 3.2 * u, "#c9ccd2", 1.6 * u); // hinge pin
+    const gc = "#14213D", gw = 7.5 * u, gy = hy - 19 * u, gh = 14 * u; // "</>" glyph, round caps
+    p.stroke(Rh([[hx - 15 * u, gy - gh], [hx - 31 * u, gy], [hx - 15 * u, gy + gh]]), gw, gc);
+    p.stroke(Rh([[hx + 6 * u, gy - gh - 1 * u], [hx - 6 * u, gy + gh + 1 * u]]), gw, gc);
+    p.stroke(Rh([[hx + 15 * u, gy - gh], [hx + 31 * u, gy], [hx + 15 * u, gy + gh]]), gw, gc);
   } else if (kind === "suitcase") {
     p.poly(Rh(rrect(hx - 34 * u, hy + 4 * u, hx + 34 * u, hy + 86 * u, 6 * u)), "#8a5a3a", 2.6 * u);
     p.poly(Rh(rrect(hx - 10 * u, hy - 6 * u, hx + 10 * u, hy + 6 * u, 3 * u)), null, 2.6 * u);
